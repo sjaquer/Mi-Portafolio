@@ -646,29 +646,171 @@ li {
   }
 }
 
-.impact-tab {
-  position: relative;
+/* ── v8.0 · Tarjeta de proyecto: interfaz → arquitectura ────────────────
+   En reposo, la captura real; con hover o foco en la tarjeta, el plano de arquitectura
+   (fundido de opacidad + escala leve, solo gráficos). Sin hover (táctil), el botón
+   `.case-visual-toggle` alterna `data-view`. */
+.case-visual-ui,
+.case-visual-arch {
+  transition:
+    opacity 250ms var(--ease-standard),
+    transform 250ms var(--ease-standard);
 }
-.impact-tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  border-block-end: 2px solid currentColor;
+.case-visual-arch {
+  opacity: 0;
+  transform: scale(0.98);
+}
+.case-visual[data-view="architecture"] .case-visual-arch {
+  opacity: 1;
+  transform: none;
+}
+.case-visual[data-view="architecture"] .case-visual-ui {
+  opacity: 0;
+  transform: scale(1.02);
+}
+.hover-only {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-only {
+    display: inline;
+  }
+  .case-visual-toggle {
+    display: none;
+  }
+  .case-card:is(:hover, :focus-within) .case-visual-arch {
+    opacity: 1;
+    transform: none;
+  }
+  .case-card:is(:hover, :focus-within) .case-visual-ui {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-visual-ui,
+  .case-visual-arch {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* ── v8.0 · Micro-animaciones de impacto (antes / después) ──────────────
+   Un solo ciclo compartido (7 s) para las tres tarjetas: un tipo de bucle por pantalla.
+   El estado natural de cada pieza es el FINAL: sin animación (movimiento reducido o
+   sin soporte) la figura ya cuenta el resultado. Todo es decorativo (aria-hidden). */
+.im-trail {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.im-merge,
+.im-hub-ring {
+  opacity: 0;
+}
+.im-hub-ring {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .impact-bar-after {
-    transform-origin: left;
-    transition: transform 520ms var(--ease-standard);
+  .im-trail.im-lane-slow,
+  .im-batch-slow {
+    animation: im-grow-slow 7s linear infinite;
   }
-  .impact-panel-enter {
-    animation: impact-panel-enter 220ms var(--ease-standard) both;
+  .im-trail.im-lane-fast {
+    animation: im-grow-fast 7s linear infinite;
   }
-  @keyframes impact-panel-enter {
-    from {
-      transform: translateY(6px);
+  .im-dot.im-lane-slow {
+    animation: im-move-slow 7s linear infinite;
+  }
+  .im-dot.im-lane-fast {
+    animation: im-move-fast 7s linear infinite;
+  }
+  .im-batch {
+    animation: im-grow-batch 7s var(--ease-standard) infinite;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .im-merge {
+    animation: im-merge 7s var(--ease-standard) infinite;
+    animation-delay: calc(var(--i, 0) * 140ms);
+  }
+  .im-hub-ring {
+    animation: im-hub-ring 7s var(--ease-standard) infinite;
+  }
+  /* Carril de antes: 0 → 100 % en el 70 % del ciclo. El de después avanza al mismo
+     ritmo y se detiene en su 65 %: llega en el 45,5 % del ciclo. */
+  @keyframes im-grow-slow {
+    0% {
+      transform: scaleX(0);
     }
-    to {
+    70%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes im-grow-fast {
+    0% {
+      transform: scaleX(0);
+    }
+    45.5%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes im-move-slow {
+    0% {
+      transform: translateX(var(--len));
+    }
+    70%,
+    100% {
       transform: none;
+    }
+  }
+  @keyframes im-move-fast {
+    0% {
+      transform: translateX(var(--len));
+    }
+    45.5%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes im-grow-batch {
+    0% {
+      transform: scaleX(0);
+    }
+    38%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes im-merge {
+    0% {
+      opacity: 1;
+      transform: translate(var(--dx), var(--dy));
+    }
+    40% {
+      opacity: 1;
+      transform: none;
+    }
+    48%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes im-hub-ring {
+    0%,
+    42% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    46% {
+      opacity: 0.7;
+    }
+    72%,
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
     }
   }
 }

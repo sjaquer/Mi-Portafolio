@@ -118,8 +118,18 @@ export interface CaseStudy extends Publication {
   status: CaseStatus;
   /** Última revisión del contenido (sitemap). */
   updatedAt: string;
-  /** Aparece en la home (máximo 3). */
-  featured?: boolean;
+  /** Posición en la home (1–3). Solo los que tienen `showcase` (v8.0). */
+  featured?: 1 | 2 | 3;
+  /**
+   * Tarjeta de portada (v8.0): nombre humano que se entiende en 3 segundos, resumen de 2 líneas,
+   * gancho bajo el botón "Leer artículo completo" y captura real (datos de prueba o difuminados).
+   */
+  showcase?: {
+    name: string;
+    summary: string;
+    teaser: string;
+    image: { src: string; alt: string };
+  };
   cover: CaseCover;
   /** Enlaces oficiales del proyecto en producción (se abren en pestaña nueva). */
   links?: { label: string; href: string }[];
@@ -155,9 +165,19 @@ const allCases: CaseStudy[] = [
     duration: "2026", // TODO(Sebastián): confirmar inicio y fin
     year: 2026,
     stack: ["Next.js", "Supabase/PostgreSQL", "Docker", "Playwright"],
+    featured: 1,
+    showcase: {
+      name: "Portal de Empleabilidad Todo-en-Uno",
+      summary:
+        "Bolsa laboral, CV con IA y feria virtual en una plataforma propia, no en tres de terceros.",
+      teaser: "5 roles, acceso con Microsoft Entra ID y tests E2E con Playwright.",
+      image: {
+        src: "/img/proyectos/bolsa-de-trabajo-wiener/01-bolsa-laboral.webp",
+        alt: "Bolsa laboral en escritorio con 207 ofertas, pestañas Prácticas y Empleo, lista de ofertas a la izquierda y el detalle de una práctica a la derecha",
+      },
+    },
     status: "produccion",
     updatedAt: "2026-11-24",
-    featured: true,
     institutional: true,
     links: [
       {
@@ -200,9 +220,19 @@ const allCases: CaseStudy[] = [
     duration: "2026", // TODO(Sebastián): fechas de inicio y puesta en uso
     year: 2026,
     stack: ["React", "Node.js", "PostgreSQL", "Microsoft 365"],
+    featured: 3,
+    showcase: {
+      name: "Motor de Campañas Masivas con Baja Automática",
+      summary:
+        "Campañas a egresados por lotes, con plan de envío verificable y lista de exclusión.",
+      teaser: "Cómo enviar 8 000 correos por lotes cumpliendo la Ley 29733.",
+      image: {
+        src: "/img/proyectos/difusion-correo-wiener/01-estudiantes.webp",
+        alt: "Pantalla Estudiantes con filtros de estado Egresado y sede Virtual, 638 resultados y la lista de alumnos con carrera, situación, sede y contacto",
+      },
+    },
     status: "produccion",
     updatedAt: "2026-11-24",
-    featured: true,
     institutional: true,
     cover: {
       label: "Flujo de una campaña",
@@ -235,7 +265,6 @@ const allCases: CaseStudy[] = [
     stack: ["React", "TypeScript", "PostgreSQL (Neon)", "Chart.js"],
     status: "produccion",
     updatedAt: "2026-10-11",
-    featured: true,
     institutional: true,
     links: [
       { label: "Portal de formularios · UWiener", href: "https://formularios-uwiener.vercel.app" },
@@ -404,6 +433,17 @@ const allCases: CaseStudy[] = [
     year: 2025,
     stack: ["Next.js", "Firebase", "Webhooks", "Ollama / Gemini"],
     // La carta sigue en producción (bigjack.vercel.app); el envío al ERP está apagado por flag desde nov. 2026.
+    featured: 2,
+    showcase: {
+      name: "Sistema de Pedidos con Bot IA y Panel de Cocina",
+      summary:
+        "La carta, el bot de WhatsApp y la cocina reciben el mismo pedido, con un solo precio.",
+      teaser: "De “una doble sin cebolla” a un pedido que entra solo a cocina.",
+      image: {
+        src: "/img/proyectos/pedidos-big-jack/01-pedido-en-tres-toques.webp",
+        alt: "Tres pantallas móviles de la carta de Big Jack: elegir la versión de la hamburguesa, la sugerencia de gaseosa y el resumen del pedido con total de S/ 30.90",
+      },
+    },
     status: "produccion",
     updatedAt: "2026-11-24",
     links: [{ label: "Carta digital de Big Jack", href: "https://bigjack.vercel.app" }],
@@ -484,6 +524,14 @@ const allCases: CaseStudy[] = [
 
 /** Casos publicables en este build (en desarrollo, todos). */
 export const cases = allCases.filter(visible);
+
+/** Casos destacados de la home, en su orden (máximo 3, v8.0). */
+export const featuredCases = cases
+  .filter((c): c is CaseStudy & Required<Pick<CaseStudy, "featured" | "showcase">> =>
+    Boolean(c.featured && c.showcase),
+  )
+  .sort((a, b) => a.featured - b.featured)
+  .slice(0, 3);
 
 export function getCase(slug: string) {
   return cases.find((c) => c.slug === slug);

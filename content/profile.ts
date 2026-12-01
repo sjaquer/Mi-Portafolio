@@ -32,6 +32,10 @@ export interface Experience {
   to: YearMonth | null;
   location: string;
   highlights: string[];
+  /** Una frase de alcance para la trayectoria de la home: qué construí o lideré, sin cifras (las cifras viven en Impacto). */
+  scope: string;
+  /** 2–3 etiquetas de responsabilidad para la trayectoria de la home. */
+  focus: string[];
   metric?: Metric;
   stack: string[];
 }
@@ -48,7 +52,7 @@ export const profile = {
   handle: "sjaquer",
   role: "Analista de Producto · Desarrollo Web · Automatización de Procesos",
   tagline:
-    "Construyo herramientas web y automatizaciones pensadas para que la gente las entienda y las use sin complicarse.",
+    "Diseño plataformas web y automatizaciones pensadas para usarse sin fricción — desde definir el flujo operativo hasta medir el resultado en producción.",
   summary:
     "Estudiante de último ciclo de Administración y Negocios Internacionales con perfil técnico (Next.js, Python, PostgreSQL, APIs). Especializado en análisis de producto, descubrimiento y diseño de flujos de usuario, y construcción de soluciones digitales que optimizan la operación de negocio y reducen tiempos de ciclo. Actualmente desarrollo herramientas internas en la Universidad Norbert Wiener.",
   /** Versión de 2–3 líneas del resumen para la primera pantalla en el celular (hero). */
@@ -56,6 +60,21 @@ export const profile = {
     "Último ciclo de Administración y Negocios Internacionales. Hoy desarrollo herramientas internas en la Universidad Norbert Wiener.",
   location: "Lima, Perú",
   availability: "Disponible para roles junior desde enero 2027",
+  /** Antetítulo del hero (con punto verde de disponibilidad). */
+  availabilityShort: "Disponible desde enero 2027 · Lima, Perú (Remoto)",
+
+  /**
+   * Stack del hero: íconos monocromáticos con tooltip. `usedIn` nombra solo proyectos
+   * cuyo stack en content/casos lo incluye (o este mismo sitio).
+   */
+  heroStack: [
+    { name: "Next.js", usedIn: "Portal de Empleabilidad UWiener · Pedidos Big Jack · LogINV" },
+    { name: "TypeScript", usedIn: "Este portafolio · Optimizador de vuelos (ORDEV)" },
+    { name: "Python", usedIn: "Bot de convocatorias laborales con IA (UWiener)" },
+    { name: "PostgreSQL", usedIn: "Portal de Empleabilidad y Difusión masiva (UWiener)" },
+    { name: "Firebase", usedIn: "Pedidos Big Jack · LogINV" },
+    { name: "Playwright", usedIn: "Tests E2E del Portal de Empleabilidad · Bot de convocatorias" },
+  ],
   siteUrl: "https://sjaquer.is-a.dev",
 
   languages: [
@@ -76,6 +95,9 @@ export const profile = {
         "Desarrollé micrositios, landings y portal de formularios con validación de identidad contra padrón institucional y tableros en tiempo real para encuestas NPS y seguimiento de egresados.",
         "Automaticé la extracción y publicación de convocatorias laborales 24/7 mediante un bot con IA (Python, Playwright, LLM local y Gemini) y depuración de bases de datos de empresas.",
       ],
+      scope:
+        "Lidero el producto y el desarrollo de las herramientas digitales del área: portal de empleabilidad, difusión por correo, formularios y automatización de convocatorias.",
+      focus: ["Arquitectura full-stack", "QA automatizado", "Producto interno"],
       metric: {
         value: "5–10 min",
         before: "1–2 h",
@@ -96,6 +118,9 @@ export const profile = {
         "Reestructuré la política de precios a partir de análisis de costos unitarios y datos de venta, elevando el margen mensual en 15%.",
         "Gestioné indicadores de satisfacción y experiencia de comensales para optimizar los flujos operativos del producto digital.",
       ],
+      scope:
+        "Diseñé y operé el sistema de pedidos del local —carta digital, bot de WhatsApp y panel de cocina— y revisé la política de precios con datos de costo y venta.",
+      focus: ["Sistemas en tiempo real", "Operación de restaurante", "Análisis de costos"],
       metric: {
         value: "−35 %",
         label: "tiempo de procesamiento por pedido",
@@ -114,6 +139,9 @@ export const profile = {
         "Desarrollé LogINV, sistema de inventario para una iglesia: escaneo de códigos con el celular, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio.",
         "Construí PrestaFacilito (gestión de préstamos y cobranzas con lectura OCR de comprobantes de pago) y tableros de BI para control de inventario y ventas.",
       ],
+      scope:
+        "Construyo integraciones y sistemas a medida para pequeños negocios: retail, inventario y cobranzas.",
+      focus: ["Integraciones API", "Análisis de producto", "Tableros de BI"],
       metric: {
         value: "−30 %",
         label: "tareas administrativas manuales",
@@ -131,6 +159,9 @@ export const profile = {
         "Ejecuté estrategias de SEO técnico, semántico y arquitectura de contenidos que incrementaron los leads orgánicos en 40%.",
         "Medí y reporté rendimiento y embudos de usuario con Google Analytics. Reconocido como Colaborador del Mes tres meses consecutivos.",
       ],
+      scope:
+        "Optimicé el sitio y los canales digitales de la tienda con SEO técnico y medición de embudos.",
+      focus: ["SEO técnico", "Analítica web"],
       metric: {
         value: "+40 %",
         label: "leads orgánicos por optimización web",
@@ -147,6 +178,8 @@ export const profile = {
       highlights: [
         "Gestioné órdenes de compra en ERP para suministros marítimos con 95 % de precisión en entregas.",
       ],
+      scope: "Gestioné órdenes de compra de suministros marítimos en el ERP de la empresa.",
+      focus: ["Abastecimiento", "ERP"],
       stack: ["ERP"],
     },
   ] satisfies Experience[],

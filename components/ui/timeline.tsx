@@ -3,7 +3,7 @@ import { formatRange } from "@/lib/format";
 
 /**
  * Experiencia con cargos reales (§19.2). Raíl vertical con un punto por puesto; el
- * puesto actual va relleno. `compact` muestra solo el primer logro.
+ * puesto actual va relleno. `compact` (home, v8.0) muestra alcance + responsabilidades, sin cifras.
  */
 export function Timeline({
   items,
@@ -31,7 +31,7 @@ export function Timeline({
               {animatedRail && (
                 <span
                   aria-hidden
-                  className="timeline-spine-fill pointer-events-none absolute top-0 bottom-0 -left-px w-0.5 bg-brand"
+                  className="timeline-spine-fill w-0.5 pointer-events-none absolute top-0 bottom-0 -left-px bg-brand"
                 />
               )}
               <span aria-hidden className="absolute top-1 left-0 size-3 -translate-x-1/2">
@@ -50,11 +50,27 @@ export function Timeline({
                 <span className="sr-only"> · </span>
                 <span className="block font-normal text-ink-500">{e.org}</span>
               </h3>
-              <ul className="flex flex-col gap-1 text-ink-700">
-                {(compact ? e.highlights.slice(0, 1) : e.highlights).map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+              {compact ? (
+                <>
+                  <p className="max-w-prose text-ink-700">{e.scope}</p>
+                  <ul aria-label="Responsabilidades" className="mt-1 flex flex-wrap gap-2">
+                    {e.focus.map((f) => (
+                      <li
+                        key={f}
+                        className="inline-flex items-center rounded-sm border border-border px-3 py-1 font-mono text-label text-ink-700"
+                      >
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <ul className="flex flex-col gap-1 text-ink-700">
+                  {e.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
               {!compact && e.metric && (
                 <p className="text-small text-ink-700">
                   <span

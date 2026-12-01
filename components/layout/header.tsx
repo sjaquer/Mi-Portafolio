@@ -27,7 +27,7 @@ export function Header() {
                 <li key={item.href}>
                   <NavLink
                     href={item.href}
-                    cta={`nav_${item.href.slice(1)}`}
+                    cta={`nav_${item.cta}`}
                     className="relative inline-flex min-h-control-md items-center rounded-full px-3 text-small font-semibold text-ink-700 transition-colors duration-150 ease-standard hover:bg-surface-muted hover:text-ink-900 aria-[current=page]:bg-surface-muted aria-[current=page]:text-ink-900 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-4 aria-[current=page]:after:bottom-1 aria-[current=page]:after:border-b-2 aria-[current=page]:after:border-ink-900 aria-[current=page]:after:content-['']"
                   >
                     {item.label}

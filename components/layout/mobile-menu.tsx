@@ -96,7 +96,7 @@ export function MobileMenu() {
               <li key={item.href}>
                 <NavLink
                   href={item.href}
-                  cta={`nav_${item.href.slice(1)}`}
+                  cta={`nav_${item.cta}`}
                   className="flex min-h-control-md items-center rounded-md px-4 text-h3 font-semibold text-ink-900 transition-colors duration-150 ease-standard hover:bg-surface-muted aria-[current=page]:bg-surface-muted"
                   onClick={() => void closeMenu()}
                 >

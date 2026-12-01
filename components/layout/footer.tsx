@@ -4,7 +4,7 @@ import { MeasureRule } from "@/components/brand/measure-rule";
 import { Container } from "@/components/ui/container";
 import { profile } from "@/content/profile";
 import { formatDate } from "@/lib/format";
-import { mainNav } from "@/lib/nav";
+import { footerNav } from "@/lib/nav";
 
 const linkClass =
   "inline-flex min-h-control-md items-center text-small text-ink-700 underline-offset-4 hover:text-accent-600 hover:underline";
@@ -37,13 +37,9 @@ export function Footer() {
           <nav aria-label="Pie de página" className="md:col-span-2">
             <p className="text-label-mono text-ink-500">Sitio</p>
             <ul className="mt-2 flex flex-col">
-              {mainNav.map((item) => (
+              {footerNav.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    data-cta={`footer_${item.href.slice(1)}`}
-                    className={linkClass}
-                  >
+                  <Link href={item.href} data-cta={`footer_${item.cta}`} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
