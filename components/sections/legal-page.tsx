@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import { MeasureRule } from "@/components/brand/measure-rule";
 import { ArticleToc } from "@/components/ui/article-toc";
 import { Container } from "@/components/ui/container";
 import { formatDate } from "@/lib/format";
 import type { Heading } from "@/lib/headings";
 
-/** Plantilla editorial de páginas legales (v7.0): cabecera ambiental, índice y texto largo MDX. */
+/** Plantilla editorial de páginas legales (v10.0): cabecera limpia, índice y texto largo MDX. */
 export function LegalPage({
   label,
   title,
@@ -32,7 +31,6 @@ export function LegalPage({
               Última actualización: <time dateTime={updated}>{formatDate(updated)}</time>
             </p>
           </div>
-          <MeasureRule className="mt-6" />
         </Container>
       </div>
 

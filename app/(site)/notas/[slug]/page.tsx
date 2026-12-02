@@ -83,7 +83,7 @@ export default async function NotePage({ params }: PageProps<"/notas/[slug]">) {
           </Button>
           <header className="max-w-prose">
             <p className="mb-3 text-label-mono text-ink-500">
-              <span className="font-semibold text-cyan-600">{pillarLabel[n.pillar]}</span> ·{" "}
+              <span className="font-semibold text-accent-600">{pillarLabel[n.pillar]}</span> ·{" "}
               <time dateTime={n.date}>{formatDate(n.date)}</time> · {minutes} min de lectura
             </p>
             <h1 className="text-h1">{n.title}</h1>
@@ -120,7 +120,7 @@ export default async function NotePage({ params }: PageProps<"/notas/[slug]">) {
         {/* Cierre: la conversación sigue en LinkedIn (06-CONTENIDO.md §5). */}
         <aside
           aria-label="Seguir la conversación"
-          className="case-card-surface mt-8 flex max-w-prose flex-col gap-4 rounded-lg border border-border bg-surface p-5 shadow-sm sm:p-6"
+          className="glass-panel mt-8 flex max-w-prose flex-col gap-4 rounded-lg p-6"
         >
           <p className="font-semibold text-ink-900">
             ¿Te sirvió? La conversación sigue en LinkedIn.

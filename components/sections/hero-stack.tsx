@@ -110,8 +110,8 @@ export function HeroStack() {
                   }}
                   className={`inline-flex size-control-md items-center justify-center rounded-md border transition-colors duration-150 ease-standard ${
                     isSelected
-                      ? "border-accent-600/70 bg-accent-50 text-accent-600"
-                      : "border-border/80 bg-surface/75 text-ink-700 hover:border-accent-600/50 hover:text-ink-900"
+                      ? "border-accent-600 bg-accent-50 text-accent-600"
+                      : "border-border bg-surface text-ink-700 hover:border-ink-900 hover:text-ink-900"
                   }`}
                 >
                   <Glyph size={20} stroke={1.5} aria-hidden />

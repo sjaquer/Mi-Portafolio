@@ -40,9 +40,9 @@ const allNotes: Note[] = [
       "Cuatro decisiones del conteo físico de LogINV: contar por ubicación, un toque por unidad, avance que no se pierde y ningún ajuste de stock sin su movimiento.",
     date: "2026-11-24",
     pillar: "construyendo",
-    cover: "/img/notas/loginv-conteo-fisico.webp",
+    cover: "/img/proyectos/inventario-loginv/01-panel.webp",
     coverAlt:
-      "Esquema abstracto de una estantería con niveles de inventario y una línea de stock mínimo.",
+      "Panel principal de LogINV con el resumen de inventario, alertas de stock y accesos de conteo físico.",
   },
   {
     slug: "optimizar-vuelos-cp-sat",
@@ -62,9 +62,9 @@ const allNotes: Note[] = [
       "Por qué descarté la API de OCR en la nube y resolví la lectura de comprobantes con Tesseract.js en el navegador, imagen preparada y confirmación humana.",
     date: "2026-10-30",
     pillar: "herramientas",
-    cover: "/img/notas/leer-vouchers-yape-con-ocr.webp",
+    cover: "/img/proyectos/prestafacilito/03-vouchers-ocr.jpg",
     coverAlt:
-      "Tarjeta de comprobante de pago con marco de escaneo sobre los campos de monto, fecha y número de operación.",
+      "Bandeja de comprobantes de pago de PrestaFacilito con lectura OCR y datos sensibles difuminados.",
   },
   {
     slug: "bot-whatsapp-a-pedido-estructurado",
@@ -73,9 +73,9 @@ const allNotes: Note[] = [
       "Las palabras clave no aguantaron el lenguaje real. Así pasé el bot de Big Jack a un modelo con salida estructurada, validada contra la carta y confirmada.",
     date: "2026-10-29",
     pillar: "herramientas",
-    cover: "/img/notas/bot-whatsapp-a-pedido-estructurado.webp",
+    cover: "/img/proyectos/pedidos-big-jack/01-pedido-en-tres-toques.webp",
     coverAlt:
-      "Burbuja de mensaje de chat transformándose en una comanda estructurada y validada contra la carta.",
+      "Pantallas de la carta digital de Big Jack Burgers mostrando selección de hamburguesa, adicionales y resumen del pedido.",
   },
   {
     slug: "validacion-juicio-expertos-v-de-aiken",
@@ -106,9 +106,9 @@ const allNotes: Note[] = [
       "Convertí un criterio que dependía de quién leía cada encuesta en reglas explícitas: pertinencia horizontal y vertical, cargos ambiguos y rubro de empresa.",
     date: "2026-10-13",
     pillar: "construyendo",
-    cover: "/img/notas/empleo-pertinente-reglas-ocde.webp",
+    cover: "/img/proyectos/difusion-correo-wiener/04-dashboards.webp",
     coverAlt:
-      "Diagrama de clasificación ordenando puntos dispersos en dos carriles de pertinencia horizontal y vertical.",
+      "Tablero de indicadores de empleabilidad y análisis de encuestas de egresados.",
   },
   {
     slug: "robot-sunat-playwright",
@@ -150,9 +150,9 @@ const allNotes: Note[] = [
       "Por qué verificar una base de correos antes de enviar protege la reputación de las cuentas, y cómo lo resolví con Python, registros MX y reintentos.",
     date: "2026-10-12",
     pillar: "construyendo",
-    cover: "/img/notas/validar-correos-antes-de-una-campana.webp",
+    cover: "/img/proyectos/difusion-correo-wiener/02-monitor-de-campana.webp",
     coverAlt:
-      "Embudo de verificación de correos filtrando nodos inválidos y validando los correctos.",
+      "Monitor de envío por lotes del sistema de difusión institucional mostrando estado y avance de una campaña.",
   },
   {
     slug: "tres-tareas-para-automatizar",

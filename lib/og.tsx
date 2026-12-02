@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 
-// Plantilla Open Graph (v9.0): 1200 × 630, modo claro luminoso con aurora viva
-// cobalto/violeta/cian, tarjeta translúcida estilo vidrio con borde blanco especular,
-// cápsula sans limpia y Plus Jakarta Sans.
+// Plantilla Open Graph (v10.0 Editorial Craft): 1200 × 630, lienzo arquitectónico #FAFAFB
+// con micro-retícula, acento superior cobalto #2563EB, tarjeta blanca 1px limpia, kicker
+// en tipografía directa sin píldora y Plus Jakarta Sans.
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -14,16 +14,12 @@ const font = (pkg: string, file: string) =>
   readFile(join(process.cwd(), "node_modules", pkg, "files", file));
 
 const C = {
-  bg: "#F4F7FF",
-  ink: "#0B1120",
-  inkSecondary: "#334155",
+  bg: "#FAFAFB",
+  surface: "#FFFFFF",
+  border: "#E5E7EB",
+  ink: "#0B0D12",
+  inkSecondary: "#374151",
   cobalt: "#2563EB",
-  cobaltDark: "#1D4ED8",
-  violet: "#7C3AED",
-  cyan: "#06B6D4",
-  divider: "rgba(37, 99, 235, 0.16)",
-  pillBg: "rgba(37, 99, 235, 0.10)",
-  pillBorder: "rgba(37, 99, 235, 0.24)",
 };
 
 interface OgInput {
@@ -50,12 +46,24 @@ export async function renderOg({ label, title, description }: OgInput) {
         height: "100%",
         display: "flex",
         backgroundColor: C.bg,
-        backgroundImage:
-          "radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.30), transparent 52%), radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.25), transparent 52%), radial-gradient(circle at 52% 94%, rgba(6, 182, 212, 0.26), transparent 56%), radial-gradient(circle at 86% 78%, rgba(236, 72, 153, 0.12), transparent 46%)",
-        padding: 36,
+        backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+        backgroundSize: "24px 24px",
+        padding: 40,
         fontFamily: "Plus Jakarta Sans",
+        position: "relative",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 5,
+          backgroundColor: C.cobalt,
+        }}
+      />
+
       <div
         style={{
           width: "100%",
@@ -63,45 +71,25 @@ export async function renderOg({ label, title, description }: OgInput) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          borderRadius: 28,
-          backgroundImage:
-            "linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72))",
-          border: "2px solid rgba(255, 255, 255, 0.96)",
-          boxShadow: "0 24px 60px -16px rgba(37, 99, 235, 0.22)",
+          borderRadius: 20,
+          backgroundColor: C.surface,
+          border: `1px solid ${C.border}`,
+          boxShadow: "0 18px 40px -20px rgba(11, 13, 18, 0.14)",
           padding: "48px 56px",
-          overflow: "hidden",
-          position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 5,
-            backgroundImage: `linear-gradient(90deg, ${C.cobalt} 0%, ${C.violet} 55%, ${C.cyan} 100%)`,
-          }}
-        />
-
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div
+          <span
             style={{
-              display: "flex",
-              alignItems: "center",
-              backgroundColor: C.pillBg,
-              border: `1px solid ${C.pillBorder}`,
-              borderRadius: 999,
-              padding: "8px 20px",
-              fontSize: 21,
+              fontSize: 22,
               fontWeight: 600,
-              color: C.cobaltDark,
+              color: C.cobalt,
             }}
           >
             {label}
-          </div>
+          </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={monogramSrc} width={52} height={52} alt="" />
+          <img src={monogramSrc} width={50} height={50} alt="" />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 980 }}>
@@ -135,7 +123,7 @@ export async function renderOg({ label, title, description }: OgInput) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: `1px solid ${C.divider}`,
+            borderTop: `1px solid ${C.border}`,
             paddingTop: 22,
             fontSize: 24,
           }}

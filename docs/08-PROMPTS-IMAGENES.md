@@ -1,113 +1,26 @@
-# 08 · Prompts e imágenes para Blogs (Notas) y Casos (v9.0)
+# 08 · Prompts e imágenes para Blogs (Notas) y Casos (v10.0)
 
-> **Para quién:** persona o generador de imágenes al producir material visual para el blog (`content/notas/`).
-> **Objetivo:** portadas e imágenes dentro de los blogs (notas) alineadas con la paleta **v9.0 (modo claro luminoso, auroras cobalto/violeta/cian/esmeralda y vidrio esmerilado)**.
-> **Regla de marca:** ilustraciones limpias que aporten claridad conceptual (vidrio translúcido, nodos, conectores limpios). **Nada de texto legible, rostros humanos, manos, 3D recargado ni neón cyberpunk oscuro.**
-
----
-
-## 0. Cómo usar imágenes dentro de los blogs (`notas`) y casos
-
-1. Exportar a **WebP** optimizado (recomendado **1600 × 900 px** para portadas 16:9, < 200 KB) y guardar en `public/img/notas/<archivo>.webp`.
-2. **Portada de la nota** en `content/notas/index.ts`:
-   ```ts
-   cover: "/img/notas/<slug>.webp",
-   coverAlt: "<descripción concreta de lo que se ve, en español>",
-   ```
-   Si no se define `cover`, la cabecera muestra automáticamente el motivo SVG del pilar (`PillarMotif`).
-3. **Imágenes dentro del cuerpo del blog (`.mdx`)** — dos formas válidas:
-   - **Markdown estándar** (enmarcado automático por `mdx-components.tsx`; texto entre comillas opcional pasa a leyenda):
-     ```md
-     ![Diagrama de flujo del sistema](/img/notas/mi-nota-02.webp "Pie de foto opcional")
-     ```
-   - **Componente `<Figure>`** (con pie de foto e indicador opcional `simulated` para capturas de apps privadas):
-     ```mdx
-     <Figure
-       src="/img/notas/mi-nota-captura.webp"
-       alt="Vista del tablero con métricas simuladas"
-       caption="Vista simplificada de la cola de envío"
-       simulated
-     />
-     ```
+> **Para quién:** mantenimiento editorial del portafolio (`content/notas/` y `content/casos/`).
+> **Objetivo:** sistema híbrido coherente con **v10.0 Editorial Craft**: capturas reales de producto cuando existe interfaz en producción y diagramas editoriales en 2 tintas (`#0B0D12` grafito + `#2563EB` cobalto, sobre `#F7F8FA`) para notas conceptuales.
+> **Regla de marca:** cero blobs neón pastel, cero 3D recargado, cero texto ilegible generado dentro de diagramas.
 
 ---
 
-## 1. Estilo base v9.0 (para generar ilustraciones editoriales)
+## 1. Mapa híbrido de portadas (`content/notas/index.ts`)
 
-> **BASE_STYLE:**
-> *Modern SaaS & product editorial illustration in 16:9 widescreen aspect ratio. Soft cool daylight aurora background (#F4F7FF) infused with luminous diffused pastel-vivid radial blooms of electric cobalt blue (#2563EB), vibrant violet (#7C3AED), and fresh turquoise cyan (#06B6D4) — NO cream, NO beige, NO warm yellow paper. Centered composition featuring sleek translucent frosted-glass cards and panels with crisp white specular edges, delicate soft blue-tinted shadows, and clean geometric vector iconography/diagrams. Generous breathing room around the subject. STRICTLY NO text, NO letters, NO words, NO numbers, NO watermarks, NO human faces, NO hands, NO cartoon characters, NO dark cyberpunk neon.*
+### Con captura real en `public/img/proyectos/` (5 notas)
+- `loginv-conteo-fisico` → `/img/proyectos/inventario-loginv/01-panel.webp`
+- `bot-whatsapp-a-pedido-estructurado` → `/img/proyectos/pedidos-big-jack/01-pedido-en-tres-toques.webp`
+- `leer-vouchers-yape-con-ocr` → `/img/proyectos/prestafacilito/03-vouchers-ocr.jpg`
+- `validar-correos-antes-de-una-campana` → `/img/proyectos/difusion-correo-wiener/02-monitor-de-campana.webp`
+- `empleo-pertinente-reglas-ocde` → `/img/proyectos/difusion-correo-wiener/04-dashboards.webp`
 
-> **NEGATIVE (lo que NO queremos):**
-> *cream paper, warm beige, dark cyberpunk neon, isometric 3D clutter, glowing brains, robots, stock-photo people, gibberish text, cartoonish mascots, watermarks.*
-
-**Acento por pilar (v9.0):**
-- **Construyendo** → Cobalto Eléctrico `#2563EB` + Violeta `#7C3AED`
-- **Automatización para PYMES** → Turquesa Cian `#06B6D4` + Azul Cielo `#0284C7`
-- **Herramientas e IA** → Violeta `#7C3AED` + Cian `#06B6D4`
-- **Aprendiendo medición** → Esmeralda `#10B981` + Cobalto `#2563EB`
-
----
-
-## 2. Prompts por nota (portada)
-
-Cada prompt = `BASE_STYLE` + la escena siguiente + el acento del pilar.
-
-### Construyendo
-- **`loginv-conteo-fisico`** (antes `loginv-punto-de-reorden`; se reutilizó la portada: la línea se lee como stock mínimo) — *A single warehouse shelf abstracted into stacked rounded bars whose levels drop toward a marked threshold line; a small clock/lead-time dial and a reorder marker where the line is crossed. Accent blue on the threshold and reorder marker only.*
-- **`optimizar-vuelos-cp-sat`** — *An abstract route graph of nodes connected by clean orthogonal paths over a calm map grid; one optimal path highlighted, small weight/fuel gauges beside two nodes. Accent blue on the chosen route only.*
-- **`validacion-juicio-expertos-v-de-aiken`** — *Several identical document cards with checkmark rows feeding into one summary card with a small bar gauge; a signature rule-line motif at the base. Accent blue on the summary card only.*
-- **`empleo-pertinente-reglas-ocde`** — *A sorting diagram: scattered dots on the left resolved into two labeled lanes (horizontal/vertical fit) on the right, clean dividers. Accent blue on the resolved lanes only.*
-- **`postgresql-vs-firestore`** — *A balanced two-column diagram: left a relational grid of linked tables, right a cluster of floating document cards, a thin divider between. Accent blue on the divider and one key node only.*
-- **`validar-correos-antes-de-una-campana`** — *A funnel of small envelope nodes passing a verification gate; a few bounce away as faint outlines, the valid ones continue as solid nodes. Accent blue on the gate only.*
-- **`por-que-redisene-mi-portafolio`** — *A before/after split: left a noisy dense block, right the same content as a calm ordered grid with a ruler cota underneath. Accent blue on the "after" ruler only.*
-
-### Automatización para PYMES (acento ámbar)
-- **`excel-que-no-se-rompe`** — *A spreadsheet grid where columns are read by name (small tags on headers) rather than position; one column is moved and the connection re-routes cleanly. Accent amber on the name tags only.*
-- **`robot-sunat-playwright`** — *A stepped automation flow over a muted government-portal abstraction, with one step marked as a human checkpoint (a small pause/hand-off marker, no literal hand). Accent amber on the human checkpoint only.*
-- **`tres-tareas-para-automatizar`** — *Three small repeating-task loops (order, inventory, data) each collapsing into a single clean arrow. Accent amber on the three arrows only.*
-
-### Herramientas e IA (acento verde azulado)
-- **`leer-vouchers-yape-con-ocr`** — *A payment-receipt card abstracted to three highlighted fields (amount, date, operation id) being read into a structured row, a crop/scan frame over it. Accent teal on the three read fields only.*
-- **`bot-whatsapp-a-pedido-estructurado`** — *A free-text chat bubble transforming into a structured order card with line items and a total, a validation check against a small menu list. Accent teal on the structured card only.*
-
-### Aprendiendo medición (acento verde medido)
-- **`eventos-ga4-portafolio`** — *A tidy event schema: named event chips connecting to a small bar chart, a consent toggle set to "denied by default". Accent measured-green on the bars only.*
-
----
-
-## 3. Conceptos inline opcionales (1 por nota de proyecto)
-
-Para usar **dentro** del `.mdx`, después del diagrama, como refuerzo visual. Mismo `BASE_STYLE`.
-
-- **`loginv-punto-de-reorden-02`** (obsoleto: LogINV no calcula ROP; no generar) — *Close abstract of the reorder-point formula visualized: average daily demand × lead time + safety stock, as three stacked bars summing into a threshold marker. Accent blue.*
-- **`optimizar-vuelos-cp-sat-02`** — *Constraint model view: hard constraints (weight, fuel, capacity) as locked bars, the solver picking a feasible combination. Accent blue.*
-- **`leer-vouchers-yape-con-ocr-02`** — *The preprocessing pipeline: full capture → cropped region → grayscale+threshold → read fields, four calm panels left to right. Accent teal.*
-- **`bot-whatsapp-a-pedido-estructurado-02`** — *The JSON schema of an order shown as a clean labeled card (items, modifiers, total) with a check mark on "validated against menu". Accent teal.*
-
----
-
-## 3.bis · Apps privadas: artículo con capturas reales (v4.2)
-
-> **Plan completo y operativo para el agente de captura:** `docs/09-CAPTURAS-APPS-PRIVADAS.md` (incluye el script de anonimización, rutas de guardado, GIFs y la hoja de entrega). Esta sección es el resumen.
-
-Algunos proyectos son **apps de un solo usuario** y se les **ocultó el enlace y el repo** (bolsa/galería, `isPrivate: true`): PrestaFacilito, LogINV, LogiFlow, DataWeave BI, Coralia, Sistema Obra. En vez de enlace, se documentan como **artículo/caso con capturas reales estilizadas**, sin link ni repositorio.
-
-**Flujo de captura (acordado con Sebastián):**
-1. Sebastián **inicia sesión** en la app dentro del navegador de Claude (Claude nunca escribe credenciales).
-2. Claude navega las pantallas pertinentes y **toma capturas** (inicio, flujo principal, estados con datos).
-3. **Manejo de datos:** las capturas se marcan visualmente como **"datos de referencia, no reales"**. Si una pantalla muestra **datos identificables de terceros** (nombre completo + monto + teléfono/DNI de un prestatario real), Claude **ofusca o recomienda reemplazar por datos simulados** antes de publicar (privacidad de terceros y `CLAUDE.md` regla 7). No se publica un link ni el repo.
-4. Claude **estiliza** (recorte, marco de marca, etiqueta) y arma el artículo explicando qué resuelve la app, el flujo y las decisiones — como los casos (06-CONTENIDO §4), sin métricas inventadas.
-
-**Prioridad de captura:** PrestaFacilito (cronograma, OCR de voucher, cobranzas) → LogINV (stock, ROP, caducidad) → DataWeave/LogiFlow (tableros) → Coralia/Sistema Obra.
-
-**Dónde van las imágenes:** `public/img/proyectos/<slug>/<n>.webp`, referenciadas desde el `.mdx` del caso. Alt descriptivo y, en el pie, "Captura con datos de referencia, no reales".
-
----
-
-## 4. Control de calidad antes de publicar
-
-- [ ] 16:9, 1600 × 900, WebP < 200 KB (o captura recortada con `<Figure simulated />`), mirada al 100 % buscando neón/3D/stock.
-- [ ] Un solo acento, el del pilar; el resto en Índigo Nocturno + Papel frío.
-- [ ] Sin texto legible dentro de la imagen (evita faltas y se ve genérico).
-- [ ] `coverAlt` escrito: describe lo que se ve, no "imagen de portada".
-- [ ] Se ve bien en claro y oscuro (la imagen es la misma; por eso fondo neutro, no blanco puro ni negro puro).
+### Con diagrama editorial en 2 tintas en `public/img/notas/` (8 notas, `1600 × 900` WebP)
+- `optimizar-vuelos-cp-sat.webp`
+- `validacion-juicio-expertos-v-de-aiken.webp`
+- `excel-que-no-se-rompe.webp`
+- `robot-sunat-playwright.webp`
+- `postgresql-vs-firestore.webp`
+- `eventos-ga4-portafolio.webp`
+- `tres-tareas-para-automatizar.webp`
+- `por-que-redisene-mi-portafolio.webp`

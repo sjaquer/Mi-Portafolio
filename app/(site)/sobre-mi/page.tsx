@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { HeroFigure } from "@/components/brand/hero-figure";
-import { MeasureRule } from "@/components/brand/measure-rule";
+import { IconArrowRight } from "@tabler/icons-react";
 import { CvButton } from "@/components/sections/cv-button";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { profile } from "@/content/profile";
 import { jsonLdGraph, profilePageJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,9 +13,6 @@ export const metadata: Metadata = pageMetadata({
     "Estudiante de Administración y Negocios Internacionales que construye herramientas web y automatizaciones para negocio, y mide si funcionan.",
   path: "/sobre-mi",
 });
-
-// 02-PRD.md §8.4. TODO(Sebastián): revisar la historia en primera persona y agregar la línea
-// "fuera del trabajo" (no hay dato en los documentos).
 
 const principles = [
   {
@@ -53,32 +49,27 @@ export default function SobreMiPage() {
         }}
       />
       <Section tight className="hero-ambient">
-        <div className="grid gap-7 md:grid-cols-12">
-          <div className="md:col-span-8">
-            <p className="mb-3 text-label-mono text-accent-600">Sobre mí</p>
-            <h1 className="text-h1">De Administración al código</h1>
-            <div className="mt-6 flex max-w-prose flex-col gap-4">
-              <p className="text-lead text-ink-900">
-                Estudio Administración y Negocios Internacionales en la Universidad Norbert Wiener y
-                egreso en diciembre de 2026. En el camino descubrí que lo que más me gusta es
-                convertir un proceso manual en una herramienta que funcione sola.
-              </p>
-              <p>
-                Como freelance, desarrollé integraciones para retail conectando Shopify, el CRM y
-                Google Sheets para eliminar la digitación manual de pedidos, además de plataformas
-                de gestión de inventarios (LogINV) y cobranzas (PrestaFacilito). En Big Jack Burgers
-                construí, como único programador, el sistema de pedidos y cocina en tiempo real.
-                Hoy, en la Dirección de Desarrollo Profesional y Alumni de la universidad, lideré la
-                plataforma de empleabilidad y los flujos de comunicación con estudiantes.
-              </p>
-              <p>
-                Mi formación en negocios es la razón por la que empiezo preguntando qué tiene que
-                cambiar y cómo lo vamos a medir. El código viene después.
-              </p>
-            </div>
-          </div>
-          <div className="hidden md:col-span-4 md:block">
-            <HeroFigure className="mx-auto max-w-xs" />
+        <div className="max-w-prose">
+          <p className="mb-3 text-label-mono text-accent-600">Sobre mí</p>
+          <h1 className="text-h1">De Administración al código</h1>
+          <div className="mt-6 flex flex-col gap-4">
+            <p className="text-lead text-ink-900">
+              Estudio Administración y Negocios Internacionales en la Universidad Norbert Wiener y
+              egreso en diciembre de 2026. En el camino descubrí que lo que más me gusta es
+              convertir un proceso manual en una herramienta que funcione sola.
+            </p>
+            <p>
+              Como freelance, desarrollé integraciones para retail conectando Shopify, el CRM y
+              Google Sheets para eliminar la digitación manual de pedidos, además de plataformas de
+              gestión de inventarios (LogINV) y cobranzas (PrestaFacilito). En Big Jack Burgers
+              construí, como único programador, el sistema de pedidos y cocina en tiempo real. Hoy,
+              en la Dirección de Desarrollo Profesional y Alumni de la universidad, lideré la
+              plataforma de empleabilidad y los flujos de comunicación con estudiantes.
+            </p>
+            <p>
+              Mi formación en negocios es la razón por la que empiezo preguntando qué tiene que
+              cambiar y cómo lo vamos a medir. El código viene después.
+            </p>
           </div>
         </div>
       </Section>
@@ -86,12 +77,11 @@ export default function SobreMiPage() {
       <Section aria-labelledby="como-trabajo" className="border-t border-border">
         <SectionHeader id="como-trabajo" label="Cómo trabajo" title="Cuatro principios" tone="accent" />
         <ol className="grid gap-6 md:grid-cols-2">
-          {principles.map((p, i) => (
+          {principles.map((p) => (
             <li
               key={p.title}
-              className="reveal case-card-surface flex flex-col gap-2 rounded-lg border border-border bg-surface p-5 shadow-sm"
+              className="reveal glass-panel flex flex-col gap-2 rounded-lg p-5 sm:p-6"
             >
-              <span className="font-mono text-label text-accent-600 tabular-nums">0{i + 1}</span>
               <h3 className="text-h3">{p.title}</h3>
               <p className="text-ink-700">{p.body}</p>
             </li>
@@ -100,7 +90,12 @@ export default function SobreMiPage() {
       </Section>
 
       <Section aria-labelledby="aprendiendo" className="border-t border-border">
-        <SectionHeader id="aprendiendo" label="Ahora" title="Qué estoy aprendiendo" tone="cyan" />
+        <SectionHeader
+          id="aprendiendo"
+          label="Formación continua"
+          title="Qué estoy profundizando"
+          tone="accent"
+        />
         <ul className="flex max-w-prose list-disc flex-col gap-2 pl-5">
           {learning.map((l) => (
             <li key={l}>{l}</li>
@@ -110,11 +105,21 @@ export default function SobreMiPage() {
 
       <section className="border-t border-border py-8 lg:py-9">
         <Container>
-          <div className="reveal case-card-surface rounded-lg border border-border bg-surface p-6 shadow-sm lg:p-8">
-            <MeasureRule className="mb-5" />
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <p className="max-w-prose text-lead text-ink-900">{profile.availability}.</p>
-              <CvButton location="about" />
+          <div className="reveal glass-panel flex flex-col gap-5 rounded-lg p-6 md:flex-row md:items-center md:justify-between lg:p-8">
+            <p className="max-w-prose text-lead text-ink-900">
+              Si tu equipo necesita convertir un proceso complejo en producto funcional, conversemos.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+              <CvButton location="about" variant="secondary" />
+              <Button
+                href="/contacto"
+                variant="primary"
+                size="lg"
+                cta="about_contact"
+                icon={<IconArrowRight size={20} stroke={1.5} aria-hidden />}
+              >
+                Escribirme
+              </Button>
             </div>
           </div>
         </Container>

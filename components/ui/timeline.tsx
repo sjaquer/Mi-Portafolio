@@ -53,16 +53,7 @@ export function Timeline({
               {compact ? (
                 <>
                   <p className="max-w-prose text-ink-700">{e.scope}</p>
-                  <ul aria-label="Responsabilidades" className="mt-1 flex flex-wrap gap-2">
-                    {e.focus.map((f) => (
-                      <li
-                        key={f}
-                        className="inline-flex items-center rounded-full border border-border/80 bg-surface/75 px-3 py-1 text-label font-medium text-ink-700"
-                      >
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-small text-ink-500">{e.focus.join(" · ")}</p>
                 </>
               ) : (
                 <ul className="flex flex-col gap-1 text-ink-700">

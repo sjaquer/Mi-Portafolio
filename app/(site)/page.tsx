@@ -18,7 +18,7 @@ import { formatDate } from "@/lib/format";
 import { jsonLdGraph, profilePageJsonLd } from "@/lib/jsonld";
 import { readingTime } from "@/lib/reading-time";
 
-// Home (v9.0 — modo claro vivo, auroras detrás de vidrio real, tarjetas verticales, 03-DESIGN.md).
+// Home (v10.0 Editorial Craft — lienzo claro arquitectónico, cero badges/blobs IA).
 
 // Impacto: 1 tarjeta = 1 proyecto; la cifra y su fuente salen del caso (content/casos).
 const impactSpec = [
@@ -54,15 +54,15 @@ export default function Home() {
 
       <ChapterRail chapters={chapters} />
 
-      {/* Hero (v9.0): modo claro vivo con aurora difusa, titular monumental y dock de vidrio. */}
+      {/* Hero (v10.0): jerarquía tipográfica limpia, un solo acento vivo cobalto y stack integrado. */}
       <section
         id="inicio"
         aria-labelledby="hero-title"
-        className="hero-stage aurora-hero relative flex min-h-[calc(100svh-var(--spacing-header)-1rem)] flex-col justify-center overflow-x-clip py-6 sm:py-8 lg:py-10"
+        className="hero-stage hero-ambient relative flex min-h-[calc(100svh-var(--spacing-header)-1rem)] flex-col justify-center overflow-x-clip py-6 sm:py-8 lg:py-10"
       >
         <Container className="hero-compress flex flex-col justify-center">
           <div className="py-2 sm:py-4 lg:py-6">
-            <p className="hero-in mb-5 inline-flex items-center rounded-full border border-accent-600/20 bg-surface/75 px-4 py-2 text-small font-semibold text-accent-600 backdrop-blur-md">
+            <p className="hero-in mb-4 text-small font-semibold text-accent-600">
               Producto digital · Desarrollo web · Automatización
             </p>
 
@@ -91,25 +91,21 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-in glass-panel mt-7 rounded-lg px-5 py-4 lg:mt-8">
+            <div className="hero-in mt-8 border-t border-border pt-6">
               <HeroStack />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Impacto: tarjetas verticales en vidrio luminoso sobre aurora de color. */}
+      {/* Impacto en producción */}
       {impactItems.length > 0 && (
-        <Section
-          id="resultados"
-          aria-labelledby="resultados-title"
-          className="aurora-section border-t border-border/60"
-        >
+        <Section id="resultados" aria-labelledby="resultados-title" className="border-t border-border">
           <SectionHeader
             id="resultados-title"
-            label="Impacto en producción"
-            title="Resultados con base y periodo"
-            tone="cyan"
+            label="Impacto"
+            title="Resultados en producción"
+            tone="accent"
           />
           <ImpactCards items={impactItems} />
         </Section>
@@ -117,11 +113,7 @@ export default function Home() {
 
       {/* Proyectos destacados: grilla vertical de 3 columnas con captura y arquitectura. */}
       {featuredCases.length > 0 && (
-        <Section
-          id="casos"
-          aria-labelledby="casos-title"
-          className="aurora-section border-t border-border/60"
-        >
+        <Section id="casos" aria-labelledby="casos-title" className="border-t border-border">
           <SectionHeader
             id="casos-title"
             label="Proyectos destacados"
@@ -164,18 +156,9 @@ export default function Home() {
       )}
 
       {/* Trayectoria: rol, empresa, fechas, alcance y responsabilidades. Sin cifras duplicadas. */}
-      <Section
-        id="experiencia"
-        aria-labelledby="experiencia-title"
-        className="border-t border-border/60"
-      >
+      <Section id="experiencia" aria-labelledby="experiencia-title" className="border-t border-border">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
-          <SectionHeader
-            id="experiencia-title"
-            label="Trayectoria"
-            title="Dónde he trabajado"
-            flush
-          />
+          <SectionHeader id="experiencia-title" label="Trayectoria" title="Experiencia" flush />
           <Button
             href="/cv"
             variant="secondary"
@@ -189,19 +172,15 @@ export default function Home() {
         <Timeline items={profile.experience.slice(0, 3)} compact animatedRail />
       </Section>
 
-      {/* Notas: composición asimétrica en vidrio esmerilado con metadatos sans limpios. */}
+      {/* Notas técnicas: composición asimétrica con metadatos tipográficos limpios. */}
       {notes.length > 0 && leadNote && (
-        <Section
-          id="notas"
-          aria-labelledby="notas-title"
-          className="aurora-section border-t border-border/60"
-        >
+        <Section id="notas" aria-labelledby="notas-title" className="border-t border-border">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
             <SectionHeader
               id="notas-title"
               label="Notas técnicas"
-              title="Lo que estoy aprendiendo"
-              tone="cyan"
+              title="Decisiones y aprendizajes"
+              tone="accent"
               flush
             />
             <Button
@@ -230,7 +209,7 @@ export default function Home() {
                 )}
               </div>
               <p className="text-label font-medium text-ink-500 tabular-nums">
-                <span className="font-semibold text-cyan-600">{pillarLabel[leadNote.pillar]}</span>
+                <span className="font-semibold text-accent-600">{pillarLabel[leadNote.pillar]}</span>
                 {" · "}
                 <time dateTime={leadNote.date}>{formatDate(leadNote.date)}</time>
                 {" · "}
@@ -273,7 +252,7 @@ export default function Home() {
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col gap-2">
                         <p className="text-label font-medium text-ink-500 tabular-nums">
-                          <span className="font-semibold text-cyan-600">
+                          <span className="font-semibold text-accent-600">
                             {pillarLabel[n.pillar]}
                           </span>
                           {" · "}
@@ -311,17 +290,14 @@ export default function Home() {
         </Section>
       )}
 
-      {/* Cierre: tarjeta de vidrio luminoso sobre aurora suave con CTA directo. */}
-      <section
-        aria-labelledby="cta-final"
-        className="aurora-section border-t border-border/60 py-9 lg:py-10"
-      >
+      {/* Cierre editorial limpio */}
+      <section aria-labelledby="cta-final" className="border-t border-border py-9 lg:py-10">
         <Container>
           <div className="reveal glass-panel rounded-lg p-6 sm:p-7 lg:p-8">
-            <p className="inline-flex items-center rounded-full border border-cyan-600/20 bg-surface/75 px-3 py-1 text-label font-semibold text-cyan-600 backdrop-blur-md">
+            <p className="text-small font-semibold text-accent-600">
               Contacto directo · Respuesta en 1–2 días hábiles
             </p>
-            <div className="mt-5 max-w-prose">
+            <div className="mt-4 max-w-prose">
               <h2 id="cta-final" className="font-display text-h2 font-bold text-ink-900">
                 ¿Buscas a alguien que entienda el problema y construya la solución?
               </h2>
@@ -330,7 +306,7 @@ export default function Home() {
                 construya la herramienta y mida si funciona en producción, conversemos.
               </p>
             </div>
-            <div className="mt-7 flex flex-col gap-3 border-t border-border/70 pt-6 sm:flex-row sm:justify-end">
+            <div className="mt-7 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
               <CvButton location="final" variant="secondary" className="w-full sm:w-auto" />
               <Button
                 href="/contacto"

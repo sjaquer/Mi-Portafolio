@@ -51,7 +51,7 @@ export function ChapterRail({ chapters }: { chapters: readonly ChapterItem[] }) 
                 href={`#${c.id}`}
                 data-cta={`rail_${c.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`group flex min-h-control-sm items-center gap-2 rounded-sm px-2 font-mono text-label transition-colors duration-150 ease-standard ${
+                className={`group flex min-h-control-sm items-center gap-2 rounded-sm px-2 font-sans text-label font-medium transition-colors duration-150 ease-standard ${
                   isActive ? "text-ink-900" : "text-ink-500 hover:text-ink-900"
                 }`}
               >
@@ -64,7 +64,6 @@ export function ChapterRail({ chapters }: { chapters: readonly ChapterItem[] }) 
                 >
                   {c.label}
                 </span>
-                <span className="tabular-nums">{c.num}</span>
                 <span
                   aria-hidden
                   className={`h-px transition-all duration-200 ease-standard ${

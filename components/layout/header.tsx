@@ -43,7 +43,7 @@ export function Header() {
               variant="secondary"
               size="sm"
               cta="header_cv"
-              className="rounded-full"
+              className="rounded-md"
             >
               CV
             </Button>

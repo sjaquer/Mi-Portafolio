@@ -75,7 +75,7 @@ export default function ProyectosPage() {
             {gallery.map((g) => (
               <li
                 key={g.name}
-                className="reveal case-card-surface flex flex-col gap-3 rounded-lg border border-border bg-surface p-5 shadow-sm"
+                className="reveal glass-panel glass-panel-hover flex flex-col gap-3 rounded-lg p-5"
               >
                 <DraftNotice item={g} />
                 {g.image && (
@@ -124,7 +124,7 @@ export default function ProyectosPage() {
         </Section>
       )}
 
-      <Section aria-labelledby="laboratorio" className="border-t border-border bg-surface">
+      <Section aria-labelledby="laboratorio" className="border-t border-border">
         <SectionHeader
           id="laboratorio"
           label="Laboratorio"

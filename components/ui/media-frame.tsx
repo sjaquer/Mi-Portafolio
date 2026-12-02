@@ -33,7 +33,7 @@ export function MediaFrame({
   frameless = false,
   className = "",
 }: Props) {
-  const frame = frameless ? "" : "rounded-lg border border-border bg-brand-50";
+  const frame = frameless ? "" : "rounded-lg border border-border bg-surface-muted";
   return (
     <div className={`relative overflow-hidden ${frame} ${ratios[ratio]} ${className}`}>
       {src ? (
@@ -43,7 +43,7 @@ export function MediaFrame({
           fill
           sizes={sizes}
           priority={priority}
-          className="media-zoom object-cover"
+          className="media-zoom object-cover object-top"
         />
       ) : (
         <div aria-hidden className="absolute inset-0 flex items-center justify-center">

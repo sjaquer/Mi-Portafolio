@@ -1,28 +1,27 @@
 /*
- * Tokens del sistema de diseño — fuente: docs/03-DESIGN.md §15–§17 y §22.
+ * Tokens del sistema de diseño — Editorial Craft (v10.0).
  * Se declaran con @theme para que Tailwind genere solo clases de la escala
- * (bg-surface, text-ink-900, p-5…). Los valores por defecto de Tailwind se
- * anulan con `initial`: fuera de esta escala no existe ninguna clase.
+ * (bg-surface, text-ink-900, p-5…). Fuera de esta escala no existe ninguna clase.
  */
 
 @theme {
-  /* ── Color (tema claro por defecto · v9.0 Cobalto Vivo + Violeta + Cian) ── */
+  /* ── Color (tema claro por defecto · v10.0 Lienzo arquitectónico + Cobalto) ── */
   --color-*: initial;
-  --color-bg: #f4f7ff;
+  --color-bg: #fafafb;
   --color-surface: #ffffff;
-  --color-surface-muted: #ebf1ff;
-  --color-border: #d6e0f5;
-  --color-border-strong: #8ea0c6;
-  --color-ink-900: #0b1120;
-  --color-ink-700: #334155;
-  --color-ink-500: #52627d;
-  --color-brand: #1d4ed8;
+  --color-surface-muted: #f3f4f6;
+  --color-border: #e5e7eb;
+  --color-border-strong: #cbd5e1;
+  --color-ink-900: #0b0d12;
+  --color-ink-700: #374151;
+  --color-ink-500: #6b7280;
+  --color-brand: #2563eb;
   --color-accent-600: #2563eb;
   --color-accent-700: #1d4ed8;
   --color-accent-50: #eff6ff;
   --color-on-accent: #ffffff;
-  --color-violet-600: #7c3aed;
-  --color-violet-500: #8b5cf6;
+  --color-violet-600: #2563eb;
+  --color-violet-500: #3b82f6;
   --color-cyan-600: #0284c7;
   --color-cyan-400: #06b6d4;
   --color-emerald-500: #10b981;
@@ -31,20 +30,19 @@
   --color-danger-700: #e11d48;
   --color-focus: #2563eb;
 
-  /* Marca para piezas tonales (§6.7) */
-  --color-brand-50: #eff6ff;
-  --color-brand-900: #0b1437;
+  /* Marca para piezas tonales */
+  --color-brand-50: #f3f4f6;
+  --color-brand-900: #0b0d12;
 
-  /* Gráficos de datos y wayfinding (§9, v9.0 Cobalto / Cian / Esmeralda) */
+  /* Gráficos de datos (Cobalto / Cian / Esmeralda) */
   --color-chart-1: #2563eb;
-  --color-chart-2: #06b6d4;
-  --color-chart-3: #10b981;
-  --color-chart-other: #8ea0c6;
-  /* Variantes de texto: garantizan contraste AA en texto de tamaño pequeño. */
+  --color-chart-2: #0284c7;
+  --color-chart-3: #059669;
+  --color-chart-other: #9ca3af;
   --color-chart-2-text: #0284c7;
   --color-chart-3-text: #047857;
 
-  /* ── Tipografía (§16, v9.0: sans humana y limpia en todos los niveles) ── */
+  /* ── Tipografía (v10.0: sans humana en títulos, cuerpo y etiquetas) ── */
   --font-*: initial;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display:
@@ -81,7 +79,7 @@
   --text-metric--line-height: 1;
   --text-metric--letter-spacing: -0.04em;
 
-  /* ── Espaciado (§17.1, base 4 px) ─────────────────────────────────── */
+  /* ── Espaciado (base 4 px) ─────────────────────────────────────────── */
   --spacing-*: initial;
   --spacing-0: 0px;
   --spacing-px: 1px;
@@ -95,91 +93,90 @@
   --spacing-8: 64px;
   --spacing-9: 96px;
   --spacing-10: 128px;
-  /* Alturas de controles (§19.1) y header */
   --spacing-control-sm: 36px;
   --spacing-control-md: 44px;
   --spacing-control-lg: 52px;
   --spacing-header: 64px;
 
-  /* ── Layout (§17.2) ───────────────────────────────────────────────── */
+  /* ── Layout ────────────────────────────────────────────────────────── */
   --container-content: 1120px;
   --container-prose: 68ch;
   --container-chip: 16rem;
 
-  /* ── Radios y sombras (§17.3, v9.0 silueta contemporánea) ─────────── */
+  /* ── Radios y sombras físicas neutras ─────────────────────────────── */
   --radius-*: initial;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-lg: 16px;
   --radius-full: 999px;
 
   --shadow-*: initial;
-  --shadow-sm: 0 2px 6px rgb(15 23 42 / 0.05), 0 1px 2px rgb(15 23 42 / 0.04);
-  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.06), 0 14px 32px -8px rgb(37 99 235 / 0.12);
-  --shadow-lg: 0 8px 20px rgb(15 23 42 / 0.08), 0 24px 52px -12px rgb(37 99 235 / 0.18);
+  --shadow-sm: 0 1px 2px rgb(11 13 18 / 0.04), 0 1px 1px rgb(11 13 18 / 0.03);
+  --shadow-md: 0 2px 6px rgb(11 13 18 / 0.05), 0 10px 24px -10px rgb(11 13 18 / 0.1);
+  --shadow-lg: 0 4px 12px rgb(11 13 18 / 0.06), 0 20px 44px -14px rgb(11 13 18 / 0.14);
 
-  /* ── Movimiento (§11): duraciones 150 / 200 ms con duration-150 / duration-200 ── */
+  /* ── Movimiento ────────────────────────────────────────────────────── */
   --ease-*: initial;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ── Tema oscuro (§15.2, v9.0 vibrante sobre azul noche profundo) ───── */
+/* ── Tema oscuro secundario: carbón arquitectónico limpio ──────────────── */
 :root[data-theme="dark"] {
-  --color-bg: #070b16;
-  --color-surface: #10182b;
-  --color-surface-muted: #0c1324;
-  --color-border: #243252;
-  --color-border-strong: #5a6f9c;
+  --color-bg: #0a0c10;
+  --color-surface: #11141b;
+  --color-surface-muted: #181c26;
+  --color-border: #232836;
+  --color-border-strong: #374151;
   --color-ink-900: #f8fafc;
   --color-ink-700: #cbd5e1;
   --color-ink-500: #94a3b8;
-  --color-brand: #93c5fd;
-  --color-brand-50: #141e38;
-  --color-accent-600: #60a5fa;
-  --color-accent-700: #93c5fd;
+  --color-brand: #3b82f6;
+  --color-brand-50: #181c26;
+  --color-accent-600: #3b82f6;
+  --color-accent-700: #60a5fa;
   --color-accent-50: #172554;
-  --color-on-accent: #070b16;
-  --color-violet-600: #a78bfa;
-  --color-violet-500: #c4b5fd;
-  --color-cyan-600: #22d3ee;
-  --color-cyan-400: #38bdf8;
+  --color-on-accent: #ffffff;
+  --color-violet-600: #3b82f6;
+  --color-violet-500: #60a5fa;
+  --color-cyan-600: #38bdf8;
+  --color-cyan-400: #22d3ee;
   --color-emerald-500: #34d399;
   --color-success-700: #34d399;
   --color-warning-700: #fbbf24;
   --color-danger-700: #fb7185;
-  --color-focus: #60a5fa;
+  --color-focus: #3b82f6;
 
-  --color-chart-1: #60a5fa;
-  --color-chart-2: #22d3ee;
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #38bdf8;
   --color-chart-3: #34d399;
-  --color-chart-other: #5a6f9c;
-  --color-chart-2-text: #22d3ee;
+  --color-chart-other: #6b7280;
+  --color-chart-2-text: #38bdf8;
   --color-chart-3-text: #34d399;
 
   color-scheme: dark;
 }
 
-/* ── Superficie invertida para piezas tonales oscuras (§15.4) ─────────── */
+/* ── Superficie invertida para piezas tonales oscuras ─────────────────── */
 .surface-inverse {
-  --color-bg: #090f21;
-  --color-surface: #111b35;
-  --color-surface-muted: #182548;
-  --color-border: #24345c;
-  --color-border-strong: #647bb0;
+  --color-bg: #0a0c10;
+  --color-surface: #11141b;
+  --color-surface-muted: #181c26;
+  --color-border: #232836;
+  --color-border-strong: #374151;
   --color-ink-900: #f8fafc;
   --color-ink-700: #cbd5e1;
   --color-ink-500: #94a3b8;
-  --color-accent-600: #60a5fa;
-  --color-accent-700: #93c5fd;
+  --color-accent-600: #3b82f6;
+  --color-accent-700: #60a5fa;
   --color-accent-50: #172554;
-  --color-on-accent: #070b16;
-  --color-violet-600: #a78bfa;
-  --color-violet-500: #c4b5fd;
-  --color-cyan-600: #22d3ee;
-  --color-cyan-400: #38bdf8;
+  --color-on-accent: #ffffff;
+  --color-violet-600: #3b82f6;
+  --color-violet-500: #60a5fa;
+  --color-cyan-600: #38bdf8;
+  --color-cyan-400: #22d3ee;
   --color-emerald-500: #34d399;
   --color-success-700: #34d399;
-  --color-focus: #22d3ee;
+  --color-focus: #3b82f6;
   background: var(--color-bg);
   color: var(--color-ink-700);
   color-scheme: dark;

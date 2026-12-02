@@ -8,12 +8,12 @@ const icons = {
   prototipo: IconFlask,
 };
 
-/** Estado de un proyecto (§19.2): ícono + texto, nunca solo color. */
+/** Estado de un proyecto sin píldora decorativa (v10.0): ícono + texto limpio. */
 export function StatusBadge({ status }: { status: CaseStatus }) {
   const Icon = icons[status];
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-small text-ink-700">
-      <Icon size={16} stroke={1.5} aria-hidden />
+    <span className="inline-flex items-center gap-2 text-small font-medium text-ink-700">
+      <Icon size={16} stroke={1.5} className="text-accent-600" aria-hidden />
       {caseStatusLabel[status]}
     </span>
   );

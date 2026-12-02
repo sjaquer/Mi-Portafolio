@@ -46,9 +46,9 @@ export function PostCard({
         <PillarMotif pillar={n.pillar} className={row ? "sm:col-span-5 lg:col-span-4" : "mb-2"} />
       )}
       <div className={row ? "flex flex-col gap-3 sm:col-span-7 lg:col-span-8" : "contents"}>
-        <p className="text-label-mono text-ink-500 tabular-nums">
-          {pillarLabel[n.pillar]} · <time dateTime={n.date}>{formatDate(n.date)}</time> · {minutes}{" "}
-          min
+        <p className="text-label font-medium text-ink-500 tabular-nums">
+          <span className="font-semibold text-accent-600">{pillarLabel[n.pillar]}</span> ·{" "}
+          <time dateTime={n.date}>{formatDate(n.date)}</time> · {minutes} min
         </p>
         <Heading className="text-h3">
           <Link

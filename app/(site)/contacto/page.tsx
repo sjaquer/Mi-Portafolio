@@ -68,7 +68,7 @@ export default function ContactoPage() {
                   href={href}
                   data-cta={cta}
                   {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="group case-card-surface flex min-h-control-lg items-center gap-3 rounded-md border border-border bg-surface px-4 py-3 shadow-sm hover:bg-surface-muted"
+                  className="glass-panel glass-panel-hover group flex min-h-control-lg items-center gap-3 rounded-md px-4 py-3"
                 >
                   <Icon
                     size={24}

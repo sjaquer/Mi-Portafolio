@@ -4,9 +4,9 @@ import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { CaseTracker } from "@/components/analytics/case-tracker";
 import { CvButton } from "@/components/sections/cv-button";
 import { Button } from "@/components/ui/button";
-import { MeasureRule } from "@/components/brand/measure-rule";
 import { CaseFacts } from "@/components/ui/case-facts";
 import { CaseCover } from "@/components/ui/case-cover";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { Metric } from "@/components/ui/metric";
 import { ArticleToc } from "@/components/ui/article-toc";
 import { DraftNotice } from "@/components/ui/draft-notice";
@@ -80,7 +80,7 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="hero-ambient border-b border-border">
-        <Container className="pt-6 pb-8">
+        <Container className="pt-6 pb-7">
           <Button
             href="/proyectos"
             variant="ghost"
@@ -119,9 +119,18 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
               <Metric {...c.result} />
             </div>
           </header>
-          <MeasureRule className="mt-7" />
-          {/* Portada: plano del flujo del caso (§6.8), se traza al entrar en pantalla (§11.2). */}
-          <CaseCover c={c} labelled className="mt-7" />
+          {c.showcase?.image ? (
+            <MediaFrame
+              src={c.showcase.image.src}
+              alt={c.showcase.image.alt}
+              ratio="video"
+              priority
+              sizes="(min-width: 1024px) 1040px, 100vw"
+              className="mt-7"
+            />
+          ) : (
+            <CaseCover c={c} labelled className="mt-7" />
+          )}
         </Container>
       </div>
 

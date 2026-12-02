@@ -81,7 +81,6 @@ export default function CvPage() {
         <Block id="perfil" title="Perfil">
           <p className="max-w-prose text-lead text-ink-900">{profile.tagline}</p>
           <p className="mt-3 max-w-prose">{profile.summary}</p>
-          <p className="mt-3 text-small text-ink-500">{profile.availability}.</p>
         </Block>
 
         <Block id="experiencia" title="Experiencia">
