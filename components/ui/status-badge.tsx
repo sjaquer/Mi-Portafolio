@@ -1,8 +1,15 @@
-import { IconCircleCheck, IconFlask, IconPackage, IconProgressCheck } from "@tabler/icons-react";
+import {
+  IconCircleCheck,
+  IconCode,
+  IconFlask,
+  IconPackage,
+  IconProgressCheck,
+} from "@tabler/icons-react";
 import { caseStatusLabel, type CaseStatus } from "@/content/casos";
 
-const icons = {
+const icons: Record<CaseStatus, typeof IconCircleCheck> = {
   produccion: IconCircleCheck,
+  desarrollo: IconCode,
   qa: IconProgressCheck,
   entregado: IconPackage,
   prototipo: IconFlask,

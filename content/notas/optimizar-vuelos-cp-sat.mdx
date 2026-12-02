@@ -1,38 +1,38 @@
-Un operador de helicópteros tiene que decidir, cada día, qué vuela en cada tramo: pasajeros y carga que compiten por el mismo peso, con combustible que se gasta, paradas de reabastecimiento y prioridades que no se pueden saltar. Lo resolvían a mano, en una pizarra. Construí **ORDEV**, un planificador que entrega el itinerario con su manifiesto por tramo. Lo interesante no es el resultado, sino el camino: empecé programando la solución y terminé declarando el problema.
+Un operador de helicópteros enfrenta cada mañana un rompecabezas donde todo compite entre sí: pasajeros y carga que comparten el mismo límite de peso máximo, autonomía de combustible con puntos fijos de reabastecimiento y prioridades operativas que no admiten excepciones. Durante mucho tiempo esto se armaba a mano en pizarra. Al construir **ORDEV**, un planificador de vuelos y manifiestos por tramo, descubrí por las malas la diferencia entre programar paso a paso una receta y **declarar matemáticamente las reglas para que un solver busque la mejor solución**.
 
-## El problema: demasiadas combinaciones para una pizarra
+## El problema: demasiadas restricciones cruzadas para «hacerlo a ojo»
 
-Planificar un vuelo no es ordenar una lista. Cada tramo tiene restricciones que se pisan entre sí:
+A primera vista, asignar vuelos parece ordenar pendientes por urgencia y subirlos al primer helicóptero disponible. En la operación real las restricciones se pisan unas con otras:
 
-- **Peso y capacidad**: pasajeros más carga no pueden pasar del máximo de la aeronave.
-- **Combustible**: hay autonomía limitada y puntos de reabastecimiento, no se vuela indefinidamente.
-- **Prioridad**: cierta carga o ciertos pasajeros tienen que salir sí o sí.
+- **Peso total y capacidad de cabina:** sumar un pasajero adicional puede obligar a bajar combustible o mover carga hacia otra escala.
+- **Autonomía y reabastecimiento:** una ruta directa sin escala puede consumir más combustible del permitido según el peso cargado, volviéndola inviable.
+- **Prioridad frente a aprovechamiento:** subir siempre el ítem número uno a la primera nave puede bloquear el espacio exacto que habría permitido mover tres envíos juntos más tarde.
 
-Con pocos elementos se hace a ojo. Con un día real de operación, las combinaciones explotan y "a ojo" significa dejar fuera algo prioritario o pasarse de peso sin notarlo.
+Con pocos bultos cualquiera arma una ruta aceptable en minutos. Con docenas de tramos y solicitudes cruzadas, hacerlo a mano termina dejando carga crítica en tierra o acercándose peligroso al margen de peso.
 
-## Lo que intenté primero (y por qué lo dejé)
+## Lo que intenté primero (y por qué colapsó)
 
-<Callout title="Lo que descarté" variant="warning">
-  La primera versión era un **algoritmo codicioso con reglas if/else**: ordenar por prioridad e ir
-  llenando cada vuelo hasta la capacidad. Funcionaba en los casos de ejemplo y fallaba en los
-  reales. Al llenar por prioridad, a veces bloqueaba peso que una combinación distinta habría
-  aprovechado mejor, o dejaba sin ruta una carga prioritaria porque el combustible ya no daba. Cada
-  caso raro que aparecía me obligaba a añadir otro `if`, y los `if` empezaban a contradecirse. Estaba
-  programando a mano la solución a un problema que es, en el fondo, de búsqueda.
+<Callout title="Lo que descarté: un algoritmo codicioso lleno de if/else" variant="warning">
+  Mi primera versión ordenaba solicitudes por prioridad e iba llenando cada tramo secuencialmente.
+  Pasaba todos mis ejemplos sencillos de prueba, pero se rompía en escenarios reales: al saturar un
+  vuelo temprano con carga prioritaria grande dejaba sin combustible o sin peso una combinación
+  mucho mejor del turno completo. Cada caso nuevo me obligaba a parchar un `if` extra, y las
+  reglas empezaron a contradecirse entre sí. Estaba programando a mano un problema que en esencia es
+  de optimización combinatoria.
 </Callout>
 
-El síntoma claro de que iba por mal camino: no podía demostrar que el plan fuera factible, solo que "parecía bien". En logística con peso y combustible, "parece bien" no alcanza.
+El síntoma decisivo de que ese enfoque no escalaba llegó cuando alguien me preguntó: *«¿Cómo sabes que no existe una combinación que mueva más carga sin violar seguridad?»*. Con reglas `if/else`, yo solo podía decir que el código no dio error, nunca demostrar factibilidad ni optimalidad.
 
-## Qué hice: declarar las reglas y dejar que el solver busque
+## Qué hice: modelar restricciones con CP-SAT (OR-Tools)
 
-Cambié el enfoque por completo. En vez de escribir **cómo** llegar al plan, describí **qué** hace válido a un plan y dejé que un solver de restricciones (**CP-SAT**, de OR-Tools) encontrara uno óptimo:
+Cambié el enfoque de raíz: en lugar de escribir instrucciones de **cómo** construir la ruta, declaré usando el solver de programación por restricciones **CP-SAT (Google OR-Tools)** qué hace válido e ideal a un plan:
 
-- **Variables de decisión**: qué pasajero o carga va en qué tramo.
-- **Restricciones duras**: el peso no supera el máximo, el combustible alcanza entre reabastecimientos, la capacidad se respeta.
-- **Objetivo**: maximizar prioridad atendida (y minimizar tramos desperdiciados).
+- **Variables de decisión:** asignación de pasajeros, carga y combustible por cada tramo posible.
+- **Restricciones duras (inviolables):** límites máximos de peso al despegue, balance de autonomía entre paradas con recarga y capacidad física.
+- **Función objetivo:** maximizar la prioridad total atendida reduciendo tramos desperdiciados.
 
 <FlowDiagram
-  label="Del escenario a la ruta"
+  label="Del escenario a la ruta verificada"
   steps={[
     {
       tag: "Entrada",
@@ -42,7 +42,7 @@ Cambié el enfoque por completo. En vez de escribir **cómo** llegar al plan, de
     {
       tag: "Solver",
       title: "CP-SAT (OR-Tools)",
-      items: ["Restricciones duras", "Objetivo de prioridad", "Solución factible"],
+      items: ["Restricciones duras", "Búsqueda exacta", "Demuestra infactibilidad"],
       highlight: true,
     },
     {
@@ -53,14 +53,20 @@ Cambié el enfoque por completo. En vez de escribir **cómo** llegar al plan, de
   ]}
 />
 
-La diferencia de fondo: el solver **no puede** devolver un plan que viole el peso o el combustible, porque esas son restricciones del modelo, no comprobaciones que yo recuerde escribir después. Si no existe plan factible, lo dice; no inventa uno malo. Y cuando cambia un dato —una aeronave distinta, una parada menos—, ajusto la restricción, no la lógica entera.
+## Qué podía salir mal después
+
+Adoptar un solver resuelve la combinatoria, pero abre tres conflictos nuevos en operación que conviene anticipar desde el diseño:
+
+- **Escenarios imposibles donde el operador queda esperando sin explicación:** si alguien ingresa más carga prioritaria de la que físicamente soporta la flota en ese horario, el algoritmo `if/else` antiguo devolvía un plan roto o incompleto en silencio. CP-SAT declara el escenario **infactible**, pero en producto no basta devolver `INFEASIBLE`: hay que modelar qué restricción o demanda excede la capacidad para ayudar al planificador a decidir qué recorte hacer.
+- **Tiempos de cálculo disparándose en días grandes:** un problema NP-duro puede resolver en 200 ms para 10 vuelos y congelarse varios minutos si alguien carga demasiadas permutaciones sin cota. Fijar **tiempo límite de búsqueda (timeout)** garantizando devolver la mejor solución factible hallada hasta ese segundo evita pantallas colgadas manteniendo los márgenes de seguridad intactos.
+- **Confianza del operador humano frente a una «caja negra»:** un despachador de vuelos no confía en un itinerario automático si no ve la suma matemática debajo. Entregar junto a la ruta el **manifiesto detallado tramo por tramo** con peso acumulado y márgenes hace transparente cada decisión del modelo.
 
 ## Resultado
 
-ORDEV toma un escenario y devuelve el itinerario con el manifiesto de cada tramo y el peso verificado. **Es un proyecto propio y el código está abierto**, así que no tengo métricas de operación en producción que reportar; lo que sí puedo mostrar es la diferencia de diseño: pasé de un script frágil que había que parchear caso por caso a un modelo donde las reglas del negocio son explícitas y verificables.
+ORDEV recibe el escenario operativo y devuelve el itinerario completo con su manifiesto por tramo y pesos validados. Al ser un proyecto propio con código abierto no invento métricas de ahorro en producción; la ganancia concreta es de arquitectura y seguridad: pasar de un script frágil parcheado por excepciones a un modelo declarativo que **por construcción matemática** no puede violar una restricción de peso ni de autonomía.
 
 ## Qué aprendí
 
-- Cuando un problema tiene muchas restricciones que se pisan, **declararlas** le gana a programar la solución paso a paso.
-- Un buen modelo de optimización tiene una propiedad que un `if/else` no: **no puede** entregarte una respuesta que rompa las reglas.
-- Reconocer temprano que un problema es de búsqueda y no de reglas me habría ahorrado la primera versión entera. La próxima vez empiezo preguntando "¿esto es optimización?" antes de escribir el primer `if`.
+- Cuando distintas restricciones compiten por los mismos recursos finitos, **declarar las reglas del tablero** supera por mucho a intentar codificar los pasos de solución a mano.
+- Un solver aporta algo que ningún `if/else` te da: la certeza de que, si entrega una respuesta, todas las reglas duras del negocio se cumplen juntas.
+- Preguntar a tiempo «¿esto es un problema de flujo o un problema de optimización?» me habría ahorrado construir entera la primera versión descartada.

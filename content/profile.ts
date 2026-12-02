@@ -59,9 +59,9 @@ export const profile = {
   summaryShort:
     "Último ciclo de Administración y Negocios Internacionales. Hoy desarrollo herramientas internas en la Universidad Norbert Wiener.",
   location: "Lima, Perú",
-  availability: "Disponible para roles junior desde enero 2027",
-  /** Antetítulo del hero (con punto verde de disponibilidad). */
-  availabilityShort: "Disponible desde enero 2027 · Lima, Perú (Remoto)",
+  availability: "Disponible para roles junior en Lima o remoto",
+  /** Antetítulo secundario (uso en textos planos). */
+  availabilityShort: "Lima, Perú (Remoto)",
 
   /**
    * Stack del hero: íconos monocromáticos con tooltip. `usedIn` nombra solo proyectos
@@ -90,19 +90,20 @@ export const profile = {
       to: null,
       location: "Lima",
       highlights: [
-        "Lideré el desarrollo y producto de Empleabilidad Wiener (bolsa laboral, creador de CV con IA y feria virtual en Next.js, Supabase/PostgreSQL, Docker, Microsoft Entra ID y Playwright E2E), unificando tres plataformas de terceros en una propia. En producción desde oct. 2026.",
-        "Construí un sistema de difusión por correo con segmentación, personalización y lista de exclusión (Ley 29733): el envío de campañas de 8 000 correos pasó de horas a tan solo 5–10 minutos.",
-        "Desarrollé micrositios, landings y portal de formularios con validación de identidad contra padrón institucional y tableros en tiempo real para encuestas NPS y seguimiento de egresados.",
-        "Automaticé la extracción y publicación de convocatorias laborales 24/7 mediante un bot con IA (Python, Playwright, LLM local y Gemini) y depuración de bases de datos de empresas.",
+        "Lideré el producto, arquitectura y desarrollo completo de Empleabilidad Wiener (bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel admin en Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright), unificando tres plataformas de terceros en una propia. En producción desde oct. 2026.",
+        "Construyo el motor interno de difusión y datos del área (en desarrollo con salida prevista a inicios de 2027): carga controlada desde Azure Synapse DWH, segmentación, baja automática bajo Ley 29733 y envío por lotes que en piloto interno pasó de 1–2 horas manuales a 5–10 minutos.",
+        "Desarrollé micrositios, landings y el portal público de formularios con padrón mínimo por DNI, asistencia con QR rotativo, cartas de presentación verificables y tableros para encuestas NPS y seguimiento de egresados.",
+        "Automaticé la ingesta de convocatorias laborales 24/7 con un pipeline de IA en capas (Python, Playwright, extensión Chrome, Ollama/Gemini y API REST con respaldo a convocatorias externas).",
       ],
       scope:
-        "Lidero el producto y el desarrollo de las herramientas digitales del área: portal de empleabilidad, difusión por correo, formularios y automatización de convocatorias.",
+        "Lidero el producto y el desarrollo de las herramientas digitales del área: portal de empleabilidad (en producción), motor interno de difusión (rumbo a 2027), formularios e ingesta automatizada.",
       focus: ["Arquitectura full-stack", "QA automatizado", "Producto interno"],
       metric: {
         value: "5–10 min",
         before: "1–2 h",
-        label: "por campaña de correo, antes enviada a mano en tandas",
-        context: "Universidad Norbert Wiener · estimado por campaña, antes vs. después del sistema",
+        label: "por campaña de correo en piloto interno (salida prevista inicios 2027)",
+        context:
+          "Universidad Norbert Wiener · piloto de difusión (en desarrollo): tandas manuales vs. motor por lotes",
         measured: true,
       },
       stack: ["Next.js", "Supabase/PostgreSQL", "Docker", "Playwright", "Python"],
@@ -137,7 +138,7 @@ export const profile = {
       highlights: [
         "Integré Shopify, CRM (Kommo) y Google Sheets mediante APIs REST y webhooks para retail (Dearel), reduciendo las tareas administrativas manuales en 30%.",
         "Desarrollé LogINV, sistema de inventario para una iglesia: escaneo de códigos con el celular, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio.",
-        "Construí PrestaFacilito (gestión de préstamos y cobranzas con lectura OCR de comprobantes de pago) y tableros de BI para control de inventario y ventas.",
+        "Construí PrestaFacilito (gestión privada de préstamos, alquileres y cobranzas con interés atrasado sin recargos, lectura OCR local de comprobantes y respaldo automático en Drive) y tableros de BI para control de inventario y ventas.",
       ],
       scope:
         "Construyo integraciones y sistemas a medida para pequeños negocios: retail, inventario y cobranzas.",
@@ -286,15 +287,15 @@ export const profile = {
     },
     {
       q: "¿Qué productos en producción ha construido?",
-      a: "El portal y CMS de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe y ferialaboralonline.uwiener.edu.pe): bolsa laboral, creador de CV con IA y feria virtual. También el sistema administrativo interno con buscador rápido de alumnos y difusión masiva de correos, el ecosistema de pedidos en tiempo real de Big Jack Burgers, el sistema de inventario LogINV para una iglesia, PrestaFacilito y portales de formularios con validación.",
+      a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV con IA, asesorías 1 a 1 y feria virtual; además del ecosistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
     },
     {
       q: "¿Qué resultados medidos tiene?",
-      a: "−35 % de tiempo de procesamiento por pedido en Big Jack Burgers, −30 % en tareas manuales integrando Shopify con CRM en retail, y campañas de 8 000 correos de más de 4 horas a tan solo 5–10 minutos. Cada cifra con su base y periodo documentado.",
+      a: "−35 % de tiempo de procesamiento por pedido en Big Jack Burgers, −30 % en tareas manuales integrando Shopify con CRM en retail, 3 plataformas reemplazadas por una propia en UWiener, y campañas de 8 000 correos de 1–2 horas a 5–10 minutos en piloto interno (en desarrollo, salida prevista inicios 2027).",
     },
     {
       q: "¿Para qué roles está disponible?",
-      a: "Roles junior de Analista de Producto, Product Engineer, desarrollo de soluciones de negocio, desarrollo web y automatización de procesos, desde enero 2027, en Lima o remoto.",
+      a: "Roles junior de Analista de Producto, Product Engineer, desarrollo de soluciones de negocio, desarrollo web y automatización de procesos, en Lima o remoto.",
     },
     {
       q: "¿Con qué tecnologías trabaja?",
@@ -310,7 +311,7 @@ export const profile = {
     whatsapp: "51946978919",
   },
 
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-02",
 } as const;
 
 export type Profile = typeof profile;

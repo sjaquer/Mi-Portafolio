@@ -1,63 +1,117 @@
-PrestaFacilito es un sistema privado para administrar préstamos y cobranzas: cronograma de pagos con mora que se calcula sola, lectura por OCR de los comprobantes de Yape o Plin para no digitar montos, y un registro de cada acción. Como es una herramienta de **un solo usuario y con datos sensibles**, no comparto el enlace ni el repositorio. Lo explico aquí con capturas de **datos de referencia, no reales** (los nombres y montos que se ven están simulados).
+## Contexto
 
-## Contexto de negocio
+**PrestaFacilito** es una aplicación web privada —diseñada para dos operadores y uso móvil en soles (`S/`)— destinada a administrar cartera personal de préstamos, alquileres mensuales y cobranzas del día a día. Como trabaja con datos personales y financieros sensibles, tanto el acceso como el repositorio son privados; aquí explico las decisiones de producto y muestro capturas generadas con datos de referencia simulados.
 
-Prestar dinero de forma personal es, en el fondo, un problema de datos: quién debe, cuánto, desde cuándo, qué pagó y qué falta. Todo eso solía vivir en una hoja de cálculo que crecía sola y que, cada mes, había que cuadrar a mano.
+Prestar o cobrar alquileres a pequeña escala parece sencillo al empezar, pero termina siendo un problema estricto de integridad de datos: saber exactamente quién debe, cuánto capital sigue abierto, qué intereses vencieron en meses previos y qué comprobante respalda cada depósito. Durante meses todo vivía en una hoja de cálculo manual cada vez más frágil.
 
-## El problema
+## Problema
 
-La hoja de cálculo fallaba en los tres momentos que más importan:
+La hoja de cálculo fallaba precisamente en los momentos donde un error genera pérdidas o discusiones incómodas con el cliente:
 
-- **Al registrar un pago**, el monto se escribía a mano desde la captura del Yape. Un dígito mal copiado desordenaba una cuota.
-- **Al revisar la cartera**, no había forma rápida de ver quién estaba al día, quién por vencer y quién en mora.
-- **Al conciliar**, los comprobantes vivían sueltos en el chat, sin quedar atados a la cuota que pagaban.
+- **Montos transcritos a ciegas:** cada abono llegaba como captura de Yape o Plin por WhatsApp y se digitaba a mano en la celda correspondiente; equivocar un dígito o confundir fecha desordenaba toda la secuencia siguiente.
+- **Confusión entre vencimientos atrasados y cobros del día:** cuando un cliente acumulaba un **interés atrasado** de meses anteriores y además le vencía una cuota nueva hoy, una hoja plana escondía una de las dos alertas o las sumaba mal en los totales diarios.
+- **Comprobantes sueltos sin respaldo confiable:** las capturas quedaban perdidas en chats, sin conciliación contra la cuota específica ni copias históricas de seguridad fuera del celular.
 
-## Lo que descarté
+## Enfoque
 
-La lectura de comprobantes la resolví con **OCR en el navegador** (Tesseract.js), después de descartar una API de OCR en la nube por costo y privacidad. El detalle de esa decisión está en la nota [Leer el monto de un voucher de Yape sin digitarlo](/notas/leer-vouchers-yape-con-ocr). Aquí me concentro en el producto completo.
+Diseñé el producto alrededor de una pregunta operativa concreta: **«¿a quién le cobro hoy, cuánto corresponde exactamente y qué comprobante lo respalda?»**. En lugar de imponer reglas arbitrarias en la interfaz, modelé el motor financiero en módulos puros de TypeScript cubiertos por más de 60 pruebas unitarias:
 
-## La solución
+<Callout title="Decisión: interés atrasado sin recargo y regla estricta de reparto">
+  En este negocio **no existen penalidades ni interés sobre interés**. Si un mes no se cubre el mínimo, el
+  saldo queda registrado como **interés atrasado** sin penalidad adicional, y cada nuevo abono se
+  imputa siempre en un orden inmutable: primero cubre el interés atrasado, luego el interés del mes
+  en curso y recién el excedente reduce el capital. Además, los **congelamientos temporales de
+  interés** exigen siempre rango cerrado (`fecha_inicio` a `fecha_fin`) para no dejar cuentas
+  congeladas indefinidamente por descuido.
+</Callout>
 
-Un sistema web que ordena la cobranza alrededor de una pregunta diaria: **¿a quién hay que cobrar hoy y cuánto?**
+<Callout title="Decisión: OCR local en el navegador con confirmación humana obligatoria" variant="info">
+  Descarté enviar capturas bancarias a APIs de IA o OCR en la nube por privacidad de los clientes y
+  latencia. **Tesseract.js** preprocesa y lee la zona del monto, fecha y operación directamente en
+  el dispositivo del operador, pero el botón final exige confirmación humana antes de conciliar la
+  cuota (el detalle completo está en la nota [Leer el monto de un voucher de Yape sin digitarlo](/notas/leer-vouchers-yape-con-ocr)).
+</Callout>
 
-### Panel de cobranzas del día
+## Qué podía salir mal después
 
-La pantalla de inicio responde esa pregunta: lo atrasado, lo que se cobra hoy, y la lista de clientes ordenada por estado (atrasado, por vencer, más adelante), con el monto exacto a cobrar por cada uno.
+Al operar préstamos, alquileres y archivos en producción aparecieron conflictos de segundo orden que obligaron a endurecer tanto las reglas del dominio como la arquitectura en la nube:
 
-![Panel de cobranzas de PrestaFacilito con totales del día y la lista de clientes por estado](/img/proyectos/prestafacilito/01-panel-cobranzas.jpg)
+- **El conflicto del «Hoy + atrasado» sin inflar los ingresos esperados:** un cliente con un interés atrasado al que además le vence la cuota hoy necesitaba aparecer **en ambas pestañas** de la pantalla de inicio (*Atrasados* y *Hoy*), para que no pase desapercibido en ninguno de los dos flujos. El riesgo inmediato era contar su deuda dos veces en la tarjeta KPI superior de «Cobrar hoy». Lo resolví etiquetándolo explícitamente (`Hoy + atrasado`) y separando el criterio visual del totalizador diario, que suma únicamente la porción correspondiente al vencimiento de hoy.
+- **Alquileres por mes calendario y pagos adelantados o excedentes:** en alquileres, si alguien pagaba un mes por adelantado o depositaba de más, el Excel perdía el hilo. Modelé imputación explícita por periodo (`periodo_mes`/`periodo_anio`), aplicando excedentes automáticamente al mes impago más antiguo sin adelantar cobros que aún no vencen dentro de «debe a la fecha».
+- **Pérdida de confianza en una única nube o borrado accidental:** depender solo de Supabase Storage para comprobantes sin copia legible en la herramienta que el dueño ya entiende generaba desconfianza. Conecté sincronización doble: los archivos se sirven rápido desde un bucket privado de Supabase Storage con JWT HttpOnly, pero cada documento se respalda al instante en **Google Drive** junto a un **Excel semanal consolidado** y recordatorios en **Google Calendar**.
+- **Diferencias entre entorno local y Vercel ESM:** Vercel ejecuta las Serverless Functions bajo Node ESM estricto, donde olvidar una sola extensión `.js` en un import relativo del servidor tumba toda la API en producción. Más allá de vigilarlo a mano, escribí un test automatizado que compila el grafo completo del servidor con `esbuild` antes de cada despliegue.
 
-_Captura con datos de referencia, no reales._
+## Solución
 
-### Detalle del préstamo: cronograma, mora y liquidación
+<FlowDiagram
+  label="Del comprobante al respaldo automático"
+  steps={[
+    {
+      tag: "Captura",
+      title: "Voucher Yape / Plin",
+      items: ["OCR local en el navegador", "El archivo no va a terceros"],
+    },
+    {
+      tag: "Motor puro",
+      title: "Imputación exacta",
+      items: ["Atrasado → mes → capital", "Alquileres por periodo"],
+      highlight: true,
+    },
+    {
+      tag: "Acción",
+      title: "Inicio y conciliación",
+      items: ["Vista Hoy + atrasado", "Confirmación humana"],
+    },
+    {
+      tag: "Respaldo",
+      title: "Drive + Excel + Calendar",
+      items: ["Copia de archivos en Drive", "Cronograma semanal y alertas"],
+    },
+  ]}
+/>
 
-Cada préstamo tiene su ficha: el mínimo de interés del mes, cuánto costaría liquidarlo hoy, el capital restante y el cronograma mes a mes. La mora y el reparto de cada abono (primero interés atrasado, luego el del mes, y el resto baja el capital) se calculan solos.
+### Panel diario de cobranzas y ficha financiera completa
 
-![Detalle de un préstamo con cronograma mes a mes, mora y monto para liquidar](/img/proyectos/prestafacilito/02-detalle-prestamo.jpg)
+La vista de **Inicio** responde de un vistazo qué está vencido, qué vence hoy y qué entra esta semana, alternando entre tarjetas táctiles o tabla de escritorio y recordando la preferencia por navegador. Al abrir cada préstamo, se muestran el mínimo mensual para estar al día, la cifra exacta para liquidar hoy, el desglose histórico de pagos y congelamientos y el cronograma completo calculado sin discrepancias.
 
-_Captura con datos de referencia, no reales._
+<Figure
+  src="/img/proyectos/prestafacilito/01-panel-cobranzas.jpg"
+  alt="Panel de cobranzas de PrestaFacilito con totales del día y la lista de clientes por estado"
+  caption="Inicio operativo: clasifica cobros atrasados y del día sin duplicarlos en los totales diarios. Datos de referencia."
+  simulated
+/>
 
-### Comprobantes leídos, no digitados
+<Figure
+  src="/img/proyectos/prestafacilito/02-detalle-prestamo.jpg"
+  alt="Detalle de un préstamo con cronograma mes a mes, interés atrasado y monto exacto para liquidar"
+  caption="Ficha del préstamo: cálculo limpio de interés atrasado sin recargos y cifra exacta de liquidación. Datos de referencia."
+  simulated
+/>
 
-Cada pago queda atado a su comprobante. El monto, la fecha y el número de operación se leen por OCR desde la captura; la persona confirma y el pago se concilia contra la cuota. En esta captura los comprobantes se muestran **difuminados a propósito**.
+### Vouchers conciliados y cartera con historial de pago
 
-![Bandeja de comprobantes de pago vinculados a cada cliente, con las imágenes difuminadas](/img/proyectos/prestafacilito/03-vouchers-ocr.jpg)
+Cada abono queda atado a su imagen de comprobante en Storage y Drive, y en la vista de clientes un sistema de puntaje propio (`Score A/B/C`) resume el comportamiento histórico de cumplimiento junto a accesos directos para llamar o escribir por WhatsApp cuando corresponde cobrar.
 
-_Comprobantes difuminados; datos de referencia, no reales._
+<Figure
+  src="/img/proyectos/prestafacilito/03-vouchers-ocr.jpg"
+  alt="Bandeja de comprobantes de pago vinculados a cada cliente, con las imágenes difuminadas"
+  caption="Bandeja de comprobantes vinculados a cada pago: lectura asistida por OCR local y confirmación antes de cerrar."
+  simulated
+/>
 
-### Cartera de clientes
-
-Los clientes se gestionan con su historial, su puntaje de comportamiento de pago y un acceso directo para llamar o escribir por WhatsApp.
-
-![Lista de clientes con puntaje de pago y accesos para llamar o escribir por WhatsApp](/img/proyectos/prestafacilito/04-clientes.jpg)
-
-_Datos de referencia, no reales (nombres y teléfonos simulados)._
+<Figure
+  src="/img/proyectos/prestafacilito/04-clientes.jpg"
+  alt="Lista de clientes con puntaje de pago y accesos para llamar o escribir por WhatsApp"
+  caption="Cartera de clientes con puntaje de comportamiento e historial consolidado. Datos de referencia simulados."
+  simulated
+/>
 
 ## Resultado
 
-El dato ya no se escribe: se lee, se confirma y se concilia. Eso **elimina la digitación manual** de los comprobantes —la fuente principal de errores de monto— y deja cada pago con su rastro contra la cuota. La cobranza del día dejó de depender de revisar una hoja: el sistema dice a quién cobrar y cuánto. No cronometré el proceso manual anterior, así que no doy una cifra de ahorro; lo honesto es decir que quitó la transcripción y ordenó la mora.
+La digitación manual de comprobantes —principal fuente de descuadres en la hoja anterior— quedó eliminada y cada pago quedó auditado contra su comprobante original y su cuota. Además de ordenar préstamos y alquileres bajo reglas explícitas cubiertas por pruebas automáticas, el sistema dejó respaldos autónomos en Google Drive y Excel para que la información siga siendo accesible incluso fuera de la aplicación web. No cronometré los tiempos previos sobre Excel, así que reporto el cambio verificable en precisión, trazabilidad y eliminación de transcripciones.
 
 ## Qué aprendí
 
-- Un sistema de cobranzas no administra préstamos: administra **el estado de cada cuota**. Diseñarlo alrededor de "¿a quién cobro hoy?" hizo el resto más simple.
-- Automatizar la captura del dato sin quitar la confirmación humana es lo que lo hace rápido **y** confiable.
-- Documentar un proyecto privado con capturas de datos de referencia permite mostrar el trabajo sin exponer a nadie ni dejar un enlace vulnerable.
+- Un buen software financiero de escala pequeña no busca impresionar con fórmulas complejas: busca **blindar definiciones exactas** (qué es atraso, qué entra en el cobro del día y qué orden sigue cada sol abonado) para que dos pantallas nunca se contradigan.
+- Automatizar la lectura sin quitar la confirmación del operador combina la velocidad del OCR con la seguridad de quien responde por el dinero.
+- Respaldar automáticamente hacia herramientas cotidianas (Drive y Excel) elimina la ansiedad de depender de una sola base de datos.

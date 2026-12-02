@@ -24,12 +24,18 @@ export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
       {items.map(({ c, org, motion }) => {
         const m = c.result;
         const countable = /^\D*\d+\D*$/.test(m.value);
+        const isDev = c.status === "desarrollo";
         return (
           <li
             key={c.slug}
             className="glass-panel glass-panel-hover flex flex-col rounded-lg p-5 sm:p-6"
           >
-            <h3 className="text-small font-semibold text-accent-600">{org}</h3>
+            <h3 className="text-small font-semibold text-accent-600">
+              {org}
+              {isDev && (
+                <span className="font-medium text-ink-500"> · En desarrollo (2027)</span>
+              )}
+            </h3>
             <p
               className={`mt-5 font-mono text-metric font-semibold tabular-nums ${isMeasured(m) ? "text-success-700" : "text-accent-600"}`}
             >
@@ -65,108 +71,167 @@ export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
   );
 }
 
-const mono = { className: "fill-ink-500 font-mono", fontSize: 13, fontWeight: 500 } as const;
+const mono = { className: "fill-ink-500 font-mono", fontSize: 11.5, fontWeight: 500 } as const;
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/* ── Big Jack: carril con fricción (antes) vs. carril directo (después) ─────────
-   El largo de cada carril es el tiempo por orden. Ambos avanzan al mismo ritmo; el de
-   después termina en el 65 % del recorrido. Los cuadros del carril de antes son los
-   traspasos manuales (leer, transcribir, avisar a cocina). */
+/* ── Big Jack: pasos manuales con fricción (antes) vs. orden directa al KDS (−35 %) ─ */
 function LanesMotion() {
-  const x0 = 62;
-  const L = 196;
-  const fast = Math.round(L * 0.65);
-  const lanes = [
-    {
-      y: 26,
-      len: L,
-      label: "Antes",
-      end: "100 %",
-      cls: "im-lane-slow",
-      tone: "fill-border-strong",
-    },
-    {
-      y: 74,
-      len: fast,
-      label: "Después",
-      end: "65 %",
-      cls: "im-lane-fast",
-      tone: "fill-emerald-500",
-    },
-  ];
+  const L = 228;
+  const fast = Math.round(L * 0.65); // 148
   return (
-    <svg viewBox="0 0 280 100" className="block h-auto w-full" aria-hidden focusable="false">
-      {lanes.map((ln) => (
-        <g key={ln.label}>
-          <text x={0} y={ln.y + 4} {...mono}>
-            {ln.label}
-          </text>
-          <rect x={x0} y={ln.y - 1} width={L} height={2} rx={1} className="fill-border" />
-          <rect
-            x={x0}
-            y={ln.y - 2}
-            width={ln.len}
-            height={4}
-            rx={2}
-            className={`im-trail ${ln.cls} ${ln.tone}`}
-          />
-          <circle
-            cx={x0 + ln.len}
-            cy={ln.y}
-            r={5}
-            className={`im-dot ${ln.cls} ${ln.tone}`}
-            style={vars({ "--len": `${-ln.len}px` })}
-          />
-          <text x={x0 + ln.len} y={ln.y + 20} textAnchor="end" {...mono}>
-            {ln.end}
-          </text>
-        </g>
-      ))}
-      {/* Traspasos manuales del flujo anterior. */}
+    <svg viewBox="0 0 280 124" className="block h-auto w-full" aria-hidden focusable="false">
+      <text x={0} y={14} {...mono}>
+        Antes · Chat → Copiar → Cocina
+      </text>
+      <rect x={0} y={32} width={L} height={4} rx={2} className="fill-border" />
+      <rect
+        x={0}
+        y={32}
+        width={L}
+        height={4}
+        rx={2}
+        className="im-trail im-lane-slow fill-border-strong"
+      />
       {[0.25, 0.5, 0.75].map((t) => (
         <rect
           key={t}
-          x={x0 + L * t - 4}
-          y={22}
-          width={8}
-          height={8}
-          rx={2}
+          x={L * t - 4}
+          y={29}
+          width={9}
+          height={9}
+          rx={2.5}
           className="fill-surface stroke-border-strong"
           strokeWidth={1.5}
         />
       ))}
+      <circle
+        cx={L}
+        cy={34}
+        r={5}
+        className="im-dot im-lane-slow fill-ink-500"
+        style={vars({ "--len": `${-L}px` })}
+      />
+      <text x={280} y={38} textAnchor="end" {...mono}>
+        100 %
+      </text>
+
+      {/* Cota vertical del 35 % ahorrado */}
+      <line
+        x1={fast}
+        y1={42}
+        x2={fast}
+        y2={100}
+        className="stroke-emerald-500 opacity-45"
+        strokeWidth={1.25}
+        strokeDasharray="2 3"
+      />
+
+      <text x={0} y={66} className="fill-ink-700 font-mono" fontSize={11.5} fontWeight={500}>
+        Después · Bot + Carta → Cocina
+      </text>
+      <rect x={0} y={84} width={L} height={4} rx={2} className="fill-border" />
+      <rect
+        x={0}
+        y={84}
+        width={fast}
+        height={4}
+        rx={2}
+        className="im-trail im-lane-fast fill-emerald-500"
+      />
+      <line
+        x1={fast + 6}
+        y1={86}
+        x2={L}
+        y2={86}
+        className="stroke-emerald-500 opacity-35"
+        strokeWidth={1.5}
+        strokeDasharray="3 3"
+      />
+      <circle
+        cx={fast}
+        cy={86}
+        r={5.5}
+        className="im-dot im-lane-fast fill-success-700"
+        style={vars({ "--len": `${-fast}px` })}
+      />
+      <text x={fast} y={109} textAnchor="end" {...mono}>
+        65 %
+      </text>
+      <text x={280} y={90} textAnchor="end" className="fill-success-700 font-mono" fontSize={12} fontWeight={600}>
+        −35 %
+      </text>
     </svg>
   );
 }
 
-/* ── Difusión: una tanda manual a la vez vs. lotes en paralelo ──────────────── */
+/* ── Difusión: Outlook manual por tandas vs. compuerta de bajas + lotes en paralelo ─ */
 function BatchesMotion() {
-  const W = 280;
-  const batches = Array.from({ length: 8 }, (_, i) => i);
+  const batches = Array.from({ length: 6 }, (_, i) => i);
+  const xStart = 64;
+  const W = 216;
   return (
-    <div>
-      <svg viewBox="0 0 280 112" className="block h-auto w-full" aria-hidden focusable="false">
-        <text x={0} y={10} {...mono}>
-          Antes · a mano, por tandas
-        </text>
-        <rect x={0} y={18} width={W} height={5} rx={2.5} className="fill-border" />
-        <rect
-          x={0}
-          y={18}
-          width={W * 0.12}
-          height={5}
-          rx={2.5}
-          className="im-trail im-batch-slow fill-border-strong"
-        />
-        <text x={0} y={44} {...mono}>
-          Después · lotes en paralelo
-        </text>
-        {batches.map((i) => (
+    <svg viewBox="0 0 280 124" className="block h-auto w-full" aria-hidden focusable="false">
+      <text x={0} y={13} {...mono}>
+        Antes · Outlook manual (1 tanda)
+      </text>
+      <rect x={0} y={21} width={280} height={4} rx={2} className="fill-border" />
+      <rect
+        x={0}
+        y={21}
+        width={38}
+        height={4}
+        rx={2}
+        className="im-trail im-batch-slow fill-border-strong"
+      />
+
+      <text x={0} y={46} className="fill-ink-700 font-mono" fontSize={11.5} fontWeight={500}>
+        Piloto · Filtro bajas → lotes paralelos
+      </text>
+
+      {/* Compuerta de exclusión */}
+      <rect
+        x={0}
+        y={56}
+        width={50}
+        height={48}
+        rx={6}
+        className="fill-surface stroke-accent-600"
+        strokeWidth={1.5}
+      />
+      <text
+        x={25}
+        y={76}
+        textAnchor="middle"
+        className="fill-accent-600 font-mono"
+        fontSize={10}
+        fontWeight={600}
+      >
+        FILTRO
+      </text>
+      <text
+        x={25}
+        y={92}
+        textAnchor="middle"
+        className="fill-ink-700 font-mono"
+        fontSize={10}
+        fontWeight={500}
+      >
+        Bajas
+      </text>
+
+      {batches.map((i) => {
+        const y = 58 + i * 8.5;
+        return (
           <g key={i}>
-            <rect x={0} y={52 + i * 7.5} width={W} height={4} rx={2} className="fill-border" />
+            <path
+              d={`M50 80 C57 80 57 ${y + 2} ${xStart} ${y + 2}`}
+              className="fill-none stroke-border-strong"
+              strokeWidth={1}
+            />
+            <rect x={xStart} y={y} width={W} height={4} rx={2} className="fill-border" />
             <rect
-              x={0}
-              y={52 + i * 7.5}
+              x={xStart}
+              y={y}
               width={W}
               height={4}
               rx={2}
@@ -174,74 +239,105 @@ function BatchesMotion() {
               style={vars({ "--i": i })}
             />
           </g>
-        ))}
-      </svg>
-      <p className="mt-2 text-right font-mono text-label text-ink-700 tabular-nums">
-        8 000 / 8 000 enviados
-      </p>
-    </div>
+        );
+      })}
+
+      <text x={280} y={120} textAnchor="end" className="fill-ink-700 font-mono" fontSize={11} fontWeight={500}>
+        8 000 / 8 000 en piloto
+      </text>
+    </svg>
   );
 }
 
-/* ── Empleabilidad: tres plataformas de terceros convergen en una propia ───── */
+/* ── Empleabilidad: 3 módulos dispersos convergen en un portal institucional único ── */
 function ConvergeMotion() {
-  const hub = { x: 222, y: 52 };
+  const hubX = 186;
+  const hubY = 28;
+  const hubW = 88;
+  const hubH = 68;
+  const targetX = hubX;
+  const targetY = hubY + hubH / 2; // 62
   const sources = [
-    { y: 16, label: "Bolsa" },
-    { y: 52, label: "CV" },
-    { y: 88, label: "Feria" },
+    { y: 10, cy: 23, label: "Bolsa" },
+    { y: 49, cy: 62, label: "CV IA" },
+    { y: 88, cy: 101, label: "Feria" },
   ];
-  const sx = 70;
   return (
-    <svg viewBox="0 0 280 108" className="block h-auto w-full" aria-hidden focusable="false">
+    <svg viewBox="0 0 280 124" className="block h-auto w-full" aria-hidden focusable="false">
       {sources.map((s, i) => (
         <g key={s.label}>
+          <rect
+            x={1}
+            y={s.y}
+            width={64}
+            height={26}
+            rx={5}
+            className="fill-surface stroke-border-strong"
+            strokeWidth={1.5}
+          />
+          <text
+            x={33}
+            y={s.y + 17}
+            textAnchor="middle"
+            className="fill-ink-700 font-mono"
+            fontSize={11}
+            fontWeight={500}
+          >
+            {s.label}
+          </text>
           <path
-            d={`M${sx} ${s.y}C${sx + 70} ${s.y} ${hub.x - 80} ${hub.y} ${hub.x - 20} ${hub.y}`}
+            d={`M65 ${s.cy} C118 ${s.cy} 135 ${targetY} ${targetX - 4} ${targetY}`}
             className="fill-none stroke-border-strong"
             strokeWidth={1.5}
             strokeDasharray="3 4"
           />
-          <text x={sx - 14} y={s.y + 4} textAnchor="end" {...mono}>
-            {s.label}
-          </text>
           <circle
-            cx={sx}
-            cy={s.y}
-            r={6}
-            className="fill-surface stroke-border-strong"
-            strokeWidth={1.5}
-          />
-          {/* Copia que viaja al centro y se funde en él. */}
-          <circle
-            cx={hub.x}
-            cy={hub.y}
-            r={6}
-            className="im-merge fill-ink-500"
-            style={vars({ "--dx": `${sx - hub.x}px`, "--dy": `${s.y - hub.y}px`, "--i": i })}
+            cx={targetX}
+            cy={targetY}
+            r={4}
+            className="im-merge fill-accent-600"
+            style={vars({ "--dx": `${65 - targetX}px`, "--dy": `${s.cy - targetY}px`, "--i": i })}
           />
         </g>
       ))}
-      <circle
-        cx={hub.x}
-        cy={hub.y}
-        r={18}
-        className="im-hub-ring fill-none stroke-emerald-500"
-        strokeWidth={2}
+
+      <rect
+        x={hubX}
+        y={hubY}
+        width={hubW}
+        height={hubH}
+        rx={10}
+        className="im-hub-ring fill-none stroke-accent-600"
+        strokeWidth={1.5}
       />
-      <circle cx={hub.x} cy={hub.y} r={18} className="fill-success-700" />
+      <rect
+        x={hubX}
+        y={hubY}
+        width={hubW}
+        height={hubH}
+        rx={10}
+        className="fill-surface stroke-accent-600"
+        strokeWidth={1.75}
+      />
       <text
-        x={hub.x}
-        y={hub.y + 4}
+        x={hubX + hubW / 2}
+        y={hubY + 30}
         textAnchor="middle"
-        className="fill-on-accent font-mono"
-        fontSize={12}
-        fontWeight={600}
+        className="fill-accent-600 font-display"
+        fontSize={22}
+        fontWeight={700}
       >
         1
       </text>
-      <text x={hub.x} y={hub.y + 38} textAnchor="middle" {...mono}>
-        Propia
+      <text
+        x={hubX + hubW / 2}
+        y={hubY + 50}
+        textAnchor="middle"
+        className="fill-ink-900 font-mono"
+        fontSize={10.5}
+        fontWeight={600}
+      >
+        Portal único
       </text>
     </svg>
   );

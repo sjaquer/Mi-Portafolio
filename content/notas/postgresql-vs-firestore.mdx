@@ -1,71 +1,71 @@
-En el último año construí sistemas sobre dos tipos de base de datos muy distintos. Los de pedidos e inventario —una hamburguesería, una obra comunitaria, almacenes— los hice sobre **Firestore**. La plataforma de empleabilidad, el sistema de difusión y el portal de formularios de la universidad, sobre **PostgreSQL**. No fue por gusto: cada proyecto empujó hacia uno. Esta nota cuenta qué decidió cada elección y en qué me equivoqué.
+En el último año construí plataformas sobre dos arquitecturas de datos opuestas. Los sistemas operativos de comida e inventario —**Big Jack RP** en la hamburguesería y **LogINV** en la iglesia— nacieron sobre **Firestore**. En cambio, el ecosistema universitario —el **Portal de Empleabilidad en producción**, el sistema público de **Formularios** y el motor interno de **Difusión en piloto rumbo a 2027**— vive sobre **PostgreSQL**.
 
-## La pregunta que importa
+No fue capricho tecnológico ni preferencia personal: la naturaleza de los errores que cada sistema podía tolerar empujó hacia un motor distinto. Esta nota resume la pregunta práctica que uso hoy para decidir, dónde acerté y qué me costó elegir Firestore cuando un proyecto creció hacia reportes.
 
-"¿SQL o NoSQL?" es una pregunta demasiado general. La que me sirvió fue más concreta:
+## La pregunta clave antes de elegir motor
 
-> ¿Qué pasa si dos datos que deberían coincidir dejan de coincidir?
+Debatir «¿SQL o NoSQL?» en abstracto casi nunca ayuda. La pregunta operativa que sí aclara la decisión desde el primer día es otra:
 
-Si la respuesta es "se corrige en la próxima actualización", un modelo de documentos en tiempo real suele bastar. Si la respuesta es "alguien recibe un correo que pidió no recibir" o "una empresa ve datos que no debería ver", necesitas que la base de datos haga cumplir las reglas, no solo tu código.
+> **¿Qué ocurre en el negocio si dos copias del mismo dato dejan de coincidir durante unos segundos o días?**
 
-## Dónde Firestore fue la decisión correcta
+Si la respuesta es «casi nada, se actualiza en la siguiente recarga y priorizamos sincronizar pantallas al vuelo», una base documental en tiempo real brilla. Si la respuesta es «una persona dada de baja recibe un correo que prohíbe la ley» o «una empresa suspendida descarga CVs ajenos», necesitas un motor relacional capaz de garantizar consistencia, integridad referencial y consultas complejas en la propia base.
 
-**Pedidos en cocina.** En el sistema de la hamburguesería, lo crítico era que un pedido apareciera en la pantalla de cocina en el momento en que se confirmaba. Firestore envía los cambios a todos los dispositivos conectados sin que yo programe esa sincronización. Para una pantalla que solo necesita "lo que hay que preparar ahora", es exactamente lo necesario.
+## Dónde Firestore ganó por velocidad operativa y tiempo real
 
-**Inventario ligero y en terreno.** En la obra comunitaria y en LogINV, las personas registran entradas y salidas desde el celular, a veces con mala señal. El modelo de documentos y la sincronización de Firebase hicieron que lanzar una primera versión tomara días, no semanas.
+- **Comandas en vivo en cocina (`Big Jack RP`):** lo crucial era que al confirmar una orden en caja o desde la carta web, apareciera en la pantalla de cocina al instante sin construir websockets ni colas propias. Los listeners en tiempo real de Firestore resolvieron esa sincronización desde el día uno.
+- **Inventarios de campo desde el celular (`LogINV`):** con voluntarios moviéndose entre salones con señal irregular, el modelo documental flexible permitió iterar pantallas rápidas en días mientras las reglas `firestore.rules` cerraban el acceso por rol y perfil activo.
 
-**Equipos pequeños, cambios frecuentes.** Cuando el formato de un producto o de una comanda cambia cada semana, no tener que migrar un esquema es una ventaja real.
+## Dónde PostgreSQL fue indispensable
 
-## Dónde necesité PostgreSQL
-
-**Una lista de exclusión que no puede fallar.** En el sistema de difusión de correos, una persona que se da de baja no debe recibir ninguna campaña más. Con una consulta relacional, la exclusión es parte de la misma consulta que arma el segmento: no depende de que cada pantalla "se acuerde" de filtrar.
-
-**Permisos por rol en datos compartidos.** La plataforma de empleabilidad tiene cinco roles sobre los mismos datos: ofertas, postulaciones, empresas. La decisión de qué puede ver cada uno vive en una tabla propia de usuarios y roles, cerca de los datos, no repartida en la interfaz.
-
-**Datos que se cruzan para responder preguntas.** El portal de formularios valida la identidad contra un padrón y guarda respuestas que después se analizan por facultad, carrera y evento. Esas preguntas son uniones y agregaciones: el terreno natural de SQL.
+- **Exclusiones legales y segmentación (`Difusión`):** garantizar que quien pidió no recibir correos quede excluido incluso de campañas programadas días antes exige cruzar segmentos, listas externas y tabla de bajas dentro de la misma consulta SQL relacional (`Drizzle ORM`), nunca confiando en filtros dispersos en el frontend.
+- **Cinco roles y permisos compartidos (`Empleabilidad Wiener`):** alumnos, egresados, empresas, administradores y superadministradores comparten ofertas, CVs congelados al postular y solicitudes de aprobación mutua. Tener claves foráneas, transacciones y consultas tipadas en el servidor evita inconsistencias entre pantallas.
+- **Cruces de acreditación (`Formularios`):** validar documentos contra el padrón mínimo y consolidar ~3,000 encuestas por carrera, facultad y cohorte pertenece naturalmente a uniones y agregaciones SQL.
 
 <FlowDiagram
-  label="Cómo elijo la base de datos"
+  label="Cómo decido el motor según la consecuencia del error"
   steps={[
     {
       tag: "Pregunta",
-      title: "¿Qué pasa si dos datos no coinciden?",
-      items: ["Se corrige solo", "O tiene consecuencias"],
+      title: "¿Si dos datos no coinciden?",
+      items: ["Solo afecta la vista actual", "O rompe reglas y reportes"],
     },
     {
       tag: "Firestore",
-      title: "Tiempo real y documentos",
-      items: ["Comandas en cocina", "Inventario desde el celular", "Esquema que cambia"],
+      title: "Tiempo real y agilidad",
+      items: ["Comandas de cocina", "Inventario en campo", "Esquemas flexibles"],
     },
     {
       tag: "PostgreSQL",
-      title: "Relaciones y reglas en la base",
-      items: ["Listas de exclusión", "Permisos por rol", "Análisis por segmento"],
+      title: "Integridad y cruces",
+      items: ["Exclusión legal y roles", "Transacciones complejas", "Analítica y reportes"],
       highlight: true,
     },
   ]}
 />
 
-## Lo que salió mal (y lo que aprendí de eso)
-
-**Lecturas que se multiplican.** En Firestore se paga y se espera por cada documento leído. En un sistema de ventas por teléfono, cada vez que un agente recargaba la cola se volvían a leer todos los leads. Terminé agregando una caché local con tiempo de expiración que muestra los datos guardados al instante y sincroniza en segundo plano. Funciona, pero es complejidad que una consulta SQL con paginación no habría necesitado.
-
-**Duplicar datos para poder consultarlos.** En un modelo de documentos, para mostrar un pedido con el nombre del cliente sueles copiar ese nombre dentro del pedido. Si el cliente lo corrige, hay que actualizarlo en todos lados. En una herramienta pequeña es manejable; en una con reportes, se vuelve una fuente de diferencias.
-
-<Callout title="Lo que descarté" variant="warning">
-  Usar una sola tecnología para todo "por consistencia". Habría sido más simple de mantener para mí,
-  pero habría forzado tiempo real artificial en la universidad o integridad relacional innecesaria
-  en una cocina. La consistencia que importa es la del criterio, no la de la herramienta.
+<Callout title="Lo que descarté: imponer una sola tecnología en todo por uniformidad" variant="warning">
+  Usar siempre el mismo motor simplifica mi entorno personal, pero habría forzado tiempo real
+  innecesario en trámites universitarios o rigidez pesada para prototipar una comanda nocturna. La
+  verdadera consistencia está en tu criterio al evaluar riesgos, no en usar el mismo martillo para
+  todo.
 </Callout>
+
+## Qué podía salir mal después (y la factura real que pagué en producción)
+
+La decisión más fácil del mes uno suele convertirse en la fricción técnica del mes seis. Dos golpes concretos me enseñaron los costos ocultos de NoSQL cuando cambian las preguntas del negocio:
+
+- **Lecturas multiplicadas y costos de escala al refrescar listas:** en Firestore pagas y esperas por cada documento leído. En **LogiFlow** —una cola de llamadas y pedidos telefónicos—, cada vez que un vendedor recargaba la vista volvía a leer toda la lista de leads abiertos. Tuve que construir una capa de caché local con expiración para responder al instante y sincronizar por detrás, añadiendo complejidad que una consulta SQL paginada con índices habría evitado desde la primera tarde.
+- **Datos duplicados envejeciendo en silencio:** en modelos documentales sueles copiar el nombre o teléfono del cliente dentro del pedido para pintarlo rápido sin múltiples lecturas. Cuando el cliente actualiza su contacto o dirección meses después y te piden cruzar reportes históricos de ventas o cobranzas, aparecen nombres distintos para la misma persona en distintos documentos.
+- **Subestimar cuándo un proyecto pequeño empezará a pedir reportes:** sistemas que nacen para operar rápido terminan casi siempre necesitando tableros, sumatorias por fecha y cruces contables; migrar de NoSQL a SQL cuando ya hay historial vivo cuesta el triple que haber modelado bien unas tablas desde el arranque.
 
 ## Mi regla actual
 
-1. Si el sistema **muestra el estado actual** a varias personas a la vez y el formato cambia seguido, empiezo con Firestore.
-2. Si el sistema **toma decisiones** con los datos —quién recibe qué, quién ve qué, cuánto suma algo—, empiezo con PostgreSQL.
-3. Si necesito las dos cosas, la fuente de verdad es relacional y el tiempo real se agrega encima, no al revés.
+1. Si el sistema muestra estado operativo vivo a pocas personas y su estructura cambia cada semana, **Firestore** permite validar y operar rapidísimo.
+2. Si el sistema gobierna permisos cruzados, reglas legales o responde preguntas analíticas de negocio, empiezo directo en **PostgreSQL**.
+3. Si necesito ambas cosas —veracidad contable y actualizaciones en vivo—, la **fuente de verdad es relacional** y la capa de notificación se construye encima, nunca al revés.
 
 ## Qué aprendí
 
-- La base de datos no es una preferencia técnica: es dónde viven las reglas del negocio.
-- Lo rápido de empezar con Firestore se paga después en lecturas y datos duplicados si el proyecto crece en reportes.
-- Haría distinto el sistema de ventas por teléfono: con lo que sé hoy, lo habría empezado sobre PostgreSQL.
+- Elegir base de datos no es debatir sintaxis: es decidir **en qué capa viven las reglas que no se pueden romper**.
+- La velocidad inicial de Firestore se paga en lecturas y duplicación si el proyecto evoluciona hacia reportes e historial cruzado.
+- En sistemas comerciales con listas vivas de clientes y métricas (como LogiFlow o PrestaFacilito), hoy opto directamente por PostgreSQL desde el minuto uno.

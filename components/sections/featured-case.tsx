@@ -37,6 +37,9 @@ export function FeaturedCase({ c }: { c: Featured }) {
         <DraftNotice item={c} />
         <p className="text-label font-semibold text-accent-600">
           {client} · {c.year}
+          {c.status === "desarrollo" && (
+            <span className="font-medium text-ink-500"> · En desarrollo (2027)</span>
+          )}
         </p>
         <h3 className="mt-2 font-display text-h3 font-bold text-ink-900">{name}</h3>
         <p className="mt-2 text-small text-ink-700">{summary}</p>

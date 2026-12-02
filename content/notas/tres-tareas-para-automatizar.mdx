@@ -1,27 +1,59 @@
-Trabajé en operaciones de una hamburguesería y en una tienda retail antes de dedicarme a construir herramientas. En los dos lugares vi lo mismo: el tiempo no se iba en las ventas, se iba en copiar datos de un lugar a otro. Estas son tres tareas que una tienda pequeña puede automatizar sin un gran proyecto.
+Antes de dedicarme de lleno a construir software trabajé dentro de operaciones en una hamburguesería y en proyectos de integración para comercio minorista. En los dos mundos vi repetirse el mismo cuello de botella: el dinero y las horas del equipo no se iban atendiendo clientes ni vendiendo más, sino **moviendo el mismo dato a mano entre la web, el chat, una hoja de cálculo y cocina o despacho**.
 
-## 1. Que el pedido entre una sola vez
+Estas son tres automatizaciones pequeñas que vi funcionar de verdad en negocios chicos, sin comprar software gigante, junto a los conflictos concretos que aparecen semanas después si no se diseñan con cuidado.
 
-**Cómo se ve el problema:** el pedido llega por la web o por WhatsApp y alguien lo vuelve a escribir para cocina o para despacho. Cada transcripción es una oportunidad de error y unos minutos perdidos.
+## 1. Que el pedido entre una sola vez (y con un solo precio)
 
-**Qué se puede hacer:** que el canal de venta envíe el pedido directamente al sistema que lo prepara. Una tienda online puede mandar cada pedido a una hoja de cálculo o a un sistema interno mediante un _webhook_ (un aviso automático cada vez que ocurre una venta).
+**Cómo empieza el dolor:** el pedido entra por Instagram, WhatsApp o tienda web y alguien lo vuelve a escribir hacia el cuaderno o pantalla de despacho. En hora pico, cada transcripción tarda minutos valiosos y abre la puerta a errores de sabor, dirección o vuelto.
 
-**Un detalle que importa:** el precio debería calcularse en un solo lugar. En el sistema que construí para una hamburguesería, el menú solo enviaba códigos de producto y cantidades; el precio lo calculaba el sistema interno. Así un cambio de precio se hace una vez.
+**Qué automatizar primero:** conectar el canal de entrada hacia una cola única mediante un *webhook* o formulario estructurado que pida de una vez modalidad, método de pago y producto sin dejar cabos sueltos. En **Big Jack Burgers**, estructurar el flujo web + bot hacia el mismo receptor bajó en **35 %** el tiempo por orden.
 
-## 2. Que el inventario se descuente solo
+**Qué podía salir mal después:** el primer conflicto que aparece al automatizar pedidos ocurre cuando **el menú cambia de precio**, pero la tienda o el bot siguen cobrando la tarifa vieja porque cada canal guarda su propio precio. La solución práctica es simple: que el menú mande únicamente códigos de producto (`SKU`) y cantidades, y que un único sistema central calcule el total. El segundo conflicto es el **doble clic con mala señal móvil**: sin un identificador único por pedido, cocina termina preparando dos veces la misma orden.
 
-**Cómo se ve el problema:** el stock se cuadra al cerrar el día, o al final de la semana, y los faltantes aparecen cuando ya no hay tiempo de comprar.
+## 2. Que el inventario se descuente por receta al vender
 
-**Qué se puede hacer:** descontar el inventario con cada venta, a partir de la receta o de los componentes de cada producto. No hace falta un ERP: una hoja con la receta de cada producto y una fórmula que resta lo vendido ya cambia la forma de trabajar.
+**Cómo empieza el dolor:** la tienda sabe cuánto vendió en caja, pero cuadra el almacén recién al cerrar el domingo. Cuando descubren que falta pan, cajas o el producto estrella, ya perdieron ventas toda la tarde.
 
-## 3. Que los datos del cliente vivan en un solo lugar
+**Qué automatizar:** enlazar cada venta con los componentes exactos que consume —lo que en gastronomía se llama receta o escandallo—, de modo que vender un combo descuente automáticamente sus insumos o repuestos. No hace falta empezar con un ERP costoso; incluso una tabla bien estructurada de equivalencias sobre tu flujo diario ya saca a flote qué falta comprar antes de abrir.
 
-**Cómo se ve el problema:** el cliente está en la tienda online, en el CRM y en una hoja, con datos distintos en cada uno. Nadie sabe cuál es el correcto.
+**Qué podía salir mal después:** automatizar el descuento automático suele destapar en dos semanas que la **merma, las cortesías o los daños en almacén** no se estaban registrando en ninguna parte, creando diferencias crecientes entre el sistema y la estantería. Si automatizas salidas por venta, necesitas el mismo camino ágil (con motivo obligatorio, como implementé en **LogINV**) para registrar mermas o conteos parciales por ubicación; si no, en un mes el dueño vuelve a desconfiar de los números y regresa al papel.
 
-**Qué se puede hacer:** conectar las herramientas por API para que una sea la fuente y las demás se actualicen solas. En una tienda retail integré Shopify, el CRM y Google Sheets para que los pedidos y los clientes no se digitaran dos veces.
+## 3. Que los datos del cliente vivan en un solo maestro
 
-## Por dónde empezar
+**Cómo empieza el dolor:** el teléfono actualizado del cliente está en WhatsApp, su compra en Shopify y su dirección corregida en una hoja de Google Sheets que edita el repartidor. Nadie sabe cuál manda y el equipo termina escribiendo dos veces al cliente para confirmar lo mismo.
 
-Elige la tarea que más se repite en tu semana y cuenta cuántas veces se hace. Ese número es tu línea base: sin él no vas a poder decir si la automatización sirvió.
+**Qué automatizar:** conectar las herramientas vía API o automatizaciones simples definiendo explícitamente cuál es la **fuente maestra** y propagando cambios hacia el resto. Cuando alguien confirma o corrige una dirección de entrega en un solo paso, todo el equipo ve el cambio al instante.
 
-¿Tienes un proceso que se repite cada semana? Escríbeme y lo vemos.
+**Qué podía salir mal después:** si dos sistemas pueden modificarse al mismo tiempo sin definir prioridad (**¿quién pisa a quién?**), las sincronizaciones nocturnas terminan borrando correcciones humanas valiosas con datos viejos de la tienda online. Antes de conectar dos APIs, define siempre qué campos quedan protegidos cuando el equipo los corrige a mano y deja un plan B claro: qué pasa durante dos horas si cae la conexión para que el negocio pueda seguir atendiendo igual.
+
+## Por dónde empezar sin complicarse
+
+<FlowDiagram
+  label="Orden sano para automatizar en un negocio pequeño"
+  steps={[
+    {
+      tag: "1 · Medir",
+      title: "Elegir una sola fricción",
+      items: ["La tarea que más se repite", "Contar minutos previos"],
+    },
+    {
+      tag: "2 · Blindar",
+      title: "Definir dueño del dato",
+      items: ["Un solo lugar para precios", "Regla de prioridad ante cambios"],
+      highlight: true,
+    },
+    {
+      tag: "3 · Plan B",
+      title: "Prever qué pasa si falla",
+      items: ["Aviso claro de error", "Poder operar sin caer"],
+    },
+  ]}
+/>
+
+El error más común en una PYME no es automatizar poco, sino intentar conectar cinco cosas juntas sin haber medido primero cuánto tarda hoy la tarea ni haber acordado quién manda cuando hay dos datos distintos.
+
+## Qué aprendí
+
+- Automatizar no es reemplazar el criterio del negocio; es quitar las transcripciones repetitivas que cansan al equipo y generan reclamos.
+- Antes de escribir código, conviene preguntar: **¿qué pasa si esto falla un sábado a las 8 p. m.?** La respuesta define si la solución ayuda o estorba.
+- Si tienes un proceso semanal que se copia a mano entre tres archivos, escríbeme y revisamos qué parte conviene simplificar primero.

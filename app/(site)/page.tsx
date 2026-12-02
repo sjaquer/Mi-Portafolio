@@ -98,13 +98,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Impacto en producción */}
+      {/* Impacto medido */}
       {impactItems.length > 0 && (
         <Section id="resultados" aria-labelledby="resultados-title" className="border-t border-border">
           <SectionHeader
             id="resultados-title"
             label="Impacto"
-            title="Resultados en producción"
+            title="Impacto medido"
             tone="accent"
           />
           <ImpactCards items={impactItems} />

@@ -1,63 +1,79 @@
-{/* TODO(Sebastián): respuestas por tipo de encuesta (07-PROYECTOS.md §4). Capturas solo con datos simulados. */}
+{/* TODO(Sebastián): sumar conteo acumulado de respuestas segmentadas por tipo de formulario cuando cierre el ciclo anual. */}
 
 ## Contexto
 
-La Dirección de Desarrollo Profesional y Alumni necesita escuchar a tres públicos: estudiantes, egresados y empresas empleadoras. De esas respuestas salen decisiones del área y evidencia para los procesos de acreditación.
+La Dirección de Desarrollo Profesional y Alumni necesitaba recoger información confiable de tres públicos distintos: estudiantes que asisten a eventos, egresados que actualizan sus datos o responden encuestas de seguimiento, y empresas empleadoras que evalúan la experiencia de contratación o solicitan publicar vacantes. Esos registros no son solo operativos: alimentan decisiones del área y evidencia formal para procesos de acreditación institucional.
+
+Lo que empezó como un portal de formularios NPS evolucionó hacia el **micrositio público de captura y validación del área** (`formularios-uwiener.vercel.app`), desplegado sobre Vercel + PostgreSQL en Neon y conectado con la plataforma interna de Difusión.
 
 ## Problema
 
-- Cada encuesta era un formulario suelto, con un formato distinto y sin la imagen de la universidad.
-- Cualquiera podía responder con datos falsos o mal escritos: no se verificaba que fuera estudiante o egresado.
-- Medir la satisfacción de cada empresa aliada obligaba a crear y enviar un formulario distinto, a mano.
-- Los resultados de la encuesta de egresados se analizaban en Excel: cada corte nuevo (carrera, facultad, año) significaba rehacer tablas y gráficos.
+Centralizar respuestas dispersas en formularios gratuitos traía fallas difíciles de corregir después:
+
+- **Respuestas anónimas o sucias:** sin verificar identidad, cualquier persona podía ingresar un DNI mal escrito, inventar un código o responder dos veces el mismo evento.
+- **Un formulario nuevo por cada empresa o charla:** medir satisfacción de empleadores o controlar la asistencia a conferencias obligaba a duplicar hojas y consolidar archivos a mano.
+- **Reportes manuales en Excel:** analizar la encuesta anual de egresados (~3 000 respuestas) implicaba reconstruir tablas dinámicas cada vez que alguien pedía un corte por facultad, carrera o periodo.
 
 ## Enfoque
 
-Separé tres cosas que antes iban juntas: **quién responde**, **qué se pregunta** y **cómo se lee el resultado**.
+Separé la captura pública en tres responsabilidades claras: **verificar quién responde en la puerta**, **mantener una única estructura de preguntas aunque cambie la apariencia**, y **sincronizar hacia la base maestra sin retener datos personales innecesarios en el borde público**.
 
-<Callout title="Decisión: validar la identidad en la entrada">
-  En la actualización de datos de egresados, el DNI se valida contra el padrón oficial de la
-  universidad. Un dato que entra limpio no hay que limpiarlo después.
+<Callout title="Decisión: validar DNI contra un padrón mínimo propio, no exponer la API de TI">
+  En lugar de conectar el micrositio público directamente contra servicios internos de la
+  universidad, la plataforma de Difusión publica un padrón mínimo (`padron_alumnos`) en Neon
+  exclusivamente con los campos estrictamente necesarios para validar si un documento corresponde a
+  un alumno o egresado activo. Si mañana cambia la API interna de TI, los formularios públicos
+  siguen validando sin interrupción y sin exponer credenciales internas.
 </Callout>
 
-<Callout title="Decisión: personalizar la forma, no las preguntas">
-  Cada empresa recibe su propio enlace con su logo, sus colores y su saludo, pero el cuestionario es
-  el mismo para todas. Así la experiencia se siente hecha a medida y los resultados se pueden
-  comparar.
+<Callout title="Decisión: personalizar el encabezado para la empresa, no el esquema">
+  Cada empresa aliada recibe un enlace propio con su logotipo, colores y saludo, pero debajo todas
+  responden exactamente las mismas preguntas tipadas. Así la experiencia se siente dedicada y las
+  respuestas de decenas de empleadores se comparan en un mismo modelo analítico sin trabajo
+  adicional.
 </Callout>
 
-Las encuestas NPS de eventos se activan solo mientras el evento está vigente y adaptan sus preguntas según si quien responde es estudiante o egresado. El portal limita los envíos por minuto, limpia los datos ingresados y cumple la Ley 29733.
+## Qué podía salir mal después
+
+Al ampliar el micrositio desde encuestas NPS hacia asistencia presencial, inscripciones, cartas de presentación y registro rápido de empresas, surgieron cuatro límites reales de arquitectura y operación:
+
+- **Chocar contra el techo de 12 Serverless Functions en Vercel Hobby:** al agregar nuevos módulos (validación de DNI, eventos con cupo, asistencia, cartas de presentación, verificación pública y recepción de vacantes) habría sido muy fácil superar las 12 funciones permitidas del plan. Consolidé el backend en **6 endpoints bien agrupados** (separando consultas ligeras como `/api/validate-dni` o `/api/verificar` de un router unificado de escritura `/api/enviar`), evitando crear una función por formulario.
+- **Préstamo de enlaces de asistencia sin estar presente en el evento:** en charlas o talleres, un alumno inscrito suele reenviar el enlace del formulario de asistencia a un compañero por WhatsApp. Implementé **asistencia con QR rotativo** (`asistencia_secreto`), exigiendo el código vigente proyectado durante el evento e integrando cupo máximo con paso automático a **lista de espera** por combinación única de evento y DNI.
+- **Falsificación de cartas de presentación o sobreexposición de datos al verificar:** al habilitar el formulario de solicitud de cartas de presentación, cualquier empresa debía poder comprobar si una carta era auténtica sin ver datos privados de otros estudiantes. Agregué un endpoint público `GET /api/verificar?codigo=` protegido por límite de 30 consultas por minuto por IP que valida únicamente la autenticidad de la carta contra `cartas_verificacion`.
+- **Acumulación innecesaria de datos personales en la nube pública:** dejar respuestas históricas indefinidamente en una base serverless intermedia multiplica riesgos bajo la Ley 29733. Por diseño, las respuestas procesadas e importadas por el sistema interno se marcan con `importado_en` y el propio micrositio **purga automáticamente los registros importados a los 7 días**, manteniendo los datos maestros únicamente dentro de la plataforma interna.
 
 ## Solución
 
 <FlowDiagram
-  label="De la respuesta al indicador"
+  label="De la captura pública al indicador y la purga"
   steps={[
     {
       tag: "Captura",
-      title: "Portal de formularios",
-      items: ["Datos Alumni con DNI validado", "NPS por evento", "Encuesta por empresa"],
+      title: "Portal público (6 APIs)",
+      items: ["DNI contra padrón mínimo", "QR rotativo e inscripciones", "Cartas + código verificable"],
     },
     {
-      tag: "Datos",
-      title: "Base central",
-      items: ["Respuestas en PostgreSQL", "Copia opcional en Google Sheets"],
+      tag: "Borde",
+      title: "Neon PostgreSQL",
+      items: ["Rate limits por IP", "Cupo y lista de espera", "Purga 7 días post-ingesta"],
       highlight: true,
     },
     {
       tag: "Uso",
-      title: "Sistema de difusión",
-      items: ["Segmentación", "Bajas de comunicaciones"],
+      title: "Plataforma de Difusión",
+      items: ["Bandeja única", "Verificación contra DWH", "Bajas de correos"],
     },
     {
       tag: "Lectura",
-      title: "Tablero de resultados",
-      items: ["Filtros por facultad, carrera y año", "Exportación"],
+      title: "Tablero de egresados",
+      items: ["Muestra vs. universo", "Filtros por facultad y año"],
     },
   ]}
 />
 
-Para la encuesta de empleabilidad de egresados construí un tablero que compara la muestra con el universo total de egresados: representatividad, margen de error, ocupación, salario, emprendimiento y evolución entre años. Para actualizarlo basta reemplazar los archivos de datos; el tablero recalcula todo.
+### Tablero de empleabilidad con representatividad real
+
+Para la encuesta de empleabilidad de egresados (~3 000 respuestas), diseñé un tablero dedicado que no solo suma porcentajes, sino que contrasta la muestra recogida contra el universo total de egresados por facultad, calculando margen de error, ocupación, nivel salarial, emprendimiento y evolución entre cohortes. Cuando llegan respuestas nuevas, basta actualizar los archivos de datos para que el tablero recalcule todos los cortes sin reconstruir gráficos en Excel.
 
 ## Resultado
 
@@ -67,10 +83,10 @@ Para la encuesta de empleabilidad de egresados construí un tablero que compara 
   context="Encuesta de empleabilidad de egresados 2025–2026"
 />
 
-Las encuestas a empleadores ya no requieren crear un formulario por empresa, y cada corte del análisis que antes había que rehacer en Excel se obtiene con un filtro.
+Hoy el área cuenta con un único punto público estable para encuestas NPS, eventos con asistencia controlada por QR, cartas de presentación verificables y captura para empleadores dentro del límite gratuito de infraestructura, manteniendo las respuestas limpias desde la entrada y evitando retener datos personales más tiempo del necesario.
 
 ## Qué aprendí
 
-- La calidad de un dato se decide al capturarlo, no al limpiarlo.
-- Comparar la muestra con el universo es lo que convierte una encuesta en un dato defendible.
-- Dejé preparado un plan para migrar el tablero a Power BI: una herramienta que el área pueda editar sin mí dura más que una que solo yo entiendo.
+- La limpieza más barata ocurre en el segundo en que la persona escribe su DNI o código; limpiar bases semanas después cuesta diez veces más y siempre deja dudas.
+- Diseñar pensando en los topes reales de la plataforma (como las 12 funciones de Vercel Hobby) obliga a modelar contratos más limpios desde el inicio.
+- Un indicador para acreditación no convence por el color del gráfico, sino cuando puedes explicar representatividad contra el universo total y trazabilidad del dato.

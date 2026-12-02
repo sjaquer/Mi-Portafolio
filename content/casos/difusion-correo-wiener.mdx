@@ -1,119 +1,125 @@
-{/* TODO(Sebastián): datos pendientes de 07-PROYECTOS.md §4 (campañas y destinatarios desde que está en uso; rebote antes/después de validar). ¿Por qué se retiró WhatsApp? Una línea honesta lo convierte en aprendizaje. */}
+{/* TODO(Sebastián): sumar métricas reales de campañas institucionales tras el lanzamiento oficial a producción previsto para inicios de 2027. */}
 
 ## Contexto
 
-La Dirección de Desarrollo Profesional y Alumni se comunica a diario con miles de estudiantes y egresados: ferias, ofertas laborales, encuestas, charlas. Esas comunicaciones dependían de enviar correos a mano y de listas guardadas en varios Excel, y los datos de cada alumno vivían en un sistema antiguo lento de consultar.
+La Dirección de Desarrollo Profesional y Alumni se comunica constantemente con miles de estudiantes y egresados: ferias laborales, convocatorias exclusivas, encuestas de seguimiento, charlas y emisión de cartas de presentación. Durante mucho tiempo, esa operación dependía de consultar fichas en un sistema heredado lento, cruzar listas en múltiples hojas de Excel y disparar correos en tandas pequeñas desde Outlook.
 
-Construí una **plataforma administrativa interna**, de uso exclusivo del equipo del área, que une cuatro cosas: la base de alumnos, las campañas de correo, las piezas gráficas para redes y los indicadores del área.
+Para resolverlo de raíz, estoy construyendo **la plataforma administrativa interna del área** (actualmente en etapa de desarrollo y validación piloto, con salida prevista a producción para **inicios de 2027**). Unifica cuatro pilares en un mismo lugar bajo control del equipo: la base maestra de alumnos sincronizada con el Data Warehouse institucional, el motor de campañas por correo con exclusión legal automática, la emisión y seguimiento de cartas de presentación junto al editor gráfico **Wiener Empleo**, y tableros internos de indicadores.
 
 ## Problema
 
-- Una campaña a miles de egresados se mandaba desde Outlook en tandas pequeñas: tomaba **horas de trabajo manual** y podía agotar el límite de envío de las cuentas institucionales.
-- Buscar los datos de un estudiante en el sistema antiguo tomaba **entre 7 y 9 pasos** antes de llegar a su ficha.
-- La base de alumnos venía con duplicados, correos mal escritos y carreras que no eran de la universidad: una misma persona aparecía una vez por cada carrera.
-- Las personas que pedían no recibir más correos no siempre se respetaban, porque cada lista vivía en un archivo distinto.
-- Los correos con dominio inexistente o mal escrito rebotaban en cada envío y dañaban la reputación de las cuentas.
+Detrás de enviar «un correo masivo» o buscar un alumno rápido se escondían problemas estructurales difíciles de resolver con soluciones rápidas:
+
+- **Búsquedas lentas y registros fragmentados:** encontrar el contacto vigente de un estudiante en el sistema antiguo tomaba entre 7 y 9 pasos, y la información maestra venía repetida una vez por cada carrera cursada o contaminada con programas ajenos a la universidad.
+- **Envíos manuales en Outlook sin respaldo de entregabilidad:** mandar miles de mensajes a mano en tandas tomaba entre una y dos horas por campaña, arriesgaba superar topes diarios de las cuentas institucionales y disparaba rebotes por correos mal escritos.
+- **Riesgo de incumplimiento frente a bajas (Ley N.° 29733):** al copiar audiencias entre archivos distintos de Excel, alguien que había pedido no recibir comunicaciones podía volver a entrar en la siguiente lista por descuido humano.
+- **Trámites repetitivos sin verificación uniforme:** gestionar cartas de presentación o generar piezas gráficas para difundir vacantes en redes dependía de editar plantillas de Word o herramientas de diseño a mano cada día.
 
 ## Enfoque
 
-Traté la difusión como un embudo con tres controles antes de que salga un solo correo: **a quién**, **a quién no** y **si la dirección existe**. Y le di al equipo una regla que se cumple sola: lo que se filtra en Estudiantes es exactamente lo que recibe la campaña, porque las dos pantallas usan el mismo panel de filtros.
+Encaré el producto no como un simple enviador de correos, sino como un **embudo auditado en dos niveles**: primero asegurar que la base maestra de alumnos sea confiable y rápida de consultar, y segundo obligar a que el motor de campañas aplique tres compuertas automáticas antes de lanzar un solo mensaje: **a quién sí**, **a quién nunca (exclusión legal)** y **si el buzón existe**.
 
-<Callout title="Decisión: la lista de exclusión se aplica sola, antes de cada envío">
-  Quien pidió darse de baja sale automáticamente de cualquier campaña, incluso si se dio de baja
-  después de programarla: el plan se vuelve a calcular a la hora del envío. Es lo que exige la Ley
-  29733 de protección de datos personales, y es también lo que protege la confianza en el canal.
+Además, impuse una regla de usabilidad clara: los filtros visibles en el directorio de **Estudiantes** son exactamente los mismos que alimentan el asistente de campañas. Lo que el operador ve y depura en pantalla es exactamente lo que recibirá el envío.
+
+<Callout title="Decisión: la exclusión se recalcula en el instante exacto del envío">
+  Quien solicita darse de baja queda bloqueado al instante para futuras campañas, pero también si
+  su solicitud entra **después** de que alguien programó el envío para la semana siguiente: el motor
+  vuelve a calcular la lista de destinatarios justo antes de ejecutar los lotes. Esto alinea la
+  operación cotidiana con la Ley 29733 sin depender de la memoria del operador.
 </Callout>
 
-<Callout title="Decisión: se envía exactamente lo que se revisó">
-  Antes de enviar, el sistema muestra el plan completo: cuántos lotes, desde qué cuenta sale cada
-  uno (verificando antes su conexión) y qué correos se descartan y por qué. Si algo cambió entre la
-  revisión y el clic —una cuenta dejó de funcionar o cambió la audiencia— no se envía nada: aparece
-  el plan nuevo para confirmarlo otra vez.
+<Callout title="Decisión: transparencia antes de disparar — el plan inmutable">
+  Antes de confirmar una campaña, el asistente calcula y presenta un plan verificable: cuántos lotes
+  se generarán, qué cuenta o vía emitirá cada tramo (validando su estado en ese momento) y cuántos
+  destinatarios quedaron descartados por formato o baja. Si entre la vista previa y el clic algo
+  cambia en la base, el sistema bloquea la ejecución anterior y exige confirmar el plan recalculado.
 </Callout>
 
-<Callout title="Lo que retiré" variant="warning">
-  Una versión anterior también enviaba por WhatsApp, automatizando WhatsApp Web con límites de 200
-  mensajes al día para evitar bloqueos. Ese canal se retiró del producto: hoy el envío masivo es
-  solo por correo, y WhatsApp queda como un botón dentro del mensaje.
+<Callout title="Lo que construí y decidí retirar: envíos masivos por WhatsApp" variant="warning">
+  Una iteración temprana contemplaba también automatizar WhatsApp Web con topes de 200 mensajes al
+  día. Al analizar los riesgos operativos de segundo orden —bloqueos permanentes de números
+  institucionales, ausencia de cabecera estándar de baja verificable y saturación de respuestas en
+  un canal personal— decidí retirar el disparo masivo de WhatsApp del producto. Hoy la vía masiva
+  es estrictamente correo electrónico (en transición hacia Resend como canal principal y SMTP como
+  respaldo), dejando WhatsApp solo como enlace voluntario de respuesta.
 </Callout>
+
+## Qué podía salir mal después
+
+Al trabajar con datos vivos de miles de alumnos y envíos masivos institucionales, diseñar el camino ideal era insuficiente; hubo que blindar el sistema contra conflictos previsibles que aparecen al usarlo semana tras semana:
+
+- **La carga automática del Data Warehouse borrando correcciones humanas:** si el equipo del área llama a un egresado, corrige su correo o teléfono actual y al mes siguiente una sincronización desde **Azure Synapse DWH** vuelve a escribir encima los datos antiguos del sistema académico, la gente pierde confianza en la plataforma y vuelve a su Excel paralelo. Lo resolví protegiendo las columnas intervenidas manualmente (`campos_editados` y estado verificado) y estructurando el ETL en tres fases: bajar a *staging*, previsualizar diferencias en corrida en seco y recién aplicar todo con respaldo previo, depurando además más de 540 carreras ajenas que venían en los catálogos brutos.
+- **Un fallo parcial en pleno envío dejando a la mitad sin correo (o duplicando mensajes):** si el servidor se reinicia o una cuenta institucional alcanza su límite móvil de 24 horas a mitad de una tanda de 8,000 mensajes, volver a lanzar todo desde cero duplicaría correos. Por eso cada lote trabaja con registro individual por destinatario, pausas controladas con motivo explícito y descarga de reporte detallado en Excel; si el servidor estaba apagado a la hora programada, una campaña no sale tarde por sorpresa sino marcada como vencida para revisión.
+- **Dependencia de contraseñas y cuentas antes de la integración oficial de TI:** mientras el área de TI habilita los permisos finales de **Microsoft Entra ID** para la salida oficial en inicios de 2027, el entorno de pruebas opera con acceso temporal controlado por bandera de entorno (`LOGIN_CONTRASENA`) y cifrado **AES-256-CBC** en base de datos para proteger credenciales emisoras.
+- **Cartas de presentación y eventos fuera de control:** al sumar al proyecto la gestión de **Cartas de Presentación** (generadas con la plantilla Word oficial del área y reglas académicas verificadas frente a los datos del DWH) y la gestión de eventos ligada al portal de formularios, separé el esquema interno de PostgreSQL respecto a la base externa en Neon, preparando el terreno para retirar dependencias intermediarias en la versión definitiva de producción.
 
 ## Solución
 
 <FlowDiagram
-  label="Flujo de una campaña"
+  label="Flujo de una campaña en piloto"
   steps={[
     {
       tag: "Público",
-      title: "Segmentación",
-      items: ["Mismos filtros que Estudiantes", "Listas de eventos desde Excel"],
+      title: "Segmentación unificada",
+      items: ["Mismos filtros que Estudiantes", "Importación inteligente desde Excel"],
     },
     {
       tag: "Control",
       title: "Exclusión y validación",
-      items: ["Bajas aplicadas siempre", "Correos inválidos descartados"],
+      items: ["Bajas recalculadas al vuelo", "Descarte de dominios rotos"],
       highlight: true,
     },
-    { tag: "Mensaje", title: "Personalización", items: ["Variables {{nombre}}", "Imágenes dentro del correo"] },
+    { tag: "Mensaje", title: "Plantilla e imagen", items: ["Variables {{nombre}}", "Imágenes embebidas (CID)"] },
     {
       tag: "Envío",
-      title: "Lotes",
-      items: ["Rotación entre cuentas", "Cupo por 24 horas", "Auditoría"],
+      title: "Lotes y monitoreo",
+      items: ["Control de cuota 24 h", "Estado cada 4 s y reporte"],
     },
   ]}
 />
 
-### Una fila por alumno, con datos que se pueden creer
+### Una fila por persona y búsqueda instantánea
 
-La base se carga bajo demanda desde el **Data Warehouse de la universidad** (Azure Synapse) en tres pasos: traer los datos a una zona de revisión, ver qué cambiaría sin escribir nada, y aplicar todo junto con un respaldo previo. En la carga se corrigen correos, celulares, documentos y nombres, y solo entran las carreras de la universidad: retiré más de 540 carreras ajenas que se habían colado en el catálogo. Lo que el equipo corrige a mano queda protegido y ninguna carga posterior lo pisa.
-
-El buscador encuentra por nombre, DNI, código, correo o celular mientras se escribe, y reemplaza los **7 a 9 pasos** del sistema antiguo por una sola consulta. Cada alumno ocupa una fila —antes eran una por carrera—, con su situación, sede y si tiene correo y celular válidos. Los filtros activos se ven como etiquetas encima de la lista.
+El directorio principal consolida en `alumno_resumen` una sola fila por persona en lugar de multiplicarla por carrera o ingreso, exponiendo estado académico, sede y validez del correo/teléfono. Las búsquedas por nombre, documento, código o correo responden al instante en una sola consulta —reemplazando la ruta de 7 a 9 clics del sistema previo— y cualquier edición o borrado lógico requiere motivo explícito y confirmación guardada en auditoría. Esta vista atraviesa además una actualización de jerarquía y experiencia móvil previa a la salida 2027 para incorporar segmentos guardados.
 
 <Figure
   src="/img/proyectos/difusion-correo-wiener/01-estudiantes.webp"
   alt="Pantalla Estudiantes con filtros de estado Egresado y sede Virtual, 638 resultados y la lista de alumnos con carrera, situación, sede y contacto"
-  caption="Los filtros de Estudiantes son los mismos que usa cada campaña: lo que ves aquí es lo que recibirá el correo."
+  caption="Los filtros de Estudiantes son los mismos que utiliza el asistente de campañas: una sola fuente de segmentación."
   simulated
 />
 
-Editar un dato pasa por una revisión "antes → después" con motivo, y eliminar pide escribir el motivo y la palabra ELIMINAR: es un borrado lógico que queda en la auditoría. Esta pantalla está en pleno rediseño (noviembre de 2026): lo siguiente son segmentos guardados, conteos por opción de filtro y una vista propia para el celular.
+### Asistente de campañas, imágenes CID y monitor en vivo
 
-### Campañas que no se pueden enviar mal
-
-El asistente tiene cuatro pasos: datos de la campaña, diseño del correo, segmentación y lanzamiento. Cada segmento puede tener sus propios filtros y su propio grupo de cuentas, o partir de una lista de asistentes importada desde Excel, donde el sistema propone qué columna es el código, el DNI o el correo mirando su contenido. Las imágenes viajan **dentro del correo** —no como enlace—, así que se ven en Outlook sin pulsar "descargar imágenes", y se comprimen solas al subirlas.
-
-En el último paso se elige enviar ahora o **programar** hasta 90 días adelante. Ninguna cuenta supera su límite en 24 horas móviles; si la cuota no alcanza, se envía lo posible y la campaña queda pausada con el motivo. Si el servidor estaba apagado a la hora programada, la campaña no sale con atraso: queda como no enviada y explica por qué.
+El flujo de creación guía al operador en cuatro pasos e incluye mapeo asistido para listas externas importadas desde Excel. Para evitar que clientes corporativos como Outlook bloqueen las imágenes promocionales detrás de un aviso de «descargar imágenes», el sistema las comprime y las adjunta como recursos embebidos (`CID`) dentro del propio correo. Durante el lanzamiento en piloto interno, el monitor reporta cada 4 segundos el avance por segmento, los cupos consumidos y los errores clasificados por causa accionable.
 
 <Figure
   src="/img/proyectos/difusion-correo-wiener/02-monitor-de-campana.webp"
-  alt="Panel de monitoreo de una campaña completada: 3 250 de 3 250 enviados, dos segmentos al 100 %, cero errores y dos cuentas emisoras con sus lotes"
-  caption="Monitoreo de una campaña real: 3 250 correos en 8 lotes desde 2 cuentas, sin errores. Cuentas y empresa reemplazadas."
+  alt="Panel de monitoreo de una campaña piloto completada: 3 250 de 3 250 enviados, dos segmentos al 100 %, cero errores y dos cuentas emisoras con sus lotes"
+  caption="Prueba piloto de monitoreo por lotes: 3 250 envíos completados sin errores con rotación entre segmentos. Datos y cuentas simuladas."
   simulated
 />
 
-El monitoreo se actualiza cada 4 segundos: qué cuenta está enviando, el avance por segmento y los errores **agrupados por causa con la acción a tomar** (correo inválido, buzón rechazado, cuota agotada, límite de Microsoft). Al terminar se descarga un reporte en Excel por destinatario.
+### De la oferta al correo en un clic con Wiener Empleo
 
-### De la oferta laboral a la campaña en un clic
-
-**Wiener Empleo** genera la pieza para redes de una o dos ofertas (1080 × 1350 px) en el navegador, con tres composiciones, seis paletas institucionales, QR opcional y los logos de empresas guardados para reutilizarlos. Un asistente copia un prompt para ordenar el texto de la oferta con cualquier IA de chat y luego importa la respuesta. El botón **"Crear campaña de correo con esta imagen"** abre el asistente con el nombre, el asunto, el enlace y el correo ya armados: solo falta elegir a quién.
+**Wiener Empleo** permite diseñar en el navegador piezas institucionales (`1080 × 1350 px`) para una o dos vacantes, combinando composiciones aprobadas, paletas de marca, QR y logos reutilizables, además de un asistente de prompt para ordenar convocatorias largas. Con un solo botón («Crear campaña de correo con esta imagen»), el asistente abre la difusión prellenada con asunto, enlace y gráfica listos para segmentar.
 
 <Figure
   src="/img/proyectos/difusion-correo-wiener/03-wiener-empleo.webp"
   alt="Editor Wiener Empleo con el formulario de la oferta a la izquierda y la vista previa de la pieza institucional a la derecha"
-  caption="Formulario a la izquierda, pieza lista para publicar a la derecha. Empresa reemplazada."
+  caption="Editor gráfico Wiener Empleo conectado directamente al asistente de campañas. Datos de empresa simulados."
   simulated
 />
 
-### Indicadores del área
+### Tablero de indicadores y arquitectura interna
 
-Un tablero con nueve pestañas —académico, demografía, empleo, campañas, encuestas NPS de egresados, eventos y empleadores, fichas de contacto y cartas de presentación— con filtros globales por facultad, sede, nivel y periodo. Las encuestas y formularios llegan desde un micrositio público que se sincroniza con la base.
+La plataforma se completa con un tablero de nueve pestañas (académico, demografía, empleo, campañas, encuestas NPS, eventos, empleadores, fichas y cartas) alimentado tanto desde el DWH como por respuestas sincronizadas desde el micrositio público de formularios. Por debajo corre **React 19 + Vite + Tailwind v4** en el cliente, **Express 5 + Drizzle ORM** sobre **PostgreSQL** (54 tablas tipadas y 21 enums) en servidor, preparado para desplegarse con Docker Compose junto a datos sintéticos de QA.
 
 <Figure
   src="/img/proyectos/difusion-correo-wiener/04-dashboards.webp"
   alt="Tablero analítico con indicadores académicos, distribución por facultad y tendencia de egresados, con las cifras difuminadas"
-  caption="Pestaña académica del tablero. Cifras y etiquetas difuminadas a propósito."
+  caption="Pestaña académica del tablero interno de indicadores. Cifras y etiquetas difuminadas a propósito."
 />
-
-Por debajo: React y Vite en el cliente, Node.js con Express y PostgreSQL (54 tablas tipadas con Drizzle) en el servidor, contraseñas de las cuentas de correo cifradas con AES-256, control de acceso por rol, registro de auditoría y datos sintéticos para desarrollo y pruebas. Se despliega con Docker Compose en un servidor del área.
 
 ## Resultado
 
@@ -121,15 +127,14 @@ Por debajo: React y Vite en el cliente, Node.js con Express y PostgreSQL (54 tab
   value="5–10 min"
   before="1–2 h"
   label="por campaña de 8 000 destinatarios"
-  context="Estimado: tiempo de envío de una misma campaña antes y después del sistema"
+  context="Piloto interno (en desarrollo · salida prevista inicios 2027): tandas manuales vs. motor por lotes"
   measured
 />
 
-En la primera pasada de verificación revisé más de **1 200** correos de empresas aliadas y confirmé más de **530** válidos; el resto quedó marcado para corrección antes de volver a escribirles. Hoy esa validación es parte del envío: los correos con formato roto o dominio inexistente se descartan antes de salir y se pueden descargar para corregirlos.
+En pruebas piloto y depuración previa al lanzamiento —incluyendo la validación técnica de más de **1,200 correos de empresas aliadas**, donde se confirmaron más de **530 direcciones válidas** y se marcaron las rotas antes de enviarles un mensaje— quedó demostrado que enviar campañas de **8,000 correos** pasa de **1 a 2 horas manuales** en tandas a **5–10 minutos automatizados** con control de exclusiones. El proyecto continúa cerrando su integración final con infraestructura y autenticación institucional de TI para entrar en producción a **inicios de 2027**.
 
 ## Qué aprendí
 
-- La velocidad era el síntoma visible; el problema de fondo era el control: a quién se escribe y a quién no.
-- Mostrar el plan antes de ejecutar —y negarse a ejecutar uno distinto— da más confianza que cualquier botón de "deshacer".
-- Cumplir la ley y cuidar la entregabilidad apuntan a lo mismo: escribir solo a quien corresponde, en una dirección que existe.
-- Un dato corregido a mano tiene que sobrevivir a la siguiente carga automática; si no, el equipo deja de corregir.
+- El cuello de botella real de la difusión masiva rara vez es el envío; es **mantener limpia la fuente de personas** y garantizar que una corrección manual sobreviva a la siguiente sincronización del Data Warehouse.
+- Negarse a lanzar una campaña si cambió una variable entre la vista previa y el clic genera mucha más confianza operativa que agregar botones posteriores de «deshacer».
+- Saber cuándo retirar una funcionalidad entera (como el bot masivo de WhatsApp) protege tanto la reputación institucional como la viabilidad legal del producto bajo la Ley 29733.

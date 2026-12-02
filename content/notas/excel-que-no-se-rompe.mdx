@@ -1,89 +1,67 @@
-En casi todos los equipos que conozco hay un Excel que "manda": el reporte que se presenta, el tablero que mira la jefatura. Y casi siempre se alimenta copiando y pegando desde otros archivos. En la universidad me tocó automatizar uno de esos: el seguimiento de convenios con empresas. Esta nota cuenta cómo lo hice sin pedirle a nadie que deje de usar Excel.
+En casi cualquier área operativa existe «el Excel que manda»: ese libro maestro donde se consolidan cifras para jefatura y se alimenta copiando rangos desde otros dos o tres archivos de trabajo. En la universidad me tocó automatizar el seguimiento consolidado de convenios con empresas. La tentación técnica fácil era decir *«dejemos Excel y hagamos una web con base de datos»*; la decisión útil de producto fue lograr que el reporte **no se rompa nunca más sin obligar al equipo a abandonar la herramienta donde trabaja cómodo**.
 
-## El problema: dos archivos y un reporte frágil
+## El problema: fórmulas atadas a coordenadas, no a significado
 
-El estado de cada convenio vivía en dos lugares:
+La información vivía repartida entre un archivo cotidiano del equipo de convenios y una matriz maestra manejada por dirección, ambos con columnas ordenadas distinto. Cada semana alguien copiaba y pegaba pestañas hacia un libro consolidado lleno de tablas dinámicas y fórmulas.
 
-- **Un archivo de operación**, donde el equipo actualiza día a día en qué etapa está cada convenio.
-- **Una matriz maestra**, que mantiene la dirección con su propio orden de columnas.
+Todo funcionaba bien hasta que alguien insertaba una columna nueva («Observación», «Fecha de firma») en medio de alguno de los archivos origen. De inmediato, las fórmulas del libro maestro seguían leyendo la columna `G` creyendo que era estado cuando ahora contenía nombres de empresas, generando **errores silenciosos** en el tablero hasta que alguien lo notaba días después.
 
-Para tener un reporte consolidado, alguien copiaba los datos de ambos a un tercer libro con fórmulas y un tablero. Funcionaba hasta que alguien insertaba una columna en uno de los archivos de origen: las fórmulas apuntaban a la columna equivocada y el tablero mostraba datos cruzados sin avisar.
+## Qué hice: leer encabezados por nombre y alias dentro de Microsoft 365
 
-El problema real no era copiar y pegar. Era que **el reporte dependía de la posición de las columnas**, y la posición es lo primero que cambia cuando una persona trabaja en un archivo.
-
-## Qué hice
+Tras prototipar la lógica inicial con `openpyxl` en Python, dejé la automatización diaria ejecutándose directamente dentro del entorno corporativo (**Office Scripts + Power Automate sobre SharePoint**) para cero mantenimiento de servidores externos:
 
 <FlowDiagram
-  label="Cómo se actualiza el reporte de convenios"
+  label="Consolidación resistente a cambios de columnas"
   steps={[
     {
       tag: "Origen",
-      title: "Archivo del equipo y matriz maestra",
-      items: ["Se siguen editando como siempre"],
+      title: "Hojas del equipo",
+      items: ["Siguen editándose normal", "Exportador lee encabezados"],
     },
     {
       tag: "Office Scripts",
-      title: "Exportar e importar por nombre",
-      items: ["Encabezados + datos, no posiciones", "Alias por columna", "Hoja de registro"],
+      title: "Mapeo por nombre + alias",
+      items: ["Sin depender de letra A, B, C", "Registro explícito de desvíos"],
       highlight: true,
     },
     {
       tag: "Power Automate",
-      title: "Todos los días a las 6:00",
-      items: ["O con un botón, cuando haga falta"],
+      title: "Ejecución 6:00 a. m.",
+      items: ["Diario automático", "Botón manual bajo demanda"],
     },
     {
       tag: "Salida",
-      title: "Libro consolidado",
-      items: ["Fórmulas y tablero intactos", "Nadie lo edita a mano"],
+      title: "Libro maestro protegido",
+      items: ["Tabla y métricas intactas", "Hoja de log transparente"],
     },
   ]}
 />
 
-### 1. Leer las columnas por su nombre, no por su lugar
+1. **Identificación por significado en lugar de coordenada:** un script exportador en cada archivo empaqueta los nombres de encabezados junto a sus filas; el importador en el libro maestro empareja cada columna contra una lista explícita de alias aceptados (así `GESTIONADO POR:` y `Gestionado por` caen en el mismo campo aunque las muevan de lugar).
+2. **Fallar en voz alta con hoja de registro:** si desaparece una columna esperada, deja el campo vacío sin cruzar otra columna y escribe una alerta en la hoja `registro_importacion`; si aparece una columna nueva desconocida, la ignora de forma segura y la anota para revisión.
+3. **Orquestación sin intervención:** **Power Automate** corre los exportadores y el importador cada mañana a las 6:00, más un flujo con botón manual por si alguien necesita refrescar cifras antes de una reunión.
 
-Escribí dos scripts en **Office Scripts**, que es TypeScript ejecutándose dentro de Excel en línea:
-
-- Un **exportador**, instalado en cada archivo de origen, que envía los encabezados junto con los datos de las hojas indicadas.
-- Un **importador**, en el libro consolidado, que empareja cada columna por su nombre contra una lista de alias. Así `GESTIONADO POR:` y `Gestionado por` son la misma columna.
-
-Si alguien reordena, inserta o quita una columna del medio, el importador la sigue encontrando.
-
-### 2. Fallar en voz alta, no en silencio
-
-Lo que más me importaba era que el reporte nunca mostrara datos equivocados sin avisar. Por eso el importador:
-
-- Si **falta** una columna esperada, deja ese campo vacío y lo anota en una hoja de **registro de importación**.
-- Si **aparece** una columna nueva, la ignora y también la deja anotada, para decidir después si se agrega.
-- Devuelve un resumen corto que se puede publicar en Teams o enviar por correo.
-
-<Callout title="Decisión: el libro consolidado es de solo lectura">
-  Los datos crudos se reescriben completos en cada ejecución y las fórmulas y el tablero viven en
-  columnas que el script no toca. Si alguien escribiera a mano en ese libro, su cambio se perdería
-  al día siguiente; la regla evita ese conflicto desde el inicio.
+<Callout title="Lo que descarté: migrar al equipo fuera de Excel por capricho técnico" variant="warning">
+  Levantar una web y pedirle a personas no técnicas que dejen sus hojas diarias habría generado
+  rechazo inmediato y doble registro oculto en otro Excel paralelo. En muchos problemas internos, la
+  automatización correcta fortalece la herramienta que el área ya domina en lugar de imponer una
+  nueva.
 </Callout>
 
-### 3. Programarlo con Power Automate
+## Qué podía salir mal después
 
-Un flujo de **Power Automate** ejecuta los dos exportadores y luego el importador todos los días a las 6:00. Un segundo flujo, con disparador manual, permite actualizar fuera de horario. Los tres archivos viven en la misma carpeta de SharePoint, así que no hubo que mover nada de lugar.
+Automatizar un Excel corporativo vivo suele fallar en el segundo o tercer mes por factores humanos y de plataforma que conviene anticipar desde el día uno:
 
-<Callout title="Lo que descarté" variant="warning">
-  Migrar todo a una base de datos o a una aplicación nueva. Técnicamente era más limpio, pero
-  obligaba al equipo a cambiar su forma de trabajar por un problema que estaba en el reporte, no en
-  ellos. Para el primer libro usé Python con openpyxl, y la operación diaria quedó dentro de
-  Microsoft 365, que el área ya usa.
-</Callout>
+- **Alguien escribe correcciones directo sobre el libro consolidado:** si un operador edita una celda dentro de la pestaña donde caen los datos importados creyendo que está actualizando la fuente, al día siguiente a las 6:00 a. m. el script reescribe los datos y borra su edición. Para evitar ese conflicto, las pestañas de entrada se declararon estrictamente de **solo lectura / derivadas**, aislando las fórmulas y gráficos en columnas protegidas separadas.
+- **Un archivo abierto bloqueando la ejecución de Power Automate o cambio de nombre por uso:** en SharePoint, si alguien renombra un archivo o cambia una hoja clave de pestaña (`Hoja1` → `Convenios_Final`), la automatización nocturna cae. Dejar el resumen de estado listo para Teams o correo hace visible cualquier fallo la misma mañana en vez de enterarse semanas tarde con métricas congeladas.
+- **Renombres creativos de encabezados («Estado 2026 v2»):** incluso con alias, tarde o temprano alguien inventa un título distinto en el encabezado. Tener las equivalencias centralizadas en un arreglo claro permite sumar el nuevo alias en una línea sin tocar lógica.
 
 ## Resultado
 
-El libro consolidado se actualiza solo cada mañana, nadie copia datos entre archivos y un cambio de columnas ya no rompe el tablero: queda registrado para revisarlo. El mantenimiento previsto es mínimo: si alguien renombra una columna, se agrega una línea con el nuevo alias.
-
-No medí cuánto tiempo tomaba antes la consolidación manual, así que no tengo una cifra de ahorro que pueda defender. Lo que sí cambió es el tipo de error: antes era silencioso; ahora queda escrito.
+El libro maestro despierta actualizado cada día sin copiar ni pegar rangos entre archivos. Aunque no tomé una medición cronometrada previa para dar un porcentaje de ahorro de horas, el cambio operativo real fue **transformar errores silenciosos de desplazamiento de columnas en registros auditables y visibles**.
 
 ## Qué aprendí
 
-- Automatizar no siempre significa cambiar de herramienta. A veces es hacer más robusta la que el equipo ya usa.
-- Un sistema que avisa cuando algo no cuadra genera más confianza que uno que "nunca falla".
-- Debí medir el tiempo de la consolidación manual antes de automatizarla. Sin línea base, el resultado se queda en cualitativo.
-
-Si en tu equipo hay un Excel que se rompe cada vez que alguien lo toca, escríbeme: probablemente no haga falta cambiar de herramienta.
+- La mejor automatización para un equipo de negocio no es necesariamente cambiar de plataforma: muchas veces es blindar los puntos frágiles del flujo que ya utilizan.
+- Un sistema confiable avisa rápido cuando falta una columna o cambió un título en vez de seguir rellenando datos equivocados en silencio.
+- Documentar una línea base de tiempo antes de automatizar (cosa que omití aquí) es indispensable si después quieres cuantificar exactamente cuántas horas se recuperaron.

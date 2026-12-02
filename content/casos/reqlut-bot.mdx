@@ -1,61 +1,82 @@
-{/* TODO(Sebastián): ofertas publicadas por semana y tiempo manual por oferta antes (07-PROYECTOS.md §4). */}
+{/* TODO(Sebastián): medir volumen semanal procesado tras estabilizar el flujo conectado a la API de Empleabilidad Wiener. */}
 
 ## Contexto
 
-Las empresas envían sus ofertas laborales a una bandeja de correo institucional. El equipo de Desarrollo Profesional y Alumni las publica en la bolsa laboral de la universidad, que funciona sobre la plataforma Reqlut.
+Cada semana llegan decenas de convocatorias laborales para alumnos y egresados a través de dos vías distintas: mensajes en la bandeja institucional de correo y vacantes interesantes detectadas al navegar en bolsas externas como LinkedIn, Computrabajo o Bumeran. Al principio todo se publicaba en **Reqlut**, la bolsa de empleo anterior de la universidad; luego, con el lanzamiento del portal propio (**Empleabilidad Wiener**), el sistema evolucionó para hablar directo con nuestra API de ingesta (`reqluit_bt`).
+
+El trabajo repetitivo no era difícil, pero sí agotador y propenso a descuidos: abrir cada enlace, resolver redirecciones, rescatar texto escondido dentro de afiches o imágenes, elegir facultad y carrera equivalentes y copiar todo campo por campo en un formulario web.
 
 ## Problema
 
-Cada oferta había que abrirla, copiar a mano el puesto, la empresa, los requisitos y el enlace, y llenar uno por uno los campos del formulario (facultad, carrera, modalidad…). Con decenas de ofertas por semana, eso consumía horas y generaba errores y retrasos en la publicación.
+- **Cuello de botella manual:** procesar decenas de avisos por semana consumía horas operativas y retrasaba la publicación de prácticas y empleos vigentes.
+- **Información desordenada en origen:** muchas empresas mandan un correo con apenas un flyer en PNG o un enlace acortado hacia otro portal lleno de muros de cookies o cambios de layout.
+- **Migración de plataforma:** cuando cambiamos de Reqlut a nuestro propio portal, automatizar clics en el navegador dejó de tener sentido frente a conectarse por API, sin perder todo el motor de lectura e inteligencia ya construido.
 
 ## Enfoque
 
-Automaticé el flujo completo, pero con controles en cada paso: el bot no publica nada que no haya pasado una revisión.
+Diseñé el robot como una línea de ensamblaje autónoma con **controles estrictos en cada etapa**, de modo que nunca publique a ciegas ni dependa de un único punto de fallo:
 
-<Callout title="Decisión: IA local primero, la nube solo como respaldo">
-  Un modelo local (Ollama) convierte el texto de la oferta en un registro estructurado con los
-  catálogos oficiales de la bolsa. Si falla, el bot recurre a Google Gemini. El flujo normal no
-  depende de un servicio externo.
+<Callout title="Decisión: IA local en capas primero, nube solo como respaldo">
+  El corazón del extractor utiliza un modelo local (**Ollama / qwen2.5:7b**) operando mediante un
+  pipeline estructurado con esquemas Pydantic y recuperación ante fallos. Si la instancia local está
+  saturada o no logra completar la estructura, recurre a **Google Gemini API** únicamente como
+  respaldo. Así la operación continua 24/7 no queda atada a cuotas ni costos constantes en la nube.
 </Callout>
 
-<Callout title="Decisión: una segunda revisión antes de publicar">
-  Una segunda pasada de IA valida la empresa, el título y los enlaces. Una oferta mal publicada
-  cuesta más que una oferta publicada un poco más tarde.
+<Callout title="Decisión: de Playwright poster a ingesta por API y extensión de Chrome" variant="info">
+  Mientras la universidad usó Reqlut, `poster_bot.py` automatizaba la publicación manteniendo sesión
+  en navegador. Al lanzar la plataforma propia (`Empleabilidad Wiener`), evolucioné el flujo
+  (`feat/api-migration`): mantuve la captura por correo IMAP + Playwright Stealth y sumé una
+  **extensión de Chrome** que envía vacantes a una bandeja en **Google Sheets** para alimentar un
+  cliente REST tipado (`POST /api/v1/jobs/ingest`) con monitor en vivo en consola.
 </Callout>
+
+## Qué podía salir mal después
+
+Automatizar un scraper con IA que publica ofertas reales hacia miles de estudiantes trae riesgos mucho más delicados que un simple error de sintaxis. Estos fueron los conflictos reales que obligaron a añadir reglas duras en código:
+
+- **Alucinación de sueldos, RUCs o enlaces de postulación por la IA:** si un afiche dice «sueldo competitivo» o no trae enlace público, un modelo generativo sin control tiende a inventar montos promedio o completar URLs plausibles. Por regla dura del pipeline (`external_rules.py`), queda prohibido fabricar datos faltantes: si no hay sueldo explícito se envía `null` (quedando la oferta en cola de moderación), y cualquier convocatoria externa sin URL real verificada es rechazada antes de tocar la API.
+- **Qué pasa cuando la empresa del aviso aún no existe en la plataforma:** al migrar hacia la API interna de `Empleabilidad Wiener`, muchas convocatorias interesantes vienen de compañías externas sin cuenta registrada aún. Implementé un mecanismo de **respaldo automático**: si la empresa no coincide en la base aliada, el cliente clasifica el registro hacia el módulo de **convocatorias externas**, enriqueciendo la descripción institucional en lugar de descartar la oportunidad.
+- **Muros anti-bot, redirecciones y afiches en imagen:** distintos portales bloquean scrapers simples o envuelven enlaces en acortadores y frames. Combiné Playwright Stealth, resolutor de URLs finales (`url_resolver.py`), soporte de OCR para anuncios que llegan como imagen y almacenamiento de cada `raw_scrape` y `Message-ID` en SQLite para jamás procesar dos veces el mismo correo ni perder rastro ante una caída.
+- **Errores silenciosos corriendo 24/7 sin supervisión humana:** si un servicio autónomo falla a las 2:00 a. m. y solo imprime una línea en consola, nadie se entera. El daemon mantiene rotación de logs, capturas automáticas de pantalla en `data/errors/` cuando falla el extractor y seguimiento paso a paso del pipeline.
 
 ## Solución
 
 <FlowDiagram
-  label="Del correo a la bolsa laboral"
+  label="Pipeline autónomo de captura e ingesta"
   steps={[
-    { tag: "Entrada", title: "Bandeja de ofertas", items: ["Sin procesar dos veces un correo"] },
     {
-      tag: "Extracción",
-      title: "Navegador automático",
-      items: ["Enlaces y redirecciones", "OCR para ofertas en imagen"],
+      tag: "Entrada",
+      title: "Correo + Extensión Chrome",
+      items: ["Bandeja IMAP deduplicada", "Bandeja en Google Sheets"],
     },
     {
-      tag: "IA",
-      title: "Estructura + revisión",
-      items: ["Modelo local, respaldo en Gemini", "Control de calidad"],
+      tag: "Extracción",
+      title: "Playwright + URL Resolver",
+      items: ["Resuelve redirecciones", "OCR si viene en imagen"],
+    },
+    {
+      tag: "IA en capas",
+      title: "Pipeline + QA",
+      items: ["Ollama local → Gemini fallback", "Cero datos inventados"],
       highlight: true,
     },
     {
       tag: "Salida",
-      title: "Publicación",
-      items: ["Sesión mantenida", "Registro y capturas si falla"],
+      title: "API de Empleabilidad",
+      items: ["Token seguro Bearer", "Fallback a oferta externa"],
     },
   ]}
 />
 
-El servicio funciona solo las 24 horas. Registra cada paso en una base de datos y en archivos de log, y toma capturas de pantalla automáticas cuando algo falla, para que cualquier error se pueda reproducir.
+El mismo repositorio (`reqluit_bt`) conserva la suite de pruebas (`pytest` sobre reglas externas, reintentos, cliente API, bandeja de Sheets y monitor de pipeline) y corre empaquetado con Docker o servicio `systemd`, permitiendo revisar qué ofertas entraron como aliadas, cuáles pasaron a revisión por sueldo nulo y qué avisos fueron rechazados por falta de link real.
 
 ## Resultado
 
-Las ofertas que llegan por correo se publican en la bolsa laboral sin que nadie copie un campo a mano, a cualquier hora. Falta medir cuántas ofertas publica por semana y cuánto tiempo manual reemplaza; cuando tenga esos datos, los publicaré aquí con su base.
+La captura y estructuración de convocatorias opera de forma autónoma sin transcripción manual campo por campo, y el bot sobrevivió a la transición completa de arquitectura —de automatizar formularios de un tercero con Playwright a alimentar directamente por API REST la nueva plataforma institucional con validación estricta de calidad.
 
 ## Qué aprendí
 
-- Automatizar no es quitar el control: es moverlo a reglas y revisiones que se cumplen siempre.
-- La trazabilidad (logs, capturas) es lo que permite confiar en un proceso que corre sin supervisión.
-- Un respaldo bien elegido evita que un fallo puntual detenga todo el flujo.
+- La parte valiosa de un bot con IA no es «el prompt», sino las **reglas de rechazo y trazabilidad** que impiden publicar enlaces rotos o cifras inventadas.
+- Separar la etapa de **extracción e inteligencia** de la de **publicación** permitió migrar de Reqlut hacia nuestra propia API sin reescribir el núcleo del sistema.
+- Mantener una bandeja simple para el equipo (extensión de Chrome hacia Google Sheets) integra el criterio humano de búsqueda sin obligarlos a usar herramientas técnicas.

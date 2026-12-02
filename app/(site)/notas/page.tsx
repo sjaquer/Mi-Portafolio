@@ -25,23 +25,23 @@ export default function NotasPage() {
           Notas cortas sobre proyectos reales: qué problema había, qué hice y qué aprendí. La
           conversación sigue en LinkedIn.
         </p>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small">
+        <div className="mt-6 flex flex-wrap gap-3 text-small">
           <a
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             data-cta="notes_follow_linkedin"
-            className="inline-flex min-h-control-md items-center gap-2 font-semibold text-accent-600 underline-offset-4 hover:underline"
+            className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-4 font-semibold text-ink-900 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
           >
-            <IconBrandLinkedin size={20} stroke={1.5} aria-hidden />
+            <IconBrandLinkedin size={18} stroke={1.6} className="text-accent-600" aria-hidden />
             Seguirme en LinkedIn
           </a>
           <a
             href="/rss.xml"
             data-cta="notes_rss"
-            className="inline-flex min-h-control-md items-center gap-2 font-semibold text-accent-600 underline-offset-4 hover:underline"
+            className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-4 font-semibold text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-ink-900"
           >
-            <IconRss size={20} stroke={1.5} aria-hidden />
+            <IconRss size={18} stroke={1.6} aria-hidden />
             RSS
           </a>
         </div>

@@ -1,52 +1,45 @@
-Cuando rehíce mi portafolio me puse una regla: si la web dice que sé medir, tiene que estar medida. Esta nota cuenta cómo diseñé esa medición, con qué nombres y qué error encontré cuando la probé en producción. La escribo mientras preparo la certificación de Google Analytics 4: es aprendizaje aplicado, no experiencia de años.
+Cuando reconstruí mi portafolio desde cero me impuse una condición básica de coherencia: **si digo que trabajo con analítica de producto, mi propia web tiene que medirse con rigor y respetar a quien la visita**. Escribo esto como documentación práctica de diseño de medición —aplicando principios de privacidad y trazabilidad limpia mientras completo la certificación oficial en Google Analytics 4—.
 
-## El problema: medir sin ensuciar los datos
+## El problema: volumen pequeño amplifica datos sucios
 
-Un portafolio tiene pocas visitas. Con poco volumen, un solo evento mal nombrado o duplicado ya distorsiona cualquier conclusión. Quería tres cosas:
+Un portafolio personal no recibe millones de sesiones al día; precisamente por tener volumen moderado, un evento duplicado o mal escrito distorsiona rápido cualquier lectura. Necesitaba resolver tres cosas sin afectar la velocidad de carga:
 
-- Saber si un reclutador **descarga el CV**, **lee un caso completo** o **me escribe**.
-- No mandar nunca datos personales a Google.
-- Respetar a quien no quiere ser medido.
+- Saber qué contenido despierta interés real: **descargas del CV**, **lecturas profundas de casos/notas** y **contactos reales**.
+- Evitar por completo enviar datos personales (nombres, correos o texto de formularios) hacia terceros.
+- Respetar al pie de la letra el **consentimiento por defecto denegado**: si alguien rechaza la analítica, el sitio no debe dejar cookies de seguimiento.
 
-## Qué hice
+## Qué hice: taxonomía mínima, contrato tipado y pruebas reales
 
-### 1. Pocos eventos, con nombres que se explican solos
+### 1. Nueve eventos estables orientados a decisiones
 
-Definí nueve eventos, en inglés y en `snake_case`, que es la convención de GA4:
+Adopté la convención oficial `snake_case` de GA4 concentrada en nueve acciones con sentido de producto:
 
-- `cta_click` — cualquier botón, con `cta_id`, `cta_location` y `page_type`.
-- `cv_download` — la descarga del PDF.
-- `generate_lead` — formulario, WhatsApp o email, con `lead_channel`.
-- `outbound_click` — LinkedIn o GitHub.
-- `case_study_view` y `case_study_read` — abrir un caso y llegar al 75 % del texto.
-- `post_read` — lo mismo para estas notas.
-- `form_error` — qué campo falló, sin su contenido.
-- `theme_change` — claro, oscuro o sistema.
+- **`cv_download`**, **`generate_lead`** (formulario, WhatsApp o correo con parámetro `lead_channel`) y **`case_study_read`** (llegar al 75 % del texto de un caso) como eventos clave de conversión.
+- **`case_study_view`** y **`post_read`** para medir qué formatos enganchan mejor.
+- **`cta_click`** (`cta_id`, `cta_location`, `page_type`), **`outbound_click`** (LinkedIn/GitHub), **`form_error`** (qué campo falló, jamás el valor ingresado) y **`theme_change`** para evaluar fricción e interfaz.
 
-Tres de ellos son eventos clave: `cv_download`, `generate_lead` y `case_study_read`. El resto sirve para entender el camino.
+### 2. Un único punto tipado en TypeScript + `data-cta`
 
-### 2. Un solo punto de entrada, tipado
+Ningún componente suelto llama directamente a `gtag` ni inventa cadenas de texto. Todo pasa por `track()` en TypeScript: si alguien cambia un nombre o olvida `cta_location`, la compilación falla antes de llegar a producción. A su vez, los botones declaran únicamente `data-cta="..."` y un único listener delegado captura clics por región.
 
-Todos los eventos pasan por una función `track()` en TypeScript. Si escribo `cv_downlod` o me olvido de un parámetro, el proyecto no compila. Es la forma más barata que encontré de evitar el error más común en GA4: nombres que cambian de una página a otra.
+### 3. Consent Mode v2 denegado por defecto
 
-Los botones no llaman a `track()` uno por uno: llevan un atributo `data-cta` y un único listener registra los clics. Así sumar un botón nuevo no exige tocar la medición.
+Al cargar la primera página, antes de pintar la interfaz, el estado arranca en `denied`. Mientras el visitante no acepte explícitamente en el banner inferior, no se escriben cookies `_ga` en su navegador (comprobado en producción real con herramientas de desarrollador).
 
-### 3. Consentimiento denegado por defecto
+## Qué podía salir mal después (y el bug real en GTM)
 
-La medición empieza con Consent Mode v2 en `denied`. Si la persona rechaza, no se guarda ninguna cookie de Google Analytics; si acepta, recién entonces. Lo comprobé en producción: rechazando, el navegador no tiene cookies `_ga`.
+Diseñar la lista de eventos en un documento es sencillo; los verdaderos problemas aparecen cuando conectas Google Tag Manager con páginas reales y optimizas rendimiento:
 
-## El error que encontré al probarlo
-
-Probé cada evento en el sitio real con un navegador automatizado y miré lo que llegaba a GA4. Casi todo estaba bien, pero `cv_download` llegaba con un parámetro que no le correspondía: `theme=light`.
-
-La causa: Google Tag Manager guarda en su modelo de datos los valores de eventos anteriores. Si antes alguien cambió el tema, ese `theme` se "pegaba" a los eventos siguientes. La solución fue que cada evento limpie explícitamente los parámetros que no usa. Es una línea de código, pero sin probarlo en producción no lo habría visto.
+- **Fuga de parámetros antiguos entre eventos en `dataLayer`:** al probar cada evento en vivo con navegador automatizado sobre producción, encontré un bug sutil que la vista previa básica no dejaba ver: `cv_download` llegaba a GA4 cargado con `theme=light`. La razón técnica está en cómo funciona internamente **GTM**: su modelo de datos conserva claves de eventos previos en la sesión y las arrastra al siguiente disparo. La solución fue obligar a `track()` a resetear explícitamente a `undefined` o limpiar los parámetros ajenos antes de emitir cada evento nuevo.
+- **Impacto del script de medición en el rendimiento móvil (`LCP / Performance`):** cargar el contenedor de GTM al inicio deja el Lighthouse móvil alrededor de 86–91 puntos en lugar de rozar el 98–100. Eso abre una decisión real entre medir visitas breves desde el segundo cero o diferir GTM tras la primera interacción; por ahora priorizo capturar el viaje inicial completo manteniendo controlado el peso total del JavaScript.
+- **Bloqueadores de anuncios y volumen bajo en desarrollo:** asumir que el 100 % de las visitas dispara GA4 lleva a subestimar lecturas reales de reclutadores que navegan con navegadores centrados en privacidad (como Brave). Por eso la analítica sirve para detectar proporciones entre flujos y errores reales, nunca para tomar decisiones rígidas sobre cifras pequeñas aisladas.
 
 ## Resultado
 
-Hoy el sitio envía nueve eventos con nombres estables, respeta el consentimiento y no envía datos personales. Todavía no tengo suficientes datos para sacar conclusiones: la primera revisión del embudo (visita → caso → lectura → CV) será con un mes de datos.
+El portafolio opera hoy con nueve eventos consistentes, sin errores de nombres duplicados entre páginas, con cero datos personales filtrados a terceros y con limpieza de parámetros verificada directamente sobre los envíos reales de producción.
 
 ## Qué aprendí
 
-- Nombrar los eventos es una decisión de producto, no un detalle técnico.
-- Tipar la medición evita errores que después no se pueden corregir en los informes.
-- Probar en producción con datos reales encuentra problemas que la vista previa no muestra.
+- Nombrar bien un plan de eventos es diseño de producto: obliga a decidir qué preguntas de negocio quieres responder antes de poner etiquetas.
+- Tipar el tracking y centralizarlo por atributos HTML evita el error clásico de métricas huérfanas con nombres ligeramente distintos por sección.
+- Verificar en vivo los payloads reales en red después de desplegar encuentra fugas de estado (como la persistencia en `dataLayer` de GTM) que ningún código limpio te avisa en local.

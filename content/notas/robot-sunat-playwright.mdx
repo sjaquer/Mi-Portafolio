@@ -1,75 +1,70 @@
-Cada mes tenía la misma rutina en el portal de SUNAT: emitir varias boletas de venta una por una, presentar las declaraciones del periodo y guardar los comprobantes. No era difícil, pero sí largo, y cada paso manual era una oportunidad de equivocarme en un monto o en una fecha. Esta nota cuenta cómo lo automaticé con Playwright y por qué decidí no automatizarlo todo. No incluye credenciales, RUC ni montos.
+Cada mes tocaba la misma rutina frente al portal tributario de SUNAT: emitir manualmente varias boletas de venta a partir de una lista, revisar que los montos cuadraran y presentar la declaración mensual descargando los comprobantes por carpeta. No era una tarea intelectualmente difícil, pero sí tediosa y traicionera: un cero de más en un campo o emitir en el mes equivocado cuesta multas y rectificatorias.
 
-## El problema: un portal que no está hecho para robots
+Automaticé la rutina en Python con **Playwright** (`sunat_auto`), pero decidí explícitamente diseñar un **robot semiautomático** que se detiene en dos momentos clave para ceder el control al humano. Sin credenciales, RUCs ni montos, cuento aquí cómo resistir portales heredados difíciles sin cruzar límites innecesarios.
 
-Automatizar un portal moderno suele ser predecible. El de SUNAT tiene particularidades que rompen cualquier script ingenuo:
+## El problema: portales diseñados para humanos pacientes, no para scripts
 
-- **La aplicación vive dentro de un iframe**, que a veces aparece y a veces no según la ruta de entrada.
-- **Los formularios usan widgets de Dojo**: un "select" no es un `<select>`, sino un conjunto de elementos que hay que abrir, esperar y elegir.
-- **Los tiempos de carga varían mucho**, y un clic antes de tiempo deja el formulario a medias.
-- **Hay un captcha en el ingreso**, que no corresponde saltarse.
+Cualquiera que haya intentado automatizar portales estatales conoce por qué un script sencillo de tutorial se rompe en la segunda pantalla:
 
-## Qué hice
+- **Arquitectura con iframes anidados:** según desde qué menú entres, los formularios viven dentro de marcos dinámicos que no siempre cargan al mismo instante.
+- **Widgets complejos de Dojo:** un desplegable de fecha o tipo de documento no es un `<select>` HTML limpio, sino bloques construidos por JavaScript que hay que abrir, esperar y seleccionar por eventos reales.
+- **Latencias impredecibles y captcha legítimo:** en horas punta un paso tarda 1 segundo o 12 segundos, y existe un captcha de acceso diseñado precisamente para exigir presencia humana.
 
-Escribí un robot en **Python** con **Playwright** que lee una plantilla de Excel y recorre el portal como lo haría yo, pero sin olvidarse de ningún paso.
+## Qué hice: resiliencia de selectores y pausa humana consciente
+
+Escribí el flujo en **Python + Playwright** tomando los datos desde una plantilla de Excel, calculando automáticamente el periodo tributario (resolviendo el clásico caso de enero declarando diciembre del año previo) y blindando cada clic con esperas explícitas sobre visibilidad del elemento en vez de usar `sleep()` ciegos.
 
 <FlowDiagram
-  label="Rutina mensual en SUNAT"
+  label="Rutina mensual controlada con Playwright"
   steps={[
     {
       tag: "Entrada",
-      title: "Plantilla en Excel",
-      items: ["Boletas del mes", "Periodo calculado solo"],
+      title: "Excel mensual",
+      items: ["Periodo calculado solo", "Validación previa de filas"],
     },
     {
-      tag: "Robot",
-      title: "Playwright en el portal",
-      items: ["Ingreso asistido", "Emisión de boletas", "Declaraciones del periodo"],
+      tag: "Asistido",
+      title: "Playwright en SUNAT",
+      items: ["Persona resuelve captcha", "Selectores por rol y texto", "Soporte multi-iframe"],
       highlight: true,
     },
-    { tag: "Control", title: "Validación de totales", items: ["Se detiene si no cuadra"] },
-    { tag: "Salida", title: "Comprobantes por mes", items: ["Carpeta, registro y capturas"] },
+    {
+      tag: "Freno duro",
+      title: "Cuadre + confirmación",
+      items: ["Suma total vs. esperado", "Pausa antes de envío crítico"],
+    },
+    {
+      tag: "Respaldo",
+      title: "Comprobantes y registro",
+      items: ["Carpeta ordenada por mes", "Captura automática ante error"],
+    },
   ]}
 />
 
-### 1. Que el robot sepa qué mes declarar
+Para no depender de un único selector frágil, cada interacción busca el elemento en cascada: primero por rol accesible y texto visible, y recién al final por identificador interno. Además, antes de enviar una declaración el robot suma los importes procesados y se detiene en seco si no coincide el total del mes.
 
-El periodo tributario es siempre el mes anterior. Parece obvio, pero enero tiene que declarar diciembre del año pasado. Lo resolví con una función corta que el robot usa en todos los pasos, en lugar de escribir la fecha a mano cada mes.
-
-### 2. Selectores que aguantan cambios
-
-En lugar de depender de un solo selector por botón, cada acción encadena varias formas de encontrar el mismo elemento: por su rol y nombre visible, por su texto y, al final, por su identificador. Si SUNAT cambia una de ellas, las otras siguen funcionando. Además, el robot detecta si la aplicación está dentro del iframe antes de buscar nada en ella.
-
-Para los tiempos, uso esperas explícitas a que cada elemento esté visible, no pausas fijas a ciegas. Cuando algo falla, el robot guarda una captura de pantalla con el nombre del paso y deja el error en un registro.
-
-### 3. Validar antes de avanzar
-
-Antes de presentar las declaraciones, el robot suma los montos y los compara con el total esperado del mes. Si no coinciden, se detiene con un mensaje claro. Prefiero que el robot se detenga a que continúe con un número equivocado en un trámite tributario.
-
-### 4. Una persona donde tiene que haber una persona
-
-<Callout title="Decisión: semiautomático a propósito">
-  El ingreso tiene captcha, y el robot no intenta resolverlo: espera hasta cinco minutos a que yo lo
-  complete y avisa con una alerta sonora. En el detalle de cada boleta hay un modal que respondía de
-  forma inestable; ahí el robot muestra en consola los datos exactos que debo verificar, emite una
-  alerta y espera mi confirmación antes de seguir.
+<Callout title="Decisión: semiautomático a propósito (sin intentar evadir el captcha)">
+  En el inicio de sesión el robot espera pacientemente hasta cinco minutos con una alerta sonora a
+  que yo ingrese el captcha; nunca intenta resolverlo ni saltarlo. Igual en un modal crítico e
+  inestable dentro del detalle de boleta: imprime en consola exactamente los valores llenados y
+  espera mi confirmación manual antes de pulsar emitir. Automatizar el 90 % repetitivo dejando el
+  10 % legal bajo confirmación humana vale muchísimo más que presumir un «100 % automático» frágil.
 </Callout>
 
-<Callout title="Lo que descarté" variant="warning">
-  Resolver el captcha con un servicio externo o forzar el modal con trucos de JavaScript. Las dos
-  cosas habrían hecho el robot "100 % automático", pero frágil y, en el caso del captcha, contrario
-  a la intención del portal. En un trámite con consecuencias legales, el control humano en dos
-  puntos vale más que la comodidad.
-</Callout>
+## Qué podía salir mal después
+
+Correr automatizaciones sobre un portal tributario real trae riesgos críticos que saltan después del primer mes exitoso:
+
+- **Que la sesión expire o cambie el iframe justo entre dos boletas:** si se emite una boleta y se cae la red antes de recibir la confirmación visual del número de comprobante, reintentar todo el Excel emitiría boletas duplicadas ante SUNAT. Por eso cada comprobante completado anota inmediatamente su estado/número y captura de respaldo en el registro de ejecución, evitando reprocesar ítems ya confirmados.
+- **SUNAT actualiza un texto de botón o reacomoda un menú a mitad de año:** depender de XPaths absolutos habría roto el robot sin dar pistas. Usar selectores resilientes junto a **capturas automáticas de pantalla en caso de fallo** permite diagnosticar exactamente en qué paso cambió el portal en dos minutos.
+- **Un Excel con montos mal sumados o periodo equivocado:** automatizar datos sucios solo produce errores oficiales más rápido. Agregar validación previa de totales y verificación manual del resumen mantiene la responsabilidad bajo control humano antes de firmar una declaración.
 
 ## Resultado
 
-La rutina mensual pasó de ser un trabajo de recorrer pantallas a revisar y confirmar. El robot calcula el periodo, emite las boletas a partir del Excel y anota el número de cada una o el error, valida los totales y guarda los comprobantes en una carpeta por mes. Las credenciales viven en variables de entorno, fuera del código.
-
-No cronometré la rutina manual antes de automatizarla, así que no doy una cifra de ahorro. Lo que sí puedo decir es que ya no dependo de recordar el orden de los pasos.
+La tarea mensual dejó de ser copiar montos pantalla por pantalla bajo riesgo constante de distracción y pasó a ser supervisar el cálculo validado y confirmar dos puntos críticos mientras los comprobantes quedan archivados automáticamente por periodo (con credenciales aisladas en variables de entorno). Al no cronometrar manualmente el proceso previo antes de escribir el robot, reporto la ganancia en consistencia y trazabilidad sin fabricar un porcentaje estimado.
 
 ## Qué aprendí
 
-- En portales antiguos, la resiliencia está en los selectores y en las esperas, no en la velocidad.
-- Automatizar el 90 % y dejar el 10 % sensible a una persona es una decisión de diseño, no un fracaso.
-- Debí tomar la línea base antes: medir cuánto tardaba la rutina manual me habría dado un resultado que contar.
+- En automatización web sobre portales complejos, **la estabilidad de tus selectores y el manejo de fallos a la mitad** importan infinitamente más que rascar segundos de velocidad.
+- Decidir qué pasos **no** deben automatizarse —respetando controles anti-bot y blindando envíos tributarios irreversibles— es señal de criterio técnico maduro.
+- Tomar una línea base de tiempo antes de automatizar evita quedarse sin métrica exacta al contar el resultado.

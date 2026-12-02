@@ -2,7 +2,7 @@
 export const mainNav = [
   { href: "/#resultados", label: "Impacto", cta: "impacto" },
   { href: "/proyectos", label: "Proyectos", cta: "proyectos" },
-  { href: "/#experiencia", label: "Trayectoria", cta: "trayectoria" },
+  { href: "/cv", label: "Trayectoria", cta: "trayectoria" },
   { href: "/notas", label: "Notas", cta: "notas" },
 ] as const;
 

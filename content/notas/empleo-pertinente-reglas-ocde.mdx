@@ -1,72 +1,69 @@
-"¿Nuestros egresados trabajan en lo que estudiaron?" es una pregunta que una universidad tiene que responder con evidencia, sobre todo en los procesos de acreditación. En la Dirección de Desarrollo Profesional y Alumni esa respuesta se armaba leyendo, una por una, la empresa y el cargo de cada egresado encuestado. Esta nota cuenta cómo convertí ese criterio en reglas que un programa aplica igual cada vez. Todos los ejemplos son genéricos; no uso datos de egresados.
+*«¿Nuestros egresados están trabajando realmente en lo que estudiaron?»* es una pregunta obligatoria para cualquier dirección universitaria de empleabilidad, especialmente cuando llega el momento de presentar evidencia ante procesos de acreditación. Antes, en nuestra área responderla implicaba abrir miles de filas de encuestas y evaluar caso por caso leyendo cargo y empresa a ojo.
 
-## El problema: un criterio que dependía de quién leía
+Convertí esa lectura subjetiva en un **clasificador explícito en Python basado en criterios de la OCDE**, donde cada etiqueta viene acompañada de la regla exacta que la justifica. Los ejemplos siguientes son genéricos y no exponen registros personales de egresados.
 
-Decidir si un empleo es "pertinente" parece sencillo hasta que aparecen los casos reales:
+## El problema: un indicador no sirve si cambia según quién leyó la encuesta
 
-- Una enfermera que trabaja como **coordinadora de salud**: ¿es pertinente? Sí, aunque el cargo no diga "enfermera".
-- Un administrador que trabaja como **vendedor**: probablemente no.
-- Alguien con el cargo de **"analista"** o **"asistente"**: depende de la empresa y del nivel del puesto.
+Calificar si un empleo es «pertinente» parece intuitivo hasta que enfrentas respuestas reales de cientos de egresados:
 
-Con cientos de respuestas, el resultado cambiaba según quién revisaba y en qué momento. Y un indicador que no se puede explicar no sirve para una acreditación.
+- Una enfermera titulada trabajando como **coordinadora de gestión clínica**: es pertinente a su campo aunque la palabra *enfermera* no aparezca en el título.
+- Un administrador trabajando en **ventas operativas**: no siempre aplica el nivel profesional de su carrera.
+- Títulos genéricos como **«analista»**, **«asistente»** o **«jefe»**: sin mirar a qué rubro pertenece la empresa ni el alcance del puesto, es imposible saber si el vínculo corresponde o no.
 
-## La metodología: dos preguntas de la OCDE
+Cuando el equipo se turnaba para leer filas cansado a fin de mes, dos evaluadores calificaban distinto al mismo puesto. Para acreditación, un porcentaje cuya regla no puedes auditar pierde validez.
 
-No inventé el criterio. La OCDE distingue dos tipos de desajuste entre formación y empleo, y los convertí en dos preguntas:
+## La base metodológica: dos dimensiones de la OCDE convertidas en código
 
-1. **Pertinencia horizontal:** ¿las funciones del puesto corresponden al campo de la carrera?
-2. **Pertinencia vertical:** ¿el puesto requiere normalmente formación de educación superior?
+En lugar de inventar puntajes arbitrarios, traduje los dos criterios de desajuste formación-empleo propuestos por la **OCDE** en un orden de decisión escrito primero junto al área:
 
-Si la primera es sí, el empleo es pertinente. Si es no, se pasa a la segunda. Escribirlo primero en un documento de metodología, con ejemplos por carrera, fue más importante que el código: el programa solo aplica lo que ya está escrito ahí.
+1. **Pertinencia horizontal:** ¿las funciones propias del cargo corresponden al campo temático de la carrera? (Si la respuesta es sí, el puesto es pertinente).
+2. **Pertinencia vertical (cuando no hay coincidencia directa):** ¿el nivel jerárquico del cargo exige normalmente educación superior compatible y ocurre dentro de un rubro afín?
 
 <FlowDiagram
-  label="Cómo se decide si un empleo es pertinente"
+  label="Del dato encuestado a la clasificación auditada"
   steps={[
-    { tag: "Entrada", title: "Carrera, cargo y empresa", items: ["Respuesta de la encuesta"] },
+    { tag: "Entrada", title: "Carrera, cargo y empresa", items: ["Normalización de texto", "Catálogo oficial"] },
     {
       tag: "Reglas",
       title: "Horizontal → vertical",
-      items: ["Exclusiones explícitas", "Cargos por carrera", "Revisión de cargos ambiguos"],
+      items: ["Exclusiones duras", "Diccionario por carrera", "Cargos ambiguos"],
       highlight: true,
     },
     {
       tag: "Contexto",
-      title: "Rubro de la empresa",
-      items: ["Diccionario de empresas", "Búsqueda web si no la conoce"],
+      title: "Rubro de empresa",
+      items: ["Base conocida local", "Búsqueda web cacheada"],
     },
-    { tag: "Salida", title: "Reporte en Excel", items: ["Indicadores por facultad y carrera"] },
+    { tag: "Salida", title: "Excel trazable", items: ["Motivo por cada fila", "Indicadores por facultad"] },
   ]}
 />
 
-## Qué hice
+## Qué hice en Python y por qué descarté usar un LLM por fila
 
-Escribí el clasificador en **Python** con **pandas**, separado en piezas que se pueden revisar por separado:
+Construí el motor en **Python + pandas** separando diccionario de exclusiones explícitas, reglas por carrera (Salud, Negocios, Ingeniería, Derecho), detector de ambigüedad (`asistente`, `analista`, `supervisor`, `gerencia`) y un enriquecedor cacheado que identifica el rubro de empresas nuevas y guarda el hallazgo para no consultarlo dos veces.
 
-- **Un motor de reglas.** Para cada carrera hay una lista de cargos y funciones relacionados (por ejemplo, para Nutrición: nutricionista, nutrición clínica, dietética). Antes de todo, una lista de exclusiones explícitas descarta los cargos que nunca son pertinentes para esa carrera.
-- **Un tratamiento especial para los cargos ambiguos.** "Asistente", "analista", "coordinador", "supervisor" o "jefe" no deciden nada por sí solos. En esos casos el motor mira dos cosas más: si el rubro de la empresa es compatible con la carrera y si el nivel del puesto es alto (jefatura, gerencia, senior).
-- **Clasificación de empresas por rubro.** Un diccionario reconoce las empresas conocidas. Si una no aparece, el programa busca automáticamente a qué se dedica y guarda la respuesta para no volver a buscarla.
-- **Un reporte en Excel** con indicadores, tablas por facultad y por carrera, y el detalle de cada caso con el motivo de su clasificación.
-
-<Callout title="Decisión: cada resultado lleva su motivo">
-  El reporte no dice solo "pertinente" o "no pertinente": dice por qué regla llegó a esa conclusión.
-  Así quien revisa puede discrepar de un caso concreto y corregir la regla, en lugar de desconfiar
-  del número completo.
+<Callout title="Decisión: transparencia auditada en lugar de caja negra generativa" variant="warning">
+  Habría sido rapidísimo pasar cada fila por un modelo de lenguaje pidiendo un «sí/no». Lo descarté
+  deliberadamente: frente a un comité de acreditación no puedes defender una tasa diciendo «la IA
+  sintió que sí», ni arriesgar resultados ligeramente distintos en dos corridas consecutivas. En
+  indicadores institucionales, la **regla explícita con motivo escrito** gana siempre a la respuesta
+  ingeniosa pero irreproducible.
 </Callout>
 
-<Callout title="Lo que descarté" variant="warning">
-  Pedirle a un modelo de lenguaje que decidiera caso por caso. Habría resuelto más cargos ambiguos,
-  pero con un criterio difícil de explicar y que podía cambiar entre ejecuciones. Para un indicador
-  de acreditación, la regla explícita gana a la respuesta ingeniosa.
-</Callout>
+## Qué podía salir mal después
+
+Aplicar un motor determinista a encuestas abiertas reales destapa conflictos interesantes apenas aparecen nuevas cohortes:
+
+- **Falsos negativos en puestos modernos o híbridos que aún no están en reglas:** por ejemplo, un egresado de Administración trabajando como *Product Operations* o *Growth Analyst*. Si el motor marca silencio o rechaza de plano títulos nuevos, subestima la empleabilidad real. Al guardar el motivo explícito en la hoja de salida y aislar los cargos ambiguos para revisión puntual del equipo, los analistas detectan en minutos qué término moderno falta incorporar.
+- **Empresas con razón social distinta al nombre comercial o rubro ambiguo:** un egresado escribe «Servicios Generales SAC» y detrás hay una clínica o una consultora de software. Si la búsqueda automática de rubro confunde homónimos, puede inducir mal la pertinencia vertical; cachear los resultados aprobados en un diccionario revisable permite corregir una empresa una vez y propagar el acierto en todas las futuras encuestas.
+- **Reglas atrapadas dentro del código fuente:** la primera versión dejó las listas de palabras clave dentro de módulos Python; si cambiaba el criterio de una facultad, alguien tenía que pedirme editar código. Llevar esas tablas hacia archivos de reglas editables fuera del código es la mejora clave para que el área sostenga el criterio sin depender del programador.
 
 ## Resultado
 
-El área tiene ahora un criterio escrito, basado en una fuente reconocida, y un proceso que lo aplica igual a todas las respuestas de las facultades de Ciencias de la Salud y de Negocios, Ingeniería y Derecho. Rehacer el análisis con una encuesta nueva es volver a ejecutar el programa, no volver a leer cada fila.
-
-No publico los porcentajes de pertinencia: son datos de la universidad y su lectura le corresponde al área.
+El equipo dejó de calificar manualmente encuesta por encuesta y hoy cuenta con un estándar escrito y ejecutable sobre todas las facultades, con reporte trazable fila por fila para responder cualquier observación metodológica. Respetando la confidencialidad institucional, no publico los porcentajes internos resultantes de la universidad.
 
 ## Qué aprendí
 
-- La parte difícil de "automatizar un criterio" es acordar el criterio. El código fue lo más rápido.
-- Los casos ambiguos no se esconden: se marcan y se explican.
-- Haría distinto la lista de cargos: la empecé dentro del código y debí tenerla desde el principio en un archivo que el área pudiera editar sin programar.
+- En proyectos de datos y negocio, **el 80 % del valor ocurre antes de abrir el editor**, logrando que el equipo acuerde y escriba explícitamente qué significa cada categoría.
+- Exponer *por qué* se tomó cada decisión fila por fila transforma desconfianza humana en colaboración para mejorar las reglas.
+- Externalizar diccionarios fuera del código desde el primer día ahorra mantenimiento futuro cuando cambian los catálogos.

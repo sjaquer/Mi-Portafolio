@@ -1,29 +1,63 @@
-En la Dirección de Desarrollo Profesional y Alumni donde realizo mis prácticas, la comunicación con empresas aliadas depende de una base de correos. Antes de enviar campañas a esa base, la verifiqué dirección por dirección. Esta nota cuenta por qué y cómo, sin datos internos.
+En la Dirección de Desarrollo Profesional y Alumni, gran parte del vínculo con empresas aliadas —invitaciones a ferias, convocatorias laborales y encuestas a empleadores— se apoya en listas de correos que crecieron con los años. Antes de activar cualquier envío institucional sobre esa base, decidí auditarla dirección por dirección con Python. Esta nota explica por qué limpiar **antes** vale mucho más que medir rebotes **después**, qué obstáculos reales aparecen en el camino y cómo esa lógica terminó integrada dentro de nuestro motor de difusión rumbo a 2027.
 
-## El problema: los rebotes no son solo un número
+## El problema: un rebote no es solo un correo no leído
 
-La base tenía más de **1 200 direcciones**, muchas antiguas o mal escritas. Cada correo que rebota le dice al proveedor de correo que quien envía no cuida sus listas. Si los rebotes se acumulan, la cuenta de envío pierde reputación y los correos legítimos empiezan a llegar a spam o a bloquearse.
+La lista reunía más de **1,200 direcciones** acumuladas entre ferias anteriores, formularios sueltos y fichas antiguas de contacto. En el papel eran «1,200 empresas alcanzables»; en la práctica, muchas personas habían cambiado de trabajo, varios dominios ya habían caducado o tenían errores sutiles de tipeo (`.con` en lugar de `.com`, espacios ocultos o tildes).
 
-Enviar primero y limpiar después significa pagar el costo de los rebotes en cada campaña.
+Para alguien no técnico, mandar todo y «ver cuáles rebotan» parece inofensivo. Para la infraestructura de correo, en cambio, **cada rebote duro daña la reputación del dominio y de las cuentas emisoras**. Cuando los servidores receptores (Microsoft 365, Google Workspace) acumulan varios rechazos seguidos desde una misma cuenta institucional, empiezan a mandar también los correos **legítimos** directos a la bandeja de spam o suspenden temporalmente la cuota de envío.
 
 ## Qué hice
 
-Escribí un conjunto de scripts en Python que revisan cada dirección antes de usarla:
+Escribí un verificador progresivo en Python pensado para devolver el diagnóstico dentro del mismo archivo Excel que ya manejaba el área:
 
-1. **¿El dominio puede recibir correo?** Consulta los registros MX del dominio. Si no existen, la dirección no puede funcionar.
-2. **¿El servidor reconoce la cuenta?** Pregunta al servidor de correo si la dirección existe, sin enviar ningún mensaje.
-3. **Reintentos en varias rondas.** Algunos servidores responden tarde o rechazan la primera consulta; un "no sé" no es un "no existe".
-4. **Avance guardado.** Si el proceso se corta a la mitad, continúa desde donde quedó en lugar de empezar de cero.
-5. **Resultado en el mismo Excel.** Los correos válidos quedan marcados en verde y los inválidos en rojo, con un resumen al final. Nadie del equipo tuvo que aprender una herramienta nueva.
+<FlowDiagram
+  label="Verificación en capas antes de enviar"
+  steps={[
+    {
+      tag: "Sintaxis",
+      title: "Formato y dominio",
+      items: ["Limpieza de espacios", "Consulta DNS y registros MX"],
+    },
+    {
+      tag: "SMTP",
+      title: "Handshake sin enviar",
+      items: ["Consulta al servidor receptor", "Reintentos escalonados"],
+      highlight: true,
+    },
+    {
+      tag: "Estado",
+      title: "Tres veredictos claros",
+      items: ["Válido · Inválido · Incierto", "Checkpoints para reanudar"],
+    },
+  ]}
+/>
+
+1. **Validación DNS y registros MX:** si el dominio ni siquiera tiene servidor de correo configurado en internet, no existe envío posible; descarte instantáneo sin tocar la cuenta emisora.
+2. **Sondeo SMTP controlado sin remitir correo:** preguntar al servidor destino si reconoce el buzón (`RCPT TO`) cerrando antes de enviar contenido real.
+3. **Avance persistente:** como verificar más de mil dominios externos toma minutos y cualquier corte de red interrumpe un script ingenuo, cada lote guarda progreso en disco para reanudar sin repetir consultas ya cerradas.
+4. **Lectura directa para el equipo:** el script devuelve los resultados clasificados en verde, rojo o amarillo dentro de la misma hoja de cálculo, sin pedirle al equipo que aprenda herramientas nuevas.
+
+<Callout title="Decisión: separar «inválido confirmado» de «no confirmado»" variant="info">
+  Borrar todo correo que no dio un sí rotundo en el primer segundo habría eliminado contactos reales
+  cuyos servidores solo estaban lentos. Separar tres estados —válido, inválido confirmado e incierto—
+  protege a las cuentas emisoras sin destruir contactos valiosos por una caída momentánea de red.
+</Callout>
+
+## Qué podía salir mal después
+
+Al correr la validación contra servidores corporativos reales en Perú aparecieron cuatro conflictos técnicos y humanos que un script básico de tutorial suele ignorar:
+
+- **Servidores «catch-all» que aceptan todo:** muchas empresas medianas configuran su servidor de correo para responder que *cualquier* dirección `@empresa.com` existe, evitando enumeración externa, y luego rebotan silenciosamente al entregar el mensaje real. La validación MX/SMTP atrapa dominios muertos y errores evidentes, pero no reemplaza medir el rebote real posterior en campaña.
+- **Greylisting y bloqueos temporales por velocidad:** algunos servidores corporativos rechazan intencionalmente el primer intento de conexión (`450`) esperando que un emisor legítimo vuelva a intentar minutos después. Sin pausas ni rondas escalonadas, el script habría marcado empresas válidas como inexistentes; implementar reintentos en varias pasadas redujo falsos negativos.
+- **Puertos bloqueados o límites del proveedor de red:** en redes corporativas o universitarias es frecuente que el puerto `25` saliente esté cerrado por seguridad, haciendo que todo sondeo SMTP parezca un fallo de red. Identificar esa restricción a tiempo evita conclusiones falsas antes de elegir desde qué entorno correr el proceso.
+- **Volver a ensuciar la lista en la semana siguiente:** validar una vez en octubre sirve poco si en noviembre alguien importa un Excel nuevo sin filtro y dispara la campaña igual. Por eso incorporé la validación de sintaxis, dominio, exclusión legal y captura automática de causas de rebote **dentro del motor de campañas en desarrollo** (con salida prevista a producción para inicios de 2027), convirtiendo un script puntual en compuerta permanente.
 
 ## Resultado
 
-En la primera pasada se confirmaron **más de 530 correos válidos**. El resto quedó marcado para revisar antes de volver a escribirles. La siguiente medición que quiero hacer es la tasa de rebote antes y después de usar la base verificada.
+En la primera pasada audité más de **1,200 direcciones**, confirmando **más de 530 correos válidos** listos para comunicarse con seguridad y dejando aisladas las direcciones rotas para corrección antes de tocar un botón de envío. El aprendizaje pasó directamente a formar parte de la arquitectura del sistema de difusión institucional rumbo a 2027.
 
 ## Qué aprendí
 
-- La verificación es más barata que la reputación perdida: se hace una vez, los rebotes se pagan en cada envío.
-- "Inválido" y "no confirmado" no son lo mismo; separarlos evita borrar contactos que sí funcionan.
-- Entregar el resultado en la herramienta que el equipo ya usa importa tanto como el script.
-
-Si tu negocio envía campañas a una base vieja, empieza por aquí antes de cambiar de herramienta de envío.
+- Proteger la reputación de una cuenta de correo es mucho más barato **antes** de enviar que intentando recuperarla después de caer en listas de spam.
+- En calidad de datos, distinguir entre «no existe» y «no respondió a tiempo» vale tanto como el código de verificación.
+- Un script que resuelve un problema puntual hoy solo sobrevive si después sus reglas pasan a vivir dentro del sistema donde opera el equipo todos los días.

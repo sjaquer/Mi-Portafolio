@@ -1,9 +1,16 @@
 "use client";
 
-import { IconArrowRight, IconMenu2, IconX } from "@tabler/icons-react";
+import {
+  IconArrowRight,
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconMenu2,
+  IconX,
+} from "@tabler/icons-react";
 import { useRef } from "react";
 import { NavLink } from "@/components/layout/nav-link";
 import { Button } from "@/components/ui/button";
+import { profile } from "@/content/profile";
 import { mainNav } from "@/lib/nav";
 
 const iconButton =
@@ -109,23 +116,35 @@ export function MobileMenu() {
             ))}
           </ul>
         </nav>
-        <div className="grid grid-cols-2 gap-3 border-t border-border p-4">
-          <Button
-            href="/cv"
-            variant="secondary"
-            size="md"
-            cta="mobile_menu_cv"
-            className="w-full"
+        <div className="flex items-center gap-3 border-t border-border p-4">
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            data-cta="mobile_menu_linkedin"
+            className="inline-flex size-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
             onClick={() => void closeMenu()}
           >
-            Ver CV
-          </Button>
+            <IconBrandLinkedin size={20} stroke={1.6} aria-hidden />
+          </a>
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            data-cta="mobile_menu_github"
+            className="inline-flex size-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+            onClick={() => void closeMenu()}
+          >
+            <IconBrandGithub size={20} stroke={1.6} aria-hidden />
+          </a>
           <Button
             href="/contacto"
             variant="primary"
             size="md"
             cta="mobile_menu_contact"
-            className="w-full"
+            className="flex-1"
             onClick={() => void closeMenu()}
           >
             Escribirme

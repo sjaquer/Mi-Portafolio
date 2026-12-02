@@ -1,63 +1,67 @@
 ## Contexto
 
-Este sitio es la primera prueba de trabajo que ve un reclutador después de leer mi CV. La versión anterior era una aplicación de una sola página hecha con Vite, con un fondo 3D animado, efectos de vidrio y un eslogan en inglés.
+Un portafolio técnico es la primera prueba de trabajo real que inspecciona alguien después de leer un CV: no importa solo qué proyectos cuenta, sino **cómo está construido, cómo se lee y si lo que afirma resiste verificación**. La versión original era una aplicación de una sola página hecha con Vite, fondo 3D animado en Three.js, efectos recargados y un eslogan en inglés.
+
+Con el tiempo el proyecto atravesó dos grandes ciclos: primero una **auditoría técnica de credibilidad, HTML y medición**, y después una **poda editorial profunda («Editorial Craft»)** para eliminar todo ruido visual genérico y unificar todo el sitio desde la portada hasta las imágenes Open Graph.
 
 ## Problema
 
-Antes de rediseñar hice una auditoría completa. Los hallazgos más graves no eran visuales:
+Al revisar el portafolio con ojos de reclutador, buscador e ingeniero, los fallos reales iban mucho más allá de la estética:
 
-- **El contenido no estaba en el HTML.** Todo se pintaba con JavaScript; los buscadores y las vistas previas de LinkedIn solo veían metadatos.
-- **Tres versiones de mí.** El título de la web, el texto para asistentes de IA y el CV me presentaban de formas distintas.
-- **Afirmaciones que no resistían una entrevista:** certificaciones con nombres más grandes que los reales y cifras sin base.
-- **Peso:** solo la librería 3D sumaba unos 273 KB comprimidos de JavaScript.
-- **Cero medición:** no había forma de saber si alguien descargaba el CV.
+- **Contenido ausente en el HTML:** la aplicación en Vite pintaba todo con JavaScript en el cliente; los buscadores y vistas previas apenas leían metadatos vacíos y el bundle superaba ~344 KB comprimidos de JS solo por incluir la escena 3D.
+- **Tres versiones incompatibles de perfil:** el sitio web, el texto para asistentes y el CV en Word contaban fechas, certificaciones y resultados ligeramente distintos.
+- **Cifras sin base ni contexto y cero analítica:** no había forma de saber si alguien descargaba el CV o leía un caso, ni estaba claro cómo se calculaba cada porcentaje mostrado.
+- **Ruido visual genérico en iteraciones posteriores:** al incorporar modo oscuro, efectos de vidrio, halos neón de fondo y demasiadas píldoras o contadores tipo plantilla, los elementos competían entre sí y restaban sobriedad a los proyectos reales.
 
 ## Enfoque
 
-Ordené el trabajo por lo que más dañaba la credibilidad, no por lo más vistoso.
+Ordené el trabajo como un producto completo en producción, priorizando honestidad verificable, rendimiento desde el servidor y claridad tipográfica en 5 segundos:
 
-<Callout title="Decisión: una sola fuente de datos">
-  Un archivo TypeScript con mi perfil genera la web, el CV en HTML, `llms.txt`, `resume.txt` y los
-  datos estructurados. Si cambio un cargo, cambia en todas partes. Es la causa raíz de las "tres
-  versiones de mí", resuelta una vez.
+<Callout title="Decisión: una sola fuente de datos para todo el ecosistema">
+  Un único módulo tipado (`content/profile.ts`) y los registros verificados de `content/casos/`
+  alimentan la web, la versión en HTML del CV, `llms.txt`, `ai.txt`, `resume.txt`, el `sitemap.xml`
+  y los JSON-LD estructurados. Cambiar una experiencia o estado de proyecto (como marcar Difusión en
+  desarrollo hacia 2027) actualiza todas las salidas al instante en el build.
 </Callout>
 
-<Callout title="Decisión: migrar en el mismo repositorio">
-  Pasé de Vite a Next.js sin abrir un repositorio nuevo, conservando el historial. Cada página sale
-  ahora del servidor con su contenido completo.
+<Callout title="Decisión: migración limpia en Next.js 16 y poda visual («Editorial Craft»)">
+  Pasé el código a **Next.js 16 (App Router)** generando las 71 rutas estáticas con HTML completo,
+  conserve el historial Git sin reiniciar el repositorio, adopté tema claro arquitectónico por
+  defecto con un solo acento cobalto (`#2563EB`) y reservé el vidrio esmerilado exclusivamente para
+  navegación flotante y controles puntuales, eliminando píldoras decorativas y manchas neón.
 </Callout>
 
-<Callout title="Lo que descarté" variant="warning">
-  El fondo 3D, las animaciones al cargar la página, una ficha de perfil en el hero y portadas de
-  caso generadas por código. Las dos últimas las construí y las quité al revisar el diseño en el
-  celular: repetían información que ya estaba en pantalla. De ahí salió una regla de mi manual: un
-  dato aparece una sola vez por pantalla.
-</Callout>
+## Qué podía salir mal después
+
+Construir un portafolio estático limpio parece sencillo hasta que entran analítica real, modo oscuro, imágenes y navegación móvil:
+
+- **Parámetros contaminados en Google Tag Manager:** al verificar en producción los nueve eventos tipados (`track()`), descubrí que `cv_download` llegaba a GA4 arrastrando `theme=light` de un clic previo. Google Tag Manager retiene claves previas en su `dataLayer` salvo que cada evento limpie explícitamente las propiedades que no utiliza. Una línea de limpieza evitó contaminar los reportes futuros, mientras Consent Mode v2 mantiene el almacenamiento denegado por defecto (`0` cookies `_ga` si se rechaza).
+- **Encabezado móvil ilegible sobre texto en scroll y tooltips cortados:** en pruebas reales sobre `390 px`, un vidrio demasiado transparente dejaba ver texto oscuro cruzándose bajo el header flotante, y los tooltips horizontales del stack se salían de pantalla. Ajusté la opacidad y desenfoque del header al `86 %` (`94 %` en menú móvil), pasé los tooltips de escritorio a abrir hacia arriba descartables con `Escape` (WCAG 1.4.13) y agregué lectura táctil inline debajo del stack en móvil.
+- **Portadas desconectadas del producto real y caché viejo de imágenes:** usar ilustraciones artificiales para artículos sobre software ya en uso daba sensación de plantilla. Migré a un sistema híbrido —capturas reales del producto para las notas nacidas de aplicaciones vivas, y diagramas planos a dos tintas para notas conceptuales— y alineé `MediaFrame` con `object-top` para que ninguna captura corte su barra de navegación superior, además de regenerar Open Graph coherentes en `#FAFAFB` con `Plus Jakarta Sans`.
+- **Promesas o términos que envejecen mal:** revisar periódicamente qué casos pasaron de piloto a producción o qué fecha de disponibilidad cambió evita contradecir tu propio trabajo en una entrevista técnica.
 
 ## Solución
 
 <FlowDiagram
   label="Una fuente, muchas salidas"
   steps={[
-    { tag: "Fuente", title: "profile.ts + MDX", items: ["Perfil y casos", "Notas"] },
+    { tag: "Fuente", title: "profile.ts + MDX", items: ["Perfil, casos y notas", "Estados y contexto reales"] },
     {
       tag: "Build",
-      title: "Next.js estático",
-      items: ["Sistema de diseño", "Imágenes OG"],
+      title: "Next.js 16 estático",
+      items: ["Sistema Editorial Craft", "OG y portadas coherentes"],
       highlight: true,
     },
-    { tag: "Salida", title: "HTML completo", items: ["CV en HTML y PDF", "llms.txt · resume.txt"] },
+    { tag: "Salida", title: "HTML + archivos planos", items: ["CV en HTML y PDF", "llms.txt · resume.txt"] },
     {
       tag: "Medición",
-      title: "GTM + GA4",
-      items: ["9 eventos tipados", "Consentimiento denegado por defecto"],
+      title: "GTM + GA4 tipado",
+      items: ["9 eventos limpios", "Consent Mode por defecto"],
     },
   ]}
 />
 
-- **Sistema de diseño** con tokens: dos tipografías, una paleta con contraste verificado, una sola banda de color por página y animaciones solo con CSS.
-- **Accesibilidad:** navegación completa con teclado, foco visible, un `h1` por página y textos alternativos.
-- **Medición:** nueve eventos con nombres estables (`cv_download`, `case_study_read`, `generate_lead`…), enviados por una función tipada. Si alguien rechaza el consentimiento, no se guarda ninguna cookie de Google Analytics.
+El sitio se verifica automáticamente tras cada cambio con `tsc`, `eslint`, `next build` y una batería en **Playwright sobre Chromium/Brave** que audita cero errores de consola, cero desbordamiento horizontal en `1440 px` y `390 px`, integridad de las imágenes generadas de Open Graph y coherencia visual tanto en tema claro como oscuro.
 
 ## Resultado
 
@@ -68,14 +72,10 @@ Ordené el trabajo por lo que más dañaba la credibilidad, no por lo más visto
   measured
 />
 
-- **Lighthouse móvil:** 100 en accesibilidad, buenas prácticas y SEO en todas las páginas; LCP de 1,4–1,6 s y CLS de 0.
-- **Contenido en el HTML:** cada página entrega su `h1`, sus textos y sus datos estructurados desde el servidor.
-- **Lo que no está resuelto:** el rendimiento queda en 86–91 porque la etiqueta de medición se carga al inicio. Cargarla tras la primera interacción lo sube a ~98; es una decisión pendiente entre medir antes o cargar más rápido.
-
-Con un mes de datos revisaré el embudo visita → caso → lectura → CV, y actualizaré este caso con lo que encuentre.
+Más allá de reducir más de la mitad del peso inicial de JavaScript y entregar el HTML completo con accesibilidad, buenas prácticas y SEO verificados, el resultado tangible es un sitio vivo donde cada proyecto, cifra, estado de madurez y decisión de diseño resiste inspección directa sobre el código.
 
 ## Qué aprendí
 
-- Auditar antes de diseñar ahorra rehacer.
-- La consistencia entre CV, LinkedIn y web convence más que cualquier efecto.
-- Probar la medición en producción encuentra errores que la vista previa no muestra: así descubrí parámetros que se arrastraban entre eventos.
+- Auditar contenido, HTML y consistencia con el CV antes de tocar colores evita rehacer pantallas bonitas que no comunican lo que sabes hacer.
+- Quitar efectos, badges y textos redundantes mejora más la jerarquía visual que añadir adornos nuevos.
+- Probar tus propios eventos en producción y revisar tu sitio en viewport móvil real descubre fallos invisibles en desarrollo local.

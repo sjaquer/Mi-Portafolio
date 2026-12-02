@@ -17,7 +17,7 @@ const buildDate = process.env.BUILD_DATE ?? new Date().toISOString().slice(0, 10
 export const previewDrafts = process.env.NODE_ENV === "development";
 
 export type CaseType = "web" | "automatizacion" | "datos";
-export type CaseStatus = "produccion" | "qa" | "entregado" | "prototipo";
+export type CaseStatus = "produccion" | "desarrollo" | "qa" | "entregado" | "prototipo";
 
 export const caseTypeLabel: Record<CaseType, string> = {
   web: "Web",
@@ -27,6 +27,7 @@ export const caseTypeLabel: Record<CaseType, string> = {
 
 export const caseStatusLabel: Record<CaseStatus, string> = {
   produccion: "En producción",
+  desarrollo: "En desarrollo · salida 2027",
   qa: "En QA",
   entregado: "Entregado",
   prototipo: "Prototipo",
@@ -151,9 +152,9 @@ const allCases: CaseStudy[] = [
     slug: "bolsa-de-trabajo-wiener",
     title: "Una plataforma de empleabilidad propia para reemplazar tres de terceros",
     subtitle:
-      "Bolsa laboral, creador de CV con lectura por IA, feria virtual, asesorías 1 a 1 y panel de métricas en una sola plataforma propia: cinco roles, acceso con Microsoft y revisión automática de ofertas.",
+      "Bolsa laboral, creador de CV con lectura por IA, feria virtual, asesorías 1 a 1 y panel de métricas en una plataforma propia: identidad desacoplada, 5 roles, acceso con Microsoft Entra ID y endurecimiento completo para TI.",
     problem:
-      "La bolsa laboral, el creador de CV y los formularios de feria vivían en plataformas de terceros, cada una con su usuario y sin datos comunes.",
+      "La bolsa laboral, el creador de CV y los formularios de feria vivían en plataformas de terceros, cada una con su usuario, credenciales separadas y datos imposibles de cruzar.",
     result: {
       value: "3 → 1",
       label: "plataformas de terceros reemplazadas por una propia",
@@ -164,20 +165,20 @@ const allCases: CaseStudy[] = [
     role: "Único desarrollador: producto, arquitectura, backend y frontend",
     duration: "2026", // TODO(Sebastián): confirmar inicio y fin
     year: 2026,
-    stack: ["Next.js", "Supabase/PostgreSQL", "Docker", "Playwright"],
+    stack: ["Next.js", "PostgreSQL / Supabase Auth", "Docker", "Playwright"],
     featured: 1,
     showcase: {
       name: "Portal de Empleabilidad Todo-en-Uno",
       summary:
-        "Bolsa laboral, CV con IA y feria virtual en una plataforma propia, no en tres de terceros.",
-      teaser: "5 roles, acceso con Microsoft Entra ID y tests E2E con Playwright.",
+        "Bolsa laboral, CV con IA y feria virtual sobre identidad propia, cinco roles y endurecimiento de seguridad.",
+      teaser: "Identidad desacoplada, Safe Links, Ley 31814 y despliegue para TI.",
       image: {
         src: "/img/proyectos/bolsa-de-trabajo-wiener/01-bolsa-laboral.webp",
         alt: "Bolsa laboral en escritorio con 207 ofertas, pestañas Prácticas y Empleo, lista de ofertas a la izquierda y el detalle de una práctica a la derecha",
       },
     },
     status: "produccion",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-02",
     institutional: true,
     links: [
       {
@@ -202,37 +203,38 @@ const allCases: CaseStudy[] = [
   },
   {
     slug: "difusion-correo-wiener",
-    title: "Campañas de 8 000 correos de horas a tan solo minutos, con baja automática",
+    title: "Motor de difusión interna y campañas de 8 000 correos rumbo a 2027",
     subtitle:
-      "Plataforma interna del área: base de alumnos cargada desde el Data Warehouse, buscador de una sola consulta, campañas por lotes con un plan de envío verificable y lista de exclusión, piezas para redes y tableros de indicadores.",
+      "Plataforma interna del área en desarrollo (salida prevista inicios de 2027): base de alumnos sincronizada desde Azure Synapse DWH, campañas por lotes con exclusión automática, cartas de presentación, eventos y tableros de indicadores.",
     problem:
-      "Las campañas a egresados se enviaban a mano desde Outlook en tandas pequeñas, y buscar los datos de un estudiante en el sistema antiguo tomaba entre 7 y 9 pasos.",
+      "Las campañas a egresados se mandaban a mano desde Outlook en tandas pequeñas, consultar a un alumno tomaba 7–9 pasos y no existía una compuerta única de exclusión legal ni datos maestros confiables.",
     result: {
       value: "5–10 min",
       before: "1–2 h",
       label: "por campaña de 8 000 destinatarios",
-      context: "Estimado: tiempo de envío de una misma campaña antes y después del sistema",
+      context:
+        "Piloto interno (en desarrollo · salida prevista inicios 2027): tandas manuales vs. motor por lotes",
       measured: true,
     },
     type: "automatizacion",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
     role: "Diseño y desarrollo completo",
-    duration: "2026", // TODO(Sebastián): fechas de inicio y puesta en uso
+    duration: "2026 – 2027",
     year: 2026,
-    stack: ["React", "Node.js", "PostgreSQL", "Microsoft 365"],
+    stack: ["React 19", "Express 5", "PostgreSQL / Drizzle", "Azure Synapse"],
     featured: 3,
     showcase: {
       name: "Motor de Campañas Masivas con Baja Automática",
       summary:
-        "Campañas a egresados por lotes, con plan de envío verificable y lista de exclusión.",
-      teaser: "Cómo enviar 8 000 correos por lotes cumpliendo la Ley 29733.",
+        "Base DWH, campañas por lotes con exclusión automática y gestión de alumnos; en piloto rumbo a inicios de 2027.",
+      teaser: "Por qué retiramos WhatsApp y cómo protegemos ediciones humanas frente al DWH.",
       image: {
         src: "/img/proyectos/difusion-correo-wiener/01-estudiantes.webp",
         alt: "Pantalla Estudiantes con filtros de estado Egresado y sede Virtual, 638 resultados y la lista de alumnos con carrera, situación, sede y contacto",
       },
     },
-    status: "produccion",
-    updatedAt: "2026-11-24",
+    status: "desarrollo",
+    updatedAt: "2026-12-02",
     institutional: true,
     cover: {
       label: "Flujo de una campaña",
@@ -247,11 +249,11 @@ const allCases: CaseStudy[] = [
   },
   {
     slug: "formularios-nps-wiener",
-    title: "Encuestas con identidad validada y datos que se analizan solos",
+    title: "Encuestas, asistencia con QR rotativo y cartas validadas sin exceder el plan",
     subtitle:
-      "Portal de formularios con DNI validado contra el padrón, encuestas NPS por evento y un tablero de resultados de egresados que se recalcula solo.",
+      "Micrositio público del área en Vercel + Neon: encuestas NPS por evento, asistencia con QR rotativo, inscripciones con lista de espera, solicitud y verificación pública de cartas de presentación, DNI validado contra padrón mínimo y tablero de egresados.",
     problem:
-      "Las encuestas vivían en formularios sueltos, sin verificar quién respondía, y cada reporte obligaba a unir y limpiar respuestas a mano.",
+      "Cada encuesta o evento nacía en formularios sueltos sin verificar identidad, con códigos mal escritos, sin control de aforo y obligando a limpiar respuestas a mano en Excel.",
     result: {
       value: "~3 000",
       label: "respuestas de egresados analizadas en un tablero que se actualiza solo",
@@ -260,11 +262,11 @@ const allCases: CaseStudy[] = [
     type: "datos",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
     role: "Diseño y desarrollo del portal y del tablero",
-    duration: "2026", // TODO(Sebastián): fechas
+    duration: "2026",
     year: 2026,
-    stack: ["React", "TypeScript", "PostgreSQL (Neon)", "Chart.js"],
+    stack: ["React 19", "TypeScript", "PostgreSQL (Neon)", "Vercel Serverless"],
     status: "produccion",
-    updatedAt: "2026-10-11",
+    updatedAt: "2026-12-02",
     institutional: true,
     links: [
       { label: "Portal de formularios · UWiener", href: "https://formularios-uwiener.vercel.app" },
@@ -282,28 +284,28 @@ const allCases: CaseStudy[] = [
   },
   {
     slug: "feria-virtual-wiener",
-    title: "Una feria virtual que limpia sus propias inscripciones",
+    title: "De micrositio aislado a módulo integrado de feria dentro del Portal de Empleabilidad",
     subtitle:
-      "Sitio de la Feria Virtual de Empleabilidad 2026: una página por empresa generada desde datos, conferencias con antes y después, e inscripciones normalizadas al guardarse.",
+      "Primera versión independiente de la Feria Virtual 2026 con páginas por empresa generadas desde datos e inscripciones normalizadas; luego se decidió integrarla como módulo complementario del Portal de Empleabilidad para facilitar accesibilidad y futuros eventos.",
     problem:
-      "La información de cada empresa llegaba en piezas sueltas y las inscripciones traían códigos, correos y nombres mal escritos que había que limpiar a mano.",
+      "Las empresas mandaban piezas sueltas difíciles de navegar, las inscripciones llegaban con códigos y correos sucios, y mantener un sitio aparte obligaba a repetir accesos y registro de usuarios.",
     result: {
       value: "Automática",
       label: "limpieza de las inscripciones, que antes se hacía a mano",
-      context: "Feria Virtual de Empleabilidad 2026", // TODO(Sebastián): inscritos y conferencias (07 §4)
+      context: "Feria Virtual de Empleabilidad 2026 · luego integrada al Portal de Empleabilidad",
     },
     type: "web",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
     role: "Diseño y desarrollo completo",
-    duration: "2026", // TODO(Sebastián): fechas
+    duration: "ago – oct 2026",
     year: 2026,
     stack: ["React", "TypeScript", "Tailwind CSS", "Apps Script"],
-    status: "produccion",
-    updatedAt: "2026-11-01",
+    status: "entregado",
+    updatedAt: "2026-12-02",
     institutional: true,
     links: [
       {
-        label: "ferialaboralonline.uwiener.edu.pe",
+        label: "Feria integrada en Empleabilidad · UWiener",
         href: "https://ferialaboralonline.uwiener.edu.pe",
       },
     ],
@@ -313,39 +315,39 @@ const allCases: CaseStudy[] = [
         { tag: "Descubrir", title: "Directorio" },
         { tag: "Decidir", title: "Empresa" },
         { tag: "Convertir", title: "Inscripción" },
-        { tag: "Volver", title: "Post-evento" },
+        { tag: "Volver", title: "Portal único" },
       ],
       highlight: 2,
     },
   },
   {
     slug: "reqlut-bot",
-    title: "Un bot que publica ofertas laborales 24/7 con IA local",
+    title: "Un bot con IA local que extrae convocatorias y alimenta la bolsa por API",
     subtitle:
-      "Lee el correo de ofertas, extrae cada aviso, lo estructura con un modelo local, lo revisa con una segunda pasada de IA y lo publica en la bolsa laboral.",
+      "Empezó publicando con Playwright en la bolsa anterior (Reqlut) y evolucionó a un pipeline de IA en capas: lee correos y una extensión de Chrome vía Google Sheets, estructura con Ollama/Gemini y publica directo por API en la plataforma propia con respaldo a convocatorias externas.",
     problem:
-      "Cada oferta que llegaba por correo se copiaba campo por campo al formulario de la bolsa laboral: decenas por semana, con errores y retrasos.",
+      "Cada convocatoria recibida por correo o capturada de bolsas externas se copiaba campo por campo a mano, con riesgo de enlaces rotos, sueldos inventados o duplicados.",
     result: {
       value: "24/7",
-      label: "publicación de ofertas sin copiar campos a mano",
-      context: "Bolsa laboral de la universidad", // TODO(Sebastián): ofertas/semana y horas evitadas (07 §4)
+      label: "ingesta y clasificación de ofertas con verificación estricta antes de publicar",
+      context: "De automatización sobre Reqlut a ingesta por API en Empleabilidad Wiener (2026)",
     },
     type: "automatizacion",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
     role: "Diseño y desarrollo completo",
-    duration: "2026", // TODO(Sebastián): fechas
+    duration: "2026",
     year: 2026,
-    stack: ["Python", "Playwright", "Ollama", "Gemini"],
+    stack: ["Python", "Playwright", "Ollama / Gemini", "API REST · Chrome Ext"],
     status: "produccion",
-    updatedAt: "2026-10-11",
+    updatedAt: "2026-12-02",
     institutional: true,
     cover: {
-      label: "Del correo a la bolsa laboral",
+      label: "De la captura a la bolsa",
       nodes: [
-        { tag: "Entrada", title: "Correo" },
-        { tag: "Extracción", title: "Playwright" },
-        { tag: "IA", title: "Estructura" },
-        { tag: "Salida", title: "Publicación" },
+        { tag: "Entrada", title: "Correo / Ext." },
+        { tag: "Extractor", title: "Playwright" },
+        { tag: "IA", title: "Pipeline QA" },
+        { tag: "Salida", title: "API / Externa" },
       ],
       highlight: 2,
     },
@@ -354,9 +356,9 @@ const allCases: CaseStudy[] = [
     slug: "este-portafolio",
     title: "Un portafolio que carga menos de la mitad de JavaScript y se puede medir",
     subtitle:
-      "Rehice mi web desde una auditoría: contenido en el HTML, una sola fuente de datos, sistema de diseño accesible y medición con consentimiento.",
+      "Auditoría inicial y evolución hasta Editorial Craft: contenido en HTML, una sola fuente de datos, diseño sin píldoras ni ruido visual, portadas híbridas reales, Open Graph limpio y medición con consentimiento.",
     problem:
-      "La web anterior pintaba todo con JavaScript, contaba otra historia que mi CV y no tenía ninguna forma de saber si servía.",
+      "La web anterior pintaba todo en JavaScript, contaba otra historia que mi CV, acumulaba elementos decorativos que competían entre sí y no tenía forma de medirse.",
     result: {
       value: "−59 %",
       label: "JavaScript inicial: de ~344 KB a ~140 KB comprimidos",
@@ -366,11 +368,11 @@ const allCases: CaseStudy[] = [
     type: "web",
     context: "Proyecto propio · sjaquer.is-a.dev",
     role: "Auditoría, diseño, desarrollo y medición",
-    duration: "oct 2026",
+    duration: "oct – dic 2026",
     year: 2026,
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "GTM / GA4"],
     status: "produccion",
-    updatedAt: "2026-10-12",
+    updatedAt: "2026-12-02",
     cover: {
       label: "Una fuente, muchas salidas",
       nodes: [
@@ -460,31 +462,31 @@ const allCases: CaseStudy[] = [
   },
   {
     slug: "prestafacilito",
-    title: "Cobranzas sin digitar: cronograma, mora y OCR de comprobantes",
+    title: "Cobranzas y alquileres sin digitar: interés atrasado, respaldos y OCR",
     subtitle:
-      "Sistema privado de préstamos y cobranzas: cronograma con mora automática, lectura por OCR de vouchers de Yape/Plin y conciliación por cuota. Documentado con capturas de datos de referencia, sin enlace ni repositorio.",
+      "Sistema privado para administrar préstamos, alquileres y cobranzas: cronograma sin recargos sobre el interés atrasado, congelamientos por rango, lectura por OCR local de vouchers Yape/Plin y respaldo automático en Drive, Excel y Calendar. Documentado con datos de referencia.",
     problem:
-      "Las cobranzas vivían en una hoja de cálculo: montos digitados a mano desde el Yape, cuotas vencidas que se descubrían tarde y comprobantes sin conciliar.",
+      "Las cobranzas y alquileres vivían en una hoja de cálculo: montos digitados a mano desde Yape, atrasos que se mezclaban con cobros del día y comprobantes sin conciliar.",
     result: {
       value: "Sin digitar",
       label: "los montos de los comprobantes se leen por OCR, no se escriben",
-      context: "Proyecto privado de gestión de préstamos y cobranzas · 2025–2026",
+      context: "Proyecto privado de préstamos, alquileres y cobranzas · 2025–2026",
     },
     type: "automatizacion",
-    context: "Proyecto privado · gestión de préstamos y cobranzas",
+    context: "Proyecto privado · gestión de préstamos, alquileres y cobranzas",
     role: "Diseño de producto y desarrollo completo",
     duration: "2025 – 2026",
     year: 2026,
-    stack: ["React", "Express", "Supabase/PostgreSQL", "Tesseract.js"],
+    stack: ["React 19", "Express", "Supabase/PostgreSQL", "Tesseract.js · Drive"],
     status: "produccion",
-    updatedAt: "2026-11-01",
+    updatedAt: "2026-12-02",
     cover: {
       label: "Del voucher a la cuota",
       nodes: [
         { tag: "Captura", title: "Voucher" },
         { tag: "Lectura", title: "OCR" },
-        { tag: "Control", title: "Cuota y mora" },
-        { tag: "Registro", title: "Auditoría" },
+        { tag: "Control", title: "Cuota y atraso" },
+        { tag: "Respaldo", title: "Drive y audit." },
       ],
       highlight: 1,
     },
@@ -648,6 +650,14 @@ const allGallery: GalleryItem[] = [
     stack: ["Next.js", "Firebase", "Tailwind CSS"],
     flow: ["Catálogo", "Checkout", "Panel"],
     isPrivate: true, // Privado: tienda de un solo usuario; se documenta con capturas, sin enlace ni repo.
+  },
+  {
+    name: "BIG JACK Studio",
+    angle:
+      "Taller de marca y contenido de la hamburguesería: manual editorial, 23 skills operativas para agentes de IA y motor propio JSON → SVG + PNG conectado a los datos vivos de big-jack-menu.",
+    stack: ["Skills IA", "Node.js", "Python", "SVG / PNG"],
+    flow: ["Marca", "Studio IA", "Piezas"],
+    isPrivate: true,
   },
   {
     name: "TaskMe",

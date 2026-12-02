@@ -1,25 +1,25 @@
-En Big Jack Burgers, los pedidos por WhatsApp llegaban como llega el habla: "una doble sin cebolla y unas papas grandes, porfa". Alguien los leía y los transcribía a mano a la cocina. Ese paso era lento y se prestaba a errores justo en la hora pico. Dentro del ecosistema de pedidos que construí como único programador, una de las piezas fue un bot que convierte ese mensaje libre en una **orden estructurada** que entra directo a la pantalla de cocina. Esta nota cuenta cómo, y qué probé antes que no aguantó.
+En **Big Jack Burgers**, los pedidos por WhatsApp llegan exactamente como habla la gente con hambre a las nueve de la noche: *«mándame una doble sin cebolla y unas papas grandes, porfa, pago con Yape»*. Antes, alguien tenía que leer el chat entre otros mensajes, reinterpretar qué combo aplicaba y volver a tipear todo hacia cocina. En hora pico, ese puente manual se volvía lento y carísimo por confusiones en adicionales o precios.
 
-## El problema: la gente no escribe formularios
+Como único programador del ecosistema del local, construí un flujo donde el bot convierte ese mensaje libre en una **orden estructurada que habla el mismo idioma exacto que la carta web**. Aquí cuento por qué descarté los chatbots clásicos de menú numerado y qué conflictos aparecen cuando dejas que un modelo de lenguaje interprete plata real.
 
-Un pedido hablado tiene variaciones infinitas sobre la misma intención. "Sin cebolla", "sin la cebolla", "pero que no tenga cebolla": lo mismo para una persona, tres textos distintos para una máquina. Y encima hay modificadores que cambian el precio y la preparación: tamaños, adicionales, quitar ingredientes, combos. La cocina necesita lo contrario del mensaje: ítems claros, con sus modificadores y su total, sin ambigüedad.
+## El problema: el lenguaje natural no entra en casillas fijas
 
-## Lo que intenté primero (y por qué lo dejé)
+Una petición cotidiana esconde variaciones infinitas sobre el mismo plato: *«sin cebolla»*, *«pero que no le pongan cebolla»* o *«igual que ayer pero doble»*. Además, entran modificadores con impacto directo en el costo y en la preparación (tamaños, bebidas agregadas, quitar insumos, modalidad de recojo o delivery). Cocina necesita lo opuesto al chat informal: códigos exactos, cantidades limpias y total cerrado sin margen de duda.
 
-<Callout title="Lo que descarté" variant="warning">
-  La primera versión fue **palabras clave y menús con botones numerados**: "responde 1 para doble, 2
-  para clásica…". Dos problemas. Con palabras clave, cualquier frase fuera del molde ("la de siempre
-  pero sin tomate") se caía o entendía mal, sobre todo con los modificadores. Y los menús numerados
-  convertían un pedido de tres cosas en una conversación larga de ida y vuelta que la gente
-  abandonaba. Estaba obligando al cliente a escribir como la máquina, cuando el bot debía entender
-  como la persona.
+## Lo que intenté primero (y por qué la gente lo abandonaba)
+
+<Callout title="Lo que descarté: palabras clave y menús numerados (1, 2, 3…)" variant="warning">
+  Mi primera prueba combinaba reglas de coincidencia de palabras y menús con botones numerados.
+  Tenía dos defectos mortales en operación nocturna: cualquier frase fuera del guion rompía el
+  entendimiento apenas aparecían dos modificadores juntos, y los árboles numerados convertían pedir
+  dos hamburguesas en una encuesta interminable de cinco preguntas seguidas. Muchos comensales
+  dejaban el chat a medias. Estaba obligando al cliente a escribir como máquina en vez de adaptar la
+  máquina al cliente.
 </Callout>
 
-El keyword-matching parecía controlado porque yo veía las palabras que buscaba, pero en producción la variedad del lenguaje real lo desbordó enseguida.
+## Qué hice: salida estructurada contra la carta real
 
-## Qué hice: un modelo con salida estructurada y validación
-
-Pasé el entendimiento a un **modelo de lenguaje** (probé con un LLM local vía Ollama y con Gemini) pero con una regla firme: el modelo no decide el pedido, lo **propone en una estructura fija**. Le pido que devuelva el pedido como datos —ítems, modificadores, cantidades— contra el esquema de la carta, no como texto libre.
+Pasé la interpretación a un **modelo de lenguaje** (con pruebas en modelo local vía Ollama y respaldo en Gemini), imponiendo una frontera estricta: **el modelo no redacta texto libre hacia cocina ni decide precios**. Únicamente propone un objeto JSON ceñido al esquema estricto de la carta (`SKU`, versión, modificadores, cantidad y modalidad).
 
 <FlowDiagram
   label="Del mensaje a la cocina"
@@ -27,35 +27,47 @@ Pasé el entendimiento a un **modelo de lenguaje** (probé con un LLM local vía
     {
       tag: "Mensaje",
       title: "Lenguaje natural",
-      items: ['"doble sin cebolla"', "Modificadores libres"],
+      items: ['"doble sin cebolla"', "Modificadores en un párrafo"],
     },
     {
       tag: "Modelo",
       title: "Salida estructurada",
-      items: ["Ítems y cantidades", "Modificadores", "Contra el esquema de la carta"],
+      items: ["Extrae ítems y cantidades", "Solo interpreta intención"],
       highlight: true,
     },
     {
       tag: "Validación",
-      title: "Cuadrar y confirmar",
-      items: ["Existe en la carta", "Total calculado", "Cliente confirma"],
+      title: "Reglas y precio en servidor",
+      items: ["SKU existe en carta", "Total calculado sin IA", "Cliente confirma"],
     },
     {
       tag: "Cocina",
-      title: "Orden al KDS",
-      items: ["Webhook a la pantalla", "Sin transcribir a mano"],
+      title: "Mismo webhook que la web",
+      items: ["Cola KDS unificada", "Cero transcripción manual"],
     },
   ]}
 />
 
-Lo que hace confiable al bot no es el modelo, es lo que pongo **alrededor**: cada ítem y modificador se valida contra la carta real (si algo no existe, el bot pregunta en vez de inventar), el **total lo calcula el sistema**, no el modelo, y el cliente confirma el pedido antes de que salga. Recién entonces viaja por webhook a la pantalla de cocina, ya estructurado.
+El secreto de que funcione sin sustos no está en el prompt, sino en las tres barreras alrededor del modelo:
+
+1. **Verificación contra el catálogo vigente:** si el usuario pide algo que no existe o quedó ambiguo, la capa de reglas detecta el SKU faltante y hace una pregunta puntual en vez de adivinar.
+2. **Cero matemáticas delegadas al LLM:** la suma, promociones y reglas de negocio (como desactivar efectivo en delivery) las calcula exclusivamente el servidor determinístico.
+3. **Confirmación explícita:** el cliente lee el resumen limpio con precio exacto antes de disparar al webhook de cocina.
+
+## Qué podía salir mal después
+
+Llevar un bot con IA a clientes reales de un restaurante saca a flote conflictos que en pruebas de escritorio jamás se ven:
+
+- **Jergas locales, abreviaturas y audios largos:** un cliente escribe «con full cremas menos la de ají» o manda dos mensajes seguidos corrigiendo el anterior (*«perdón, que sean 2»*). Sin acumular ventana corta de conversación ni mapear sinónimos locales en el esquema, el bot interpretaría pedidos partidos; manejar contexto de sesión reciente y aclaraciones puntuales evita cortar el flujo.
+- **Alucinación de precios o platos fuera de stock:** apenas se agota un insumo en turno noche o cambia un precio en la carta, un bot que tiene la carta «memorizada» en el prompt empieza a vender productos agotados a precio viejo. Mantener la disponibilidad y el cálculo de montos fuera del modelo —leyendo en vivo el estado real de la carta antes de confirmar— impide prometer platos inexistentes.
+- **Cambios posteriores en el ERP receptor:** como conté en el caso [Pedidos 35 % más rápidos](/proyectos/pedidos-big-jack), el envío automático al ERP comparte el mismo webhook para la carta y el bot. Cuando la API definitiva del ERP entró en redefinición a fin de 2026, apagar un único interruptor mantuvo el canal activo sin perder pedidos mientras la nueva integración termina de acoplarse.
 
 ## Resultado
 
-El pedido pasa de texto suelto en WhatsApp a una orden que la cocina lee sin que nadie la vuelva a escribir. Esto formó parte del ecosistema que **redujo en 35 % el tiempo de procesamiento por pedido** (medido durante 4 semanas antes vs. después, sobre el sistema completo: carta digital, bot y panel de cocina). Soy claro con el alcance: ese −35 % es del ecosistema entero, no solo del bot; la contribución del bot fue quitar la transcripción manual y los errores de ese paso.
+Los mensajes informales de WhatsApp pasaron a convertirse en órdenes limpias y confirmadas sin que alguien en caja tenga que transcribirlos a cocina. Esta pieza formó parte del ecosistema completo (carta digital + bot + panel de cocina) que redujo en **35 %** el tiempo de procesamiento por pedido medido durante cuatro semanas antes frente a cuatro semanas después. Mantengo la transparencia en la atribución: esa cifra corresponde al ecosistema completo, donde el bot eliminó el cuello de botella específico del chat.
 
 ## Qué aprendí
 
-- Para entender lenguaje libre, el modelo ayuda; lo que hace que sirva en producción es **obligarlo a una salida estructurada** y validarla contra datos reales.
-- Operaciones con plata —el total— no se delegan al modelo: ahí el sistema calcula y el modelo solo entiende.
-- Una confirmación antes de enviar a cocina convirtió "casi siempre bien" en "bien o pregunta", que es lo que una operación en hora pico necesita.
+- La IA brilla entendiendo lenguaje humano desordenado, pero es pésima como fuente de verdad de precios, stock o reglas financieras: **deja que interprete, nunca que decida**.
+- Obligar al modelo a devolver datos estructurados validados contra tu propio esquema convierte respuestas impredecibles en entradas seguras.
+- Pedir una confirmación corta antes de mandar una orden a cocina convierte «casi siempre bien» en operación confiable durante hora pico.

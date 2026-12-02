@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IconDownload } from "@tabler/icons-react";
+import { IconBrandGithub, IconBrandLinkedin, IconDownload, IconMail } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Timeline } from "@/components/ui/timeline";
@@ -38,29 +38,37 @@ export default function CvPage() {
             <div>
               <h1 className="text-h1">{profile.fullName}</h1>
               <p className="mt-3 text-lead text-ink-900">{profile.role}</p>
-              <p className="mt-2 text-small text-ink-500">
-                {profile.location} ·{" "}
+              <p className="mt-2 text-small text-ink-500">{profile.location} · remoto</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${profile.links.email}`}
-                  className="underline underline-offset-4 hover:text-accent-600"
+                  data-cta="cv_email"
+                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
-                  {profile.links.email}
-                </a>{" "}
-                ·{" "}
+                  <IconMail size={16} stroke={1.6} aria-hidden />
+                  <span>{profile.links.email}</span>
+                </a>
                 <a
                   href={profile.links.linkedin}
-                  className="underline underline-offset-4 hover:text-accent-600"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="cv_linkedin"
+                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
-                  LinkedIn
-                </a>{" "}
-                ·{" "}
+                  <IconBrandLinkedin size={16} stroke={1.6} aria-hidden />
+                  <span>LinkedIn</span>
+                </a>
                 <a
                   href={profile.links.github}
-                  className="underline underline-offset-4 hover:text-accent-600"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="cv_github"
+                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
-                  GitHub
+                  <IconBrandGithub size={16} stroke={1.6} aria-hidden />
+                  <span>GitHub</span>
                 </a>
-              </p>
+              </div>
             </div>
             {hasCvPdf && (
               <Button

@@ -825,12 +825,12 @@ li {
       transform: scale(1);
     }
     46% {
-      opacity: 0.7;
+      opacity: 0.65;
     }
     72%,
     100% {
       opacity: 0;
-      transform: scale(1.7);
+      transform: scale(1.18);
     }
   }
 }

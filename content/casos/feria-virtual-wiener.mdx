@@ -1,58 +1,73 @@
-{/* TODO(Sebastián): inscritos, conferencias y visitas de la feria (07-PROYECTOS.md §4). Capturas solo con datos simulados. */}
+{/* TODO(Sebastián): incorporar métricas finales de registros y asistencia de la edición octubre 2026 cuando se consolide el reporte oficial del área. */}
 
 ## Contexto
 
-La Feria Virtual de Empleabilidad 2026 reúne a empresas, vacantes y conferencias para alumnos de pregrado, posgrado, EPE y egresados. Es un evento con fecha fija: el 22 de octubre de 2026.
+La Feria Virtual de Empleabilidad reúne cada año a empresas aliadas, charlas en vivo y convocantes para alumnos de pregrado, posgrado, EPE y egresados. Para la edición 2026 el primer paso fue construir una **landing dedicada e independiente** con un foco claro: concentrar en un único recorrido a todas las empresas participantes, sus vacantes y la agenda de conferencias sin depender de piezas gráficas dispersas en redes.
+
+Con el lanzamiento posterior del **Portal de Empleabilidad propio** (`Empleabilidad Wiener`), esa primera experiencia sirvió como prueba de campo y nos llevó a una decisión clave de producto: en lugar de mantener dos sitios distintos año tras año, **integramos la feria como módulo complementario dentro de la plataforma principal de empleabilidad** para que el estudiante entre con una sola cuenta y el equipo pueda reutilizarla en futuros eventos.
 
 ## Problema
 
-- La información de cada empresa circulaba en piezas gráficas y correos sueltos: no había un lugar donde ver todas las vacantes y charlas juntas.
-- Las inscripciones llegaban con códigos de alumno en distintos formatos, correos con errores y nombres escritos de cualquier forma. Antes de usar la base había que limpiarla a mano.
+En las ediciones anteriores, la experiencia se rompía antes y después de la inscripción:
+
+- **Oferta fragmentada para el alumno:** el catálogo de empresas viajaba en imágenes por correo o WhatsApp, sin buscador ni filtro por carrera o sector.
+- **Inscripciones sucias y difíciles de cruzar:** los formularios devolvían códigos universitarios incompletos, nombres en minúsculas mezcladas y correos mal tipeados que obligaban a depurar manualmente cada base antes de enviar recordatorios.
+- **Páginas desechables:** pasada la fecha del evento, todo el esfuerzo invertido en el sitio dejaba de servir al día siguiente.
 
 ## Enfoque
 
-Traté la feria como un embudo de evento: descubrir empresas, decidir a qué charla ir, inscribirse y volver después. Cada paso con la menor fricción posible.
+Pensé la primera versión como un **embudo completo de evento** en cuatro momentos —descubrir empresas, explorar vacantes, inscribirse con un clic al calendario y volver post-evento por la grabación— y automatizando dos cosas desde el diseño:
 
-<Callout title="Decisión: una página por empresa, generada desde datos">
-  Cada empresa tiene su página con logo, colores, sector, cultura y vacantes, armada a partir de un
-  registro de datos. Sumar una empresa es agregar un registro, no diseñar una página.
+<Callout title="Decisión: una ficha por empresa generada desde datos, no maquetada a mano">
+  Cada empresa aliada nacía a partir de un registro estructurado (logotipo, sector, cultura,
+  vacantes y charlas). Sumar diez compañías nuevas o corregir una vacante era editar datos, no
+  diseñar diez páginas HTML distintas ni arriesgar desincronizaciones visuales.
 </Callout>
 
-<Callout title="Decisión: limpiar la inscripción al guardarla">
-  El código de alumno se normaliza, el correo institucional se genera a partir del código, los
-  nombres se guardan en mayúsculas y el celular sin caracteres extraños. La base llega lista para
-  usarse.
+<Callout title="Decisión: normalizar los datos del alumno en el instante de guardar">
+  Al enviar la inscripción, el flujo estandarizaba automáticamente el formato del código de alumno,
+  construía el correo institucional consistente a partir del código, normalizaba nombres y limpiaba
+  caracteres extraños en el celular, escribiendo hacia Google Sheets tras un proxy que ocultaba el
+  origen y limitaba envíos abusivos a 3 por minuto.
 </Callout>
+
+## Qué podía salir mal después
+
+Al operar una feria real con miles de alumnos interesados y compararla con la hoja de ruta del área aparecieron tres conflictos que explican por qué su arquitectura evolucionó:
+
+- **Doble login y fricción al postular desde la feria:** cuando la feria vivía en un micrositio aparte, un alumno que encontraba una vacante interesante tenía que salir hacia otra herramienta para registrarse o armar su CV, perdiendo trazabilidad en el salto.
+- **Mantenimiento duplicado por cada nuevo evento institucional:** clonar un sitio independiente y sus hojas de cálculo para cada feria semestral, charla o semana de empleabilidad multiplicaba trabajo manual, configuraciones de dominio y validaciones de seguridad para TI.
+- **Integración como módulo reutilizable del Portal de Empleabilidad:** tras validar qué buscaban los alumnos y cómo operaban las empresas en la edición de octubre de 2026, decidimos que la feria pasara a vivir **dentro del Portal de Empleabilidad** (`ferialaboralonline.uwiener.edu.pe` enlaza ahora al módulo integrado). Así hereda el acceso institucional con Microsoft Entra ID, permite postular directo con el CV guardado (o enviar CV espontáneo), respeta un interruptor administrativo para activarse en futuras ediciones y concentra todas las métricas en el mismo tablero del área.
 
 ## Solución
 
 <FlowDiagram
-  label="Embudo de la feria"
+  label="Evolución hacia módulo integrado"
   steps={[
-    { tag: "Descubrir", title: "Directorio de empresas", items: ["Buscador y filtro por sector"] },
-    { tag: "Decidir", title: "Página de empresa", items: ["Cultura y vacantes", "Conferencias"] },
+    { tag: "Descubrir", title: "Directorio desde datos", items: ["Buscador y filtro por sector"] },
+    { tag: "Decidir", title: "Página de empresa", items: ["Cultura y vacantes", "Agenda con calendario"] },
     {
       tag: "Convertir",
-      title: "Inscripción",
-      items: ["Normalización automática", "Agregar al calendario"],
+      title: "Inscripción limpia",
+      items: ["Normalización al guardar", "Límite anti-abuso"],
       highlight: true,
     },
     {
-      tag: "Volver",
-      title: "Después del evento",
-      items: ["Grabación", "Empresas del mismo sector"],
+      tag: "Evolución",
+      title: "Módulo en Portal único",
+      items: ["Mismo login y CV", "Reutilizable en futuros eventos"],
     },
   ]}
 />
 
-Cada conferencia tiene dos estados: antes del evento muestra cuenta regresiva, inscripción y un botón para agregarla a Google Calendar, Outlook o iCal; después, la grabación y recomendaciones de empresas del mismo sector. Las inscripciones se guardan en Google Sheets a través de un servidor que oculta la dirección real de la base, con un límite de 3 inscripciones por minuto por persona.
+Además de generar las fichas desde datos y normalizar registros, la estructura temporal resolvía tres estados automáticos para las charlas: antes del evento mostraba cuenta regresiva y botones directos a Google Calendar, Outlook e iCal; durante la jornada priorizaba los accesos en vivo; y al cerrar habilitaba las grabaciones junto a empresas afines para prolongar la vida útil del evento.
 
 ## Resultado
 
-La limpieza manual de inscripciones dejó de ser necesaria: los datos llegan normalizados desde el formulario. Cuando cierre la feria publicaré aquí los inscritos y la asistencia, con su base.
+La primera versión demostró en vivo que automatizar la normalización al guardar elimina por completo la limpieza manual de inscripciones y mejora la calidad de las bases de asistentes. A partir de ese aprendizaje, el diseño y los flujos pasaron a integrarse dentro del Portal de Empleabilidad universitario, quedando listos para encenderse y reutilizarse en próximos eventos con accesibilidad unificada y sin duplicar infraestructura.
 
 ## Qué aprendí
 
-- En un evento, el momento de mayor intención es justo antes de inscribirse: ahí va el botón de calendario.
-- Un sitio de evento tiene una segunda vida después de la fecha, si se diseña para ella.
-- Generar el correo institucional a partir del código elimina una fuente entera de errores.
+- Una primera versión separada sirve muchísimo para validar rápido un evento con fecha límite, pero **el verdadero salto de producto llega al integrarla** dentro del ecosistema donde ya viven los usuarios y sus datos.
+- Poner el botón de calendario justo en el momento de la inscripción evita que la intención del asistente se enfríe días después.
+- Normalizar un dato al capturarlo ahorra horas enteras de depuración manual antes de emitir certificados o encuestas post-evento.

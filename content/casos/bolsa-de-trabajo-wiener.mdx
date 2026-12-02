@@ -1,41 +1,54 @@
-{/* TODO(Sebastián): agregar usuarios registrados, empresas aprobadas y postulaciones del primer mes, con su base y periodo (07-PROYECTOS.md §4). Capturas del panel solo con datos simulados. */}
+{/* TODO(Sebastián): sumar métricas acumuladas del primer trimestre de uso (usuarios registrados, empresas aprobadas y postulaciones) con base y periodo verificados. */}
 
 ## Contexto
 
-La universidad ofrecía sus servicios de empleabilidad —bolsa laboral, creador de CV y formularios de feria— a través de tres plataformas de terceros. La Dirección de Desarrollo Profesional y Alumni necesitaba juntarlo todo en un solo lugar propio, con datos sobre cómo lo usan alumnos, egresados y empresas.
+La Dirección de Desarrollo Profesional y Alumni ofrecía sus servicios de empleabilidad —bolsa laboral, creador de CV y formularios de feria— en tres plataformas de terceros que no conversaban entre sí. Un estudiante tenía que entrar a un sistema para armar su hoja de vida, salir a otro distinto para buscar vacantes y llenar un formulario aparte para participar en la feria. Para el equipo interno, entender qué carreras encontraban oportunidades, qué buscaban sin éxito o en qué paso abandonaban una postulación era prácticamente imposible sin cruzar archivos a mano.
 
-Había una fecha que no se movía: la Feria Virtual de Empleabilidad de octubre de 2026. La plataforma tenía que pasar antes la revisión de QA y seguridad de TI, y operar en los servidores de la universidad. Lo logró: está en producción en [empleabilidad.uwiener.edu.pe](https://empleabilidad.uwiener.edu.pe/).
+El objetivo no fue simplemente «ahorrar en herramientas», sino recuperar el control del flujo completo sobre una **plataforma propia, pensada para la escala real de 500 a 2,000 usuarios recurrentes** y operada en los servidores de la Universidad Norbert Wiener bajo revisión de su equipo de QA, seguridad y TI. La primera gran prueba tenía fecha fija: llegar en producción a la Feria Virtual de Empleabilidad de octubre de 2026 en [empleabilidad.uwiener.edu.pe](https://empleabilidad.uwiener.edu.pe/).
 
 ## Problema
 
-- Cada servicio vivía en una herramienta distinta, con su propio usuario y sin datos compartidos.
-- Las empresas no podían registrarse ni publicar ofertas sin que el área hiciera trabajo manual.
-- No había forma de saber qué se buscaba, qué no se encontraba ni dónde se abandonaba una postulación.
-- Los alumnos postulaban con CV incompletos, y las empresas recibían perfiles que no podían evaluar.
+Detrás de tener tres servicios separados había fallas operativas diarias que afectaban tanto a quienes buscaban trabajo como al área que acompañaba el proceso:
+
+- **Fricción desde la puerta de entrada:** cada herramienta pedía su propio usuario, y muchos egresados ya habían perdido el acceso a su correo institucional `@uwiener.edu.pe`.
+- **Trabajo manual para incorporar empresas:** registrar compañías aliadas, revisar su RUC y moderar avisos obligaba al equipo a transcribir información y validar reglas una por una.
+- **Postulaciones sin estándar:** sin un mínimo de completitud ni formato consistente, las empresas recibían CVs incompletos o desordenados y el estudiante perdía oportunidades por detalles evitables.
+- **Cero trazabilidad entre eventos y ofertas:** nadie podía conectar si la feria generaba postulaciones reales o qué habilidades estaban pidiendo las empresas respecto a cada carrera.
 
 ## Enfoque
 
-Diseñé la plataforma para cinco roles —alumno, egresado, empresa, administrador y superadministrador— y decidí desde el inicio **dónde vive cada regla**: el rol y el estado de cada cuenta se guardan en la base propia y nunca se toman de datos que el usuario pueda modificar.
+Diseñé la arquitectura alrededor de cinco roles reales —**alumno, egresado, empresa, administrador y superadministrador**— partiendo de una regla base: las herramientas externas (como el login o la IA) pueden cambiar con el tiempo, pero las reglas de negocio y la identidad de quién puede ver qué tienen que vivir bajo nuestro control en PostgreSQL.
 
-<Callout title="Decisión: identidad propia, proveedor de login reemplazable">
-  El proveedor de autenticación solo responde *quién es* la persona. *Qué puede hacer* lo decide
-  una tabla propia de usuarios en PostgreSQL. Así el proveedor se puede cambiar sin migrar datos,
-  algo clave para operar en los servidores de la universidad.
+<Callout title="Decisión: identidad propia desacoplada del proveedor de acceso">
+  Supabase Auth con Microsoft Entra ID solo responde *quién es* la persona al iniciar sesión. El
+  rol real (`student`, `alumni`, `company`, `admin`, `superadmin`) y el estado de la cuenta viven en
+  una tabla `users` propia en PostgreSQL, enlazada por `auth_subject`. Si mañana TI decide migrar a
+  Entra ID directo o Auth.js, los datos de vacantes, CVs y postulaciones no se tocan.
 </Callout>
 
-<Callout title="Lo que construí y dejé apagado" variant="warning">
-  Tenía listo un puntaje de compatibilidad entre CV y oferta calculado con IA. Lo dejé apagado: al
-  evaluar postulantes, el reglamento de la Ley 31814 lo clasifica como un sistema de IA de riesgo
-  alto, y necesita transparencia, supervisión humana y revisión legal antes de encenderse. El
-  código está completo, detrás de una constante que solo se cambia en el código.
+<Callout title="Lo que construí y dejé apagado: IA de riesgo alto bajo Ley 31814" variant="warning">
+  Dejé completamente programado un motor de puntaje de compatibilidad entre CV y oferta con Jev AI.
+  Al evaluarlo frente al Reglamento de la Ley 31814 (DS 115-2025-PCM), calificar postulantes cae en
+  IA de riesgo alto y exige revisión legal, transparencia y supervisión humana formal antes de
+  encenderse. Preferí mantener el módulo apagado detrás de una constante en código antes que liberar
+  una función que pudiera perjudicar a un candidato o comprometer a la universidad.
 </Callout>
 
-Otras decisiones que sostienen todo lo demás:
+Alrededor de ese núcleo diseñé cuatro mecanismos para operar con tranquilidad en producción:
 
-- **Validación en cada borde** con Zod: formularios, API y respuestas de la IA.
-- **Interruptores de módulos**: el superadministrador puede apagar la feria, la bolsa, el creador de CV o las asesorías sin desplegar código. Quien entra por la URL ve una página de estado 503, no un error.
-- **Acciones destructivas con doble firma**: si un administrador quiere eliminar una empresa, una oferta o un usuario, lo aprueba otra persona —nunca quien lo pidió— y queda en la auditoría.
-- **Métricas sin identificar a nadie**: todo se muestra agregado, y los desgloses por carrera necesitan al menos 5 personas.
+- **Validación en cada frontera:** todo formulario, endpoint y respuesta de inteligencia artificial pasa por esquemas Zod en el servidor, nunca confiando solo en lo que envía el navegador.
+- **Interruptores por módulo con respuesta limpia:** desde configuración, el superadministrador puede encender o apagar módulos (`feria`, `crear_cv`, `empleos`, `asesorias`, `eventos`). Quien intenta entrar a una ruta apagada recibe una página de estado `503` explicativa en lugar de un error roto.
+- **Doble control para acciones destructivas:** un administrador no puede eliminar directamente una empresa, usuario u oferta publicada; genera una solicitud que debe aprobar otra persona del equipo y todo queda en auditoría.
+- **Privacidad en analítica y documentos:** ningún tablero muestra datos por carrera si el grupo tiene menos de 5 personas, y los CVs en PDF solo se analizan tras consentimiento explícito, removiendo DNI, fecha de nacimiento y datos clínicos de carreras de Salud antes de enviarse a la IA.
+
+## Qué podía salir mal después
+
+Construir las pantallas fue solo la mitad del trabajo; la otra mitad fue anticipar qué se rompe cuando cientos de personas, filtros corporativos y empresas reales empiezan a usar el sistema todos los días:
+
+- **Safe Links de Microsoft 365 quemando tokens de un solo uso:** los correos institucionales suelen pasar por escáneres de seguridad que abren automáticamente cualquier enlace (`GET`) antes de que el usuario haga clic. Si el enlace confirmaba la cuenta al instante, cuando el estudiante lo abría le aparecía «token vencido». Lo resolví en dos pasos: el enlace solo lleva a una página intermedia (`/confirmar-enlace`), y recién cuando la persona pulsa «Continuar» se ejecuta un `POST` que valida la sesión.
+- **Caídas o retrasos en la API externa de la universidad:** si la API institucional para validar el DNI de un egresado no responde o aún no sincroniza a un recién egresado, ese usuario quedaba bloqueado afuera. Construí una cadena de contingencia: primero consulta la API oficial; si falla o no halla coincidencia, consulta una tabla interna que guarda únicamente el **hash HMAC-SHA256** del documento (nunca el DNI en claro), y como último respaldo el superadministrador puede darlo de alta con comprobante auditado.
+- **Seguridad en acciones críticas, documentos y empresas suspendidas:** una Server Action en Next.js es un endpoint público más; por eso cada mutación obtiene al usuario desde la sesión en el servidor (`getSessionUser`) en lugar de recibir su ID por parámetro. En el portal de empresas, toda ruta verifica el estado mediante `companyAccessDenial` (impidiendo que una empresa suspendida siga bajando CVs). La generación de PDF para empresas corre Chromium sin red ni JavaScript, escapando cada campo y aceptando fotos solo en `data:image` validado; y las plantillas oficiales `.docx` dejaron de servirse como estáticos públicos para exigir sesión activa.
+- **Sostenibilidad sin depender del autor original:** ser el único desarrollador trae un riesgo claro: si te vas, nadie entiende cómo desplegar ni operar el sistema. Por eso empaqueté la aplicación en Docker (`output: standalone`, Postgres en red interna, rol mínimo `app_user`), automatizando las migraciones antes de arrancar cada versión y entregando un **Expediente Técnico formal para TI** junto con más de 950 pruebas (unitarias, base de datos, HTTP smoke y Playwright E2E).
 
 ## Solución
 
@@ -50,87 +63,71 @@ Otras decisiones que sostienen todo lo demás:
     {
       tag: "Servidor",
       title: "Next.js",
-      items: ["Roles y permisos", "Reglas de ofertas", "Interruptores de módulos"],
+      items: ["Roles en PostgreSQL", "Reglas en vivo", "Interruptores 503"],
       highlight: true,
     },
     {
       tag: "Datos",
       title: "PostgreSQL propio",
-      items: ["Usuarios y roles", "Ofertas y postulaciones", "Auditoría y métricas"],
+      items: ["Usuarios y roles", "Snapshots de CV", "Auditoría y métricas"],
     },
     {
       tag: "Terceros",
-      title: "Servicios",
-      items: ["Login con Microsoft (reemplazable)", "Correo transaccional", "IA para leer CV en PDF"],
+      title: "Servicios externos",
+      items: ["Entra ID / Supabase Auth", "Resend + Safe Links", "IA con sanitización"],
     },
   ]}
 />
 
-### Tres caminos para entrar, uno para cada caso
+### Tres caminos claros para entrar, sin cerrar la puerta a egresados
 
-Los alumnos entran con su cuenta institucional de Microsoft. Los egresados también, y si ya no recuerdan ese correo pueden crear su cuenta con su DNI o carné de extranjería: el servidor lo valida contra la API de la universidad y la cuenta queda pendiente hasta que un superadministrador la aprueba. Un documento solo se puede reclamar una vez, y se guarda como un hash, nunca el número. Las empresas se registran con su RUC y correo, confirman su correo y esperan la aprobación del área.
+Alumnos y administrativos entran con su cuenta de Microsoft institucional (restringida por dominio permitido en producción). Los egresados también pueden enlazar su cuenta institucional si aún la recuerdan, o validarse por única vez con su DNI o carné de extranjería sin almacenar el número legible en base de datos, pasando por una revisión administrativa antes de quedar activos. Las empresas se registran con RUC y esperan verificación del área antes de poder publicar.
 
 <Figure
   src="/img/proyectos/bolsa-de-trabajo-wiener/02-acceso-tres-caminos.webp"
   alt="Pantalla de acceso con las pestañas Alumno o egresado y Empresa o staff, el botón Entrar con Microsoft como opción recomendada y los accesos con correo personal o con DNI"
-  caption="Un solo acceso, con el camino recomendado primero y las alternativas para quien perdió su correo institucional."
+  caption="Un solo acceso, con el camino institucional recomendado primero y contingencia segura para quien perdió su correo."
 />
 
-### La bolsa laboral
+### Bolsa laboral rápida en desktop y móvil
 
-Es pública: cualquiera puede explorarla y, para postular, inicia sesión y vuelve a la misma oferta. En escritorio la lista y el detalle conviven en una vista dividida; en el celular, el detalle se abre a pantalla completa con el botón de postular fijo abajo. Hay pestañas de Prácticas y Empleo y filtros por carrera, modalidad, contrato, sueldo publicado y "solo de mi carrera". Con más de 300 ofertas cargadas, cambiar de pestaña tarda entre 44 y 63 ms en una red lenta.
+La bolsa es pública para explorar vacantes y pide iniciar sesión recién al postular, devolviendo al estudiante exactamente a la oferta que estaba viendo. En escritorio la lista y el detalle conviven en pantalla dividida; en celular se navega en vista completa con la acción principal fija abajo. Al trabajar sobre más de 300 ofertas en pruebas de red lenta, cambiar entre pestañas de Prácticas y Empleo responde en 44 a 63 ms gracias a páginas públicas servidas con caché ISR sin depender de sesión en el layout inicial. Además, cada convocatoria genera metadatos `JobPosting` para Google for Jobs y vista previa Open Graph propia.
 
 <Figure
   src="/img/proyectos/bolsa-de-trabajo-wiener/01-bolsa-laboral.webp"
   alt="Bolsa laboral en escritorio con 207 ofertas, pestañas Prácticas y Empleo, lista de ofertas a la izquierda y el detalle de una práctica a la derecha"
-  caption="Vista dividida en escritorio: lista a la izquierda, detalle completo a la derecha. Nombres y logos de empresas difuminados."
+  caption="Vista dividida en escritorio: lista a la izquierda y detalle completo a la derecha. Nombres y logos de empresas difuminados."
 />
 
-Cada oferta tiene su propia página para compartir, con datos estructurados para Google for Jobs y una imagen propia para redes. Las vacantes que el área encuentra en otras bolsas se publican como **convocatorias externas**, con un botón que lleva al sitio de la empresa.
+### Postular con un CV sólido y trazable
 
-### Postular con un CV que la empresa pueda evaluar
+- **Creador e importador de CV con IA:** cada estudiante o egresado puede mantener hasta 10 versiones y guardar en memoria un PDF antiguo para que la IA lo convierta en secciones editables, descartando el archivo original sin almacenarlo en disco.
+- **Regla del 70 % de completitud:** un anillo guía el progreso mínimo necesario (contacto, perfil, formación y habilidades) para evitar postulaciones vacías que dañan la tasa de respuesta de las empresas.
+- **Foto congelada (`snapshot`) al postular:** al enviar la candidatura se guarda una copia inmutable de ese CV. Aunque la persona actualice su perfil meses después, tanto la empresa como la auditoría siguen viendo exactamente lo que envió ese día, y el alumno sigue el estado de su proceso en `/mis-postulaciones`.
 
-- **Creador de CV**: cada persona guarda hasta 10 CV y marca uno como principal. Puede **importar su CV desde un PDF**: una IA extrae los datos, rellena el creador y el PDF se descarta sin guardarse. Antes acepta el tratamiento de sus datos, y se quitan el DNI, la fecha de nacimiento y los datos de salud antes de enviar nada. También puede pedir ayuda para redactar un campo y decidir si acepta la sugerencia.
-- **Regla del 70 %**: para postular, el CV tiene que estar completo al 70 % o más. Un anillo muestra el avance en tres pasos —datos, documento y CV— y lleva directo a lo que falta. Un alumno sin experiencia llega al 70 % con contacto, perfil, formación y habilidades.
-- **Copia congelada**: al postular se guarda una copia del CV elegido. La empresa ve exactamente lo que se envió, aunque la persona lo edite después. No se puede postular dos veces a la misma oferta, y el alumno sigue el estado de cada postulación en una línea de tiempo.
+### Portal de empresas, feria integrada y asesorías 1 a 1
 
-### Portal de empresas
+Las empresas gestionan borradores mientras esperan aprobación y completan vacantes asistidas por el mismo validador que corre en el servidor (sueldo mínimo legal, equivalencias por carrera y horas según modalidad). En la gestión de candidatos avanzan etapas, comparan perfiles lado a lado, registran notas internas invisibles para el candidato y cierran la convocatoria automáticamente al cubrir las vacantes.
 
-La empresa crea borradores mientras espera la aprobación. El formulario de ofertas **revisa las reglas de la bolsa en vivo** —con la misma función que usa el servidor— y ayuda a llenarlo: sugiere carreras por palabras clave (sin IA), ajusta las horas según el tipo de contrato y muestra el sueldo mínimo para pasar la revisión. Si la oferta cumple todas las reglas se publica sola; si no, pasa a una cola de moderación con el motivo.
-
-Con los candidatos, la empresa avanza etapas (en evaluación, entrevista, finalista, contratado), compara hasta tres lado a lado, agenda entrevistas, deja notas privadas que el postulante nunca ve y descarga el CV en la plantilla que eligió el alumno. Cuando los contratados llegan al número de vacantes, la oferta se cierra sola y avisa a los demás.
-
-### Feria virtual y asesorías 1 a 1
-
-La feria cambia sola según la fecha: antes del evento muestra la cuenta regresiva y la inscripción; durante, el directorio de empresas, sus vacantes y la agenda de webinars; después, el cierre. Desde la ficha de cada empresa, el alumno puede enviar un **CV espontáneo** sin que haya una vacante abierta. Cuenta además con el subdominio [ferialaboralonline.uwiener.edu.pe](https://ferialaboralonline.uwiener.edu.pe/) para campañas, que lleva a esta misma vista.
+La **Feria Virtual** —que había nacido meses antes como un sitio separado— pasó a formar parte complementaria de la plataforma para reutilizar accesos, perfiles de CV y moderación en futuras ediciones (`ferialaboralonline.uwiener.edu.pe` apunta directo a esta experiencia), alternando automáticamente entre etapa previa, feria en vivo (con envío de CV espontáneo por empresa) y archivo post-evento. A esto se sumaron **asesorías personalizadas 1 a 1**, cruzando calendarios de Outlook para reservar cupos de 5 minutos sin choques, enviando enlaces de Teams y recordatorios automáticos 24 horas antes.
 
 <Figure
   src="/img/proyectos/bolsa-de-trabajo-wiener/03-modulo-apagado.webp"
   alt="Página de módulo no disponible con el mensaje Esta sección no está disponible por ahora y un botón para volver al inicio"
-  caption="Con su interruptor apagado, el módulo responde con una página de estado en lugar de un error."
+  caption="Con su interruptor apagado desde administración, el módulo responde con estado 503 limpio sin caídas ni enlaces rotos."
 />
 
-Las **asesorías personalizadas** permiten reservar una cita con un asesor del área: los horarios libres descuentan lo ocupado en su calendario de Outlook, el horario elegido queda apartado 5 minutos mientras el alumno completa el formulario, la confirmación trae el enlace de Teams y un recordatorio llega 24 horas antes.
+### Panel operativo y métricas del área
 
-### Panel del área
-
-- **Métricas del área** en siete secciones: lo que más se busca y lo que se busca sin encontrar, oferta frente a demanda por carrera, habilidades más pedidas en las ofertas, embudo de postulación, cuándo postulan, qué empresas responden a tiempo y cómo se movió la feria. Cada periodo se compara con el anterior.
-- **Una ficha por oferta** con todo en un solo lugar: estado, postulantes con su CV enviado, empresa e historial de auditoría.
-- **Acciones en grupo** para aprobar, publicar, cerrar o suspender varias cosas a la vez, con los mismos permisos y la misma auditoría que una por una.
-- **Portada editable** sin código, exportaciones a Excel con datos mínimos y **correos automáticos** a empresas (aprobación, vencimiento, inactividad) con textos editables, interruptor por tipo y un tope diario como freno de emergencia.
-- **Boletines** solo para quien dio un consentimiento aparte, con baja en un clic sin iniciar sesión, máximo dos por semana y sin píxeles de seguimiento.
-
-Se despliega en Docker en los servidores de la universidad, con migraciones que se aplican antes del código y un despliegue que se detiene si alguna falla. Antes de cada versión corren más de 650 pruebas unitarias, más de 200 contra la base de datos, más de 100 pruebas HTTP sobre el build y pruebas de punta a punta con Playwright.
+El panel del equipo concentra moderación de empresas, cola de ofertas observadas, acciones masivas con trazabilidad, boletines opcionales (máximo dos por semana, sin píxeles de rastreo y con baja en un clic) y siete vistas de análisis: oferta frente a demanda por carrera, búsquedas sin resultados, habilidades más solicitadas, embudo de postulación, respuesta de empresas y movimiento de feria.
 
 ## Resultado
 
-La plataforma está **en producción** y en uso desde octubre de 2026 en el dominio oficial [empleabilidad.uwiener.edu.pe](https://empleabilidad.uwiener.edu.pe/), y fue la base de la Feria Virtual de Empleabilidad de ese mes. Reemplazó a tres plataformas de terceros con una propia, con un costo de operación estimado de 35 a 60 USD al mes en servicios externos, frente a un presupuesto de 200 USD.
-
-Está pensada para medir desde el primer día: cuando tenga los datos del primer trimestre (usuarios registrados, empresas aprobadas y postulaciones), los publicaré aquí con su base y su periodo.
+Hoy la Universidad Norbert Wiener opera sobre una **única plataforma institucional propia** en producción ([empleabilidad.uwiener.edu.pe](https://empleabilidad.uwiener.edu.pe/)), estrenada en vivo durante la Feria Virtual de Empleabilidad de octubre de 2026. Más allá de unificar tres herramientas dispersas en un solo flujo para estudiantes, egresados y empresas, dejó resueltas la seguridad de datos sensibles, la operación continua por parte de TI y una base lista para escalar eventos y analítica sin depender de proveedores rígidos.
 
 ## Qué aprendí
 
-- Separar _quién eres_ de _qué puedes hacer_ simplifica todo lo demás: permisos, auditoría y migración.
-- En un sistema que evalúa personas, la pregunta legal llega antes que la técnica.
-- Una regla que la empresa ve mientras escribe (el sueldo mínimo, las carreras) evita más rechazos que una buena cola de moderación.
-- Ser el único desarrollador obliga a documentar como si hubiera un equipo: es lo que permite que TI revise y opere la plataforma.
+- Separar *quién eres* (proveedor de login) de *qué puedes hacer* (tu base de datos propia) ahorra crisis de migración cuando cambian las políticas institucionales.
+- El diseño de producto no termina en la pantalla bonita: incluye pensar cómo reaccionan los correos corporativos frente a Safe Links, qué pasa cuando cae una API externa y qué ocurre si un admin suspendido intenta descargar un archivo.
+- Cuando un sistema evalúa personas, la responsabilidad legal y ética va primero que la técnica: saber qué **no** encender todavía demuestra más criterio de producto que activar toda función posible.
+- Documentar arquitectura, migraciones, riesgos de auditoría y contratos de despliegue convierte un desarrollo individual en un activo real para la organización.

@@ -1,33 +1,57 @@
-Mi portafolio anterior tenía un fondo 3D animado, efectos de vidrio y un eslogan en inglés. Se veía trabajado. El problema es que no cumplía su función: que alguien que me busca después de leer mi CV encuentre a la misma persona, rápido.
+Mi portafolio anterior se veía llamativo a primera vista: tenía una escena 3D interactiva, transiciones constantes y un eslogan en inglés. Sin embargo, cuando lo puse frente a lo que realmente necesitaba —que un reclutador, gerente de producto o líder técnico entienda en segundos qué construyo y compruebe mi criterio— fallaba en casi todo lo importante.
 
-## Empecé por una auditoría, no por el diseño
+Lo que siguió no fue un simple cambio de colores, sino un proceso largo de auditoría técnica y poda visual en dos etapas hasta llegar al diseño actual.
 
-Antes de tocar nada revisé la web como lo haría un reclutador y como lo haría un buscador. Encontré cosas que el diseño no mostraba:
+## Etapa 1: auditar credibilidad y HTML antes de diseñar
 
-- **El contenido no estaba en el HTML.** Era una aplicación que pintaba todo con JavaScript; los buscadores y las vistas previas de LinkedIn solo veían metadatos.
-- **Contaba otra historia que mi CV.** El título de la web, el texto para asistentes de IA y el CV me presentaban de tres formas distintas.
-- **Había afirmaciones que no podía defender** en una entrevista: certificaciones con nombres más grandes que los reales y cifras sin base.
+Antes de abrir el editor de estilos revisé la web como un usuario con prisa, como un buscador y como un colega revisando el CV al costado:
 
-Corregir eso era más urgente que cualquier color.
+- **El contenido no existía en el HTML:** la versión en Vite montaba toda la interfaz con JavaScript en el cliente. Para buscadores y vistas previas de LinkedIn, cada página estaba prácticamente vacía y arrastraba ~344 KB comprimidos de JS por culpa de la librería 3D.
+- **Contaba una historia distinta a mi CV:** fechas, nombres de roles y certificaciones no coincidían exactamente con mi hoja de vida real, un error fatal en cualquier proceso de selección.
+- **Cifras sin base ni analítica:** faltaba explicar cómo se midió cada resultado y no existía medición real para saber si alguien descargaba el CV o abandonaba a medio leer.
 
-## Qué cambié, en orden
+Así nació la migración al mismo repositorio con **Next.js App Router**, concentrando todo mi perfil en una **única fuente de datos tipada** (`profile.ts`) para generar desde ahí la web, el CV en HTML, `llms.txt` y los JSON-LD, junto a 9 eventos tipados con Consent Mode v2 denegado por defecto.
 
-1. **Honestidad primero.** Cargos, fechas y certificaciones exactamente como en el CV. Cada cifra con su base y su periodo, o fuera.
-2. **Una sola fuente de datos.** Un archivo con mi perfil genera la web, el CV en HTML, los textos para buscadores y asistentes de IA y los datos estructurados. Si cambio un cargo, cambia en todas partes.
-3. **Migración a Next.js.** Ahora cada página sale del servidor con su contenido completo.
-4. **Un sistema de diseño antes que las páginas.** Colores, tipografías y espaciados definidos una vez, con contraste verificado.
-5. **Medición con consentimiento.** Nueve eventos con nombres estables, y nada se guarda si la persona no acepta.
+## Etapa 2: quitar lo genérico y lo saturado («Editorial Craft»)
 
-## Lo que salió mal
+La primera versión nueva funcionó técnicamente (bajó el JS inicial en **59 %** y entregó HTML completo), pero al verla con ojo crítico en escritorio y celular apareció un problema distinto: **seguía pareciendo una plantilla hecha por inercia**. Tenía halos de colores en el fondo, demasiadas píldoras de etiquetas compitiendo por atención, prefijos robóticos numerando cada subtítulo (`01 / ...`) y tarjetas horizontales densas.
 
-El diseño pasó por tres versiones en dos días. La segunda tenía demasiadas capas: fichas, portadas generadas, etiquetas repetidas. Al revisarla con capturas en el celular quedó claro que repetía la misma información varias veces. La regla que saqué de ahí ahora está en mi manual: un dato aparece una sola vez por pantalla.
+<Callout title="Decisión: menos ruido visual, más prueba directa de producto" variant="info">
+  Eliminé todas las píldoras decorativas, las manchas neón de fondo y la numeración automática en
+  encabezados. Dejé un lienzo claro por defecto (`#FAFAFB`), un solo acento cobalto (`#2563EB`) y
+  esmeralda únicamente para métricas medidas, reservando el efecto vidrio (`blur`) solo para la barra
+  flotante de navegación, menús y controles puntuales.
+</Callout>
+
+## Qué podía salir mal después
+
+Al pulir las iteraciones finales y someter el sitio a pruebas automatizadas en navegador real (`Playwright` en desktop `1440 px` y móvil `390 px`), saltaron varios conflictos que un vistazo rápido en local oculta:
+
+- **Vidrio demasiado transparente volviéndose ilegible:** en móvil, bajar del `80 %` de opacidad sobre una cabecera flotante hacía que los títulos oscuros de las tarjetas traspasaran y chocaran visualmente con el logotipo. Ajustar la densidad a `86 %` en barra y `94 %` en menú móvil devolvió legibilidad limpia sin perder profundidad.
+- **Desbordamientos silenciosos y botones ocultos rotos por cascada CSS:** en cuadrículas con texto técnico largo y mockups sin `min-w-0`, el móvil llegaba a ensancharse por encima de los `390 px`, y una clase utilitaria `inline-flex` dentro del componente botón anulaba la clase `hidden` en pantallas pequeñas. Detectarlos obligó a revisar alturas reales, envoltorios responsivos y auditorías automáticas de `scrollWidth === innerWidth`.
+- **Portadas que no representan el producto real y parámetros pegados en GA4:** usar imágenes generadas por IA en proyectos que ya tienen interfaces reales producía desconexión; pasé a usar capturas reales de mis sistemas para esas notas (alineadas arriba con `object-top` para no cortar sus barras superiores) y diagramas limpios a dos tintas para notas conceptuales. En analítica, probar los eventos en vivo reveló que `dataLayer` de GTM arrastraba el parámetro `theme` hacia `cv_download`, obligando a limpiar explícitamente las claves no usadas en cada disparo.
+- **Estados que caducan si no se audita el contenido:** dejar proyectos en piloto marcados como «en producción» o promesas de disponibilidad con meses antiguos destruye la confianza en segundos. Revisar código y contenido juntos cierra esa brecha.
+
+<FlowDiagram
+  label="Evolución en dos ciclos"
+  steps={[
+    { tag: "V1 Vite", title: "3D + CSR pesado", items: ["~344 KB JS inicial", "Tres versiones de perfil"] },
+    { tag: "V2 Next.js", title: "HTML + fuente única", items: ["−59 % JS inicial", "GA4 con consentimiento"] },
+    {
+      tag: "V3 Editorial",
+      title: "Poda visual y auditoría",
+      items: ["Cero píldoras ni neón", "Capturas reales + OG limpio"],
+      highlight: true,
+    },
+  ]}
+/>
 
 ## Resultado
 
-La web nueva entrega el contenido en el HTML, es navegable con teclado y obtiene 100 en accesibilidad, buenas prácticas y SEO en Lighthouse. El JavaScript inicial bajó de unos 344 KB comprimidos (con Three.js) a unos 140 KB, sin contar las etiquetas de medición. El detalle completo está en el caso "Este portafolio".
+Hoy el sitio entrega cada ruta prerenderizada en HTML completo, logra 100 en accesibilidad, buenas prácticas y SEO en Lighthouse, mantiene coherencia exacta entre el CV, los proyectos, las portadas y los enlaces Open Graph, y pasa auditorías visuales automatizadas sin errores ni desbordamientos en claro, oscuro y móvil. El análisis completo de arquitectura vive en el caso [Un portafolio que carga menos de la mitad de JavaScript y se puede medir](/proyectos/este-portafolio).
 
 ## Qué aprendí
 
-- Auditar antes de diseñar ahorra rehacer.
-- La consistencia entre CV, LinkedIn y web convence más que cualquier efecto.
-- Lo que quito importa tanto como lo que agrego.
+- Auditar la verdad y estructura del contenido antes de elegir paletas ahorra rehacer pantallas enteras.
+- En diseño web, lo que **decides quitar** (píldoras, animaciones gratuitas, textos redundantes) hace mucho más profesional un sitio que cualquier adorno nuevo.
+- Probar tu propio trabajo en un celular real, con Playwright y sobre eventos reales de producción es donde aparecen los errores que realmente importan.

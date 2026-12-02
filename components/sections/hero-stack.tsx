@@ -72,7 +72,10 @@ export function HeroStack() {
         <p id="hero-stack-label" className="text-small font-semibold text-ink-700">
           Stack en uso
         </p>
-        <ul aria-labelledby="hero-stack-label" className="flex flex-wrap items-center gap-2">
+        <ul
+          aria-labelledby="hero-stack-label"
+          className="flex flex-wrap items-start gap-x-4 gap-y-3"
+        >
           {profile.heroStack.map(({ name, usedIn }, idx) => {
             const Glyph = icons[name];
             const tipId = `stack-tip-${slug(name)}`;
@@ -84,7 +87,7 @@ export function HeroStack() {
             return (
               <li
                 key={name}
-                className="relative"
+                className="relative flex flex-col items-center gap-2"
                 onMouseEnter={() => {
                   setDismissed(false);
                   setHovered(name);
@@ -95,6 +98,7 @@ export function HeroStack() {
               >
                 <button
                   type="button"
+                  aria-label={name}
                   aria-pressed={isSelected}
                   aria-describedby={tipId}
                   onFocus={() => {
@@ -108,15 +112,17 @@ export function HeroStack() {
                     setDismissed(false);
                     setSelected((cur) => (cur === name ? null : name));
                   }}
-                  className={`inline-flex size-control-md items-center justify-center rounded-md border transition-colors duration-150 ease-standard ${
+                  className={`inline-flex size-control-lg items-center justify-center rounded-md border transition-colors duration-150 ease-standard ${
                     isSelected
                       ? "border-accent-600 bg-accent-50 text-accent-600"
                       : "border-border bg-surface text-ink-700 hover:border-ink-900 hover:text-ink-900"
                   }`}
                 >
-                  <Glyph size={20} stroke={1.5} aria-hidden />
-                  <span className="sr-only">{name}</span>
+                  <Glyph size={26} stroke={1.5} aria-hidden />
                 </button>
+                <span aria-hidden className="text-label font-medium text-ink-700">
+                  {name}
+                </span>
 
                 {/* Tooltip flotante hacia arriba en escritorio (md+): no tapa ni colisiona con el borde inferior. */}
                 <span

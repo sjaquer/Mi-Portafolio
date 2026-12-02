@@ -1,39 +1,54 @@
-{/* TODO(Sebastián): completar con capturas del ERP (caja y cola de cocina) con datos simulados; la carta ya tiene las suyas. */}
+{/* TODO(Sebastián): sumar capturas del ERP (caja y cola de cocina) con datos simulados cuando corresponda. */}
 
 ## Contexto
 
-Big Jack es una hamburguesería del Centro de Lima que atiende de noche, con recojo en el local y delivery coordinado por inDrive o Rappi. Entré al área de operaciones y marketing y terminé siendo también el único programador del negocio: construí la **carta digital** con su checkout, un **ERP propio** de caja, cola de pedidos e inventario, y un **bot de WhatsApp** que convierte mensajes en pedidos.
+Big Jack Burgers es una hamburguesería en el Centro de Lima enfocada en turno noche, con atención en local, recojo y delivery coordinado por inDrive o Rappi. Entré a ver operaciones y marketing y terminé asumiendo el desarrollo completo de su infraestructura digital: una **carta web interactiva** pensada para llegar desde redes sociales y códigos QR, un **ERP propio en tiempo real** (`Big Jack RP`) con caja, cola de cocina e inventario descontado por receta, y un **bot de WhatsApp** que traduce mensajes libres en pedidos listos para preparar.
 
-Casi todos los clientes llegan desde el celular —Instagram, TikTok, un QR o Google—, así que todo se diseñó primero para una pantalla de 390 px y datos móviles.
+Como casi todos los comensales llegan desde Instagram, TikTok o Google usando datos móviles, todo el flujo de compra se diseñó primero para pantallas de `390 px`, priorizando velocidad y cero ambigüedad en plena hora pico.
 
 ## Problema
 
-- Los pedidos llegaban por canales distintos —salón, WhatsApp y web— y **se transcribían a mano** para cocina.
-- El inventario no se descontaba con cada venta: el desfase se descubría al cerrar el día.
-- El precio de la carta online y el del sistema interno podían no coincidir.
-- Por WhatsApp, cada pedido llegaba incompleto: faltaba la versión de la hamburguesa, el método de pago o la dirección, y había que repreguntar.
+Antes de ordenar la arquitectura digital, los canales trabajaban de espaldas entre sí y el problema estallaba justo cuando caían varios pedidos juntos:
+
+- **Transcripción manual en hora pico:** cada orden que llegaba por WhatsApp o web debía leerse e ingresarse a mano hacia cocina, introduciendo retrasos y errores en adicionales o cambios de ingredientes.
+- **Diferencias de precio entre carta y caja:** actualizar un combo o hamburguesa en un lugar dejaba montos desfasados en el otro.
+- **Pedidos incompletos por chat:** los clientes pedían sin indicar si querían versión simple o doble, método de pago o dirección exacta, obligando al encargado a repreguntar en medio del despacho.
+- **Inventario a ciegas hasta el cierre:** el consumo de insumos se cuadraba al terminar la jornada, cuando ya era tarde para detectar quiebres reales en cocina.
 
 ## Enfoque
 
-Ataqué primero el camino del pedido: que entre **una sola vez**, completo, y llegue solo a donde se necesita.
+El objetivo operativo fue eliminar la doble digitación atacando la raíz: que cualquier pedido —venga del menú web, de WhatsApp o de caja presencial— hable exactamente **el mismo idioma interno** y llegue validado a cocina sin intervención humana.
 
-<Callout title="Decisión: el precio lo calcula un solo sistema">
-  La carta envía solo códigos de producto (SKU), cantidades y notas. El precio final lo calcula el
-  ERP con su catálogo. Así un cambio de precio se hace en un lugar y la carta no puede mandar
-  montos desactualizados: si un SKU no existe, el pedido se rechaza.
+<Callout title="Decisión: la carta manda intención (SKU); el precio lo calcula el ERP">
+  La carta digital nunca envía montos calculados por el navegador ni acepta precios escritos desde el
+  cliente. Solo remite códigos internos de producto (`SKU`), cantidades y notas; es el ERP quien
+  consulta su catálogo vigente y calcula el total final. Si alguien altera un precio o manda un SKU
+  inexistente, la orden es rechazada de inmediato.
 </Callout>
 
-<Callout title="Decisión: un solo formato de pedido para todos los canales">
-  El bot de WhatsApp no escribe directo en cocina: produce el mismo JSON que la carta (SKU,
-  cantidades y notas) y lo envía al mismo webhook. Precio, stock y reglas viven en un solo lugar,
-  sin importar por dónde entró el pedido.
+<Callout title="Decisión: todos los canales convergen en el mismo contrato JSON">
+  El bot de WhatsApp no escribe texto directo en la pantalla de cocina. Utiliza IA para interpretar
+  el mensaje libre y convertirlo al mismo payload estructurado (SKU, modificadores, modalidad,
+  pago) que produce la carta digital, enviándolo al mismo webhook. Así el stock, las reglas de
+  promociones y las prioridades de cocina viven en un único núcleo.
 </Callout>
 
-<Callout title="Decisión: las reglas de la casa se validan dos veces" variant="info">
-  Máximo 10 unidades por producto y 30 por pedido, bebidas solo junto a una hamburguesa, delivery
-  sin efectivo y pre-órdenes solo para recojo. Las mismas funciones corren en el navegador (para
-  avisar a tiempo) y en el servidor (para que nadie las salte). Están cubiertas por 94 pruebas.
+<Callout title="Decisión: reglas visibles en interfaz y blindadas en servidor" variant="info">
+  Topes de cantidad por producto y por orden, bebidas sugeridas solo junto a hamburguesas, bloqueo
+  de pago en efectivo para delivery y pre-órdenes exclusivas para recojo: la misma librería pura de
+  reglas (cubierta por 94 pruebas unitarias) corre en el cliente para guiar sin fricción y en el
+  servidor para que nadie pueda saltárselas.
 </Callout>
+
+## Qué podía salir mal después
+
+Poner una carta web a recibir pedidos es sencillo el primer fin de semana; sostenerla en producción nocturna implicó adelantarse a cinco conflictos que rompen la operación si no los contemplas desde el diseño:
+
+- **Pedidos duplicados en cocina cuando falla la red móvil:** un cliente presiona confirmar en la calle con mala señal, la respuesta tarda, recarga y vuelve a enviar. Para que cocina no prepare dos hamburguesas iguales, cada envío genera un identificador único de evento (`eventId`), haciendo que el webhook sea idempotente ante reintentos.
+- **Abuso, spam o exposición de credenciales del ERP:** dejar la URL del sistema interno en el frontend habría permitido pedidos falsos o saturación de cocina. Interpuse un proxy propio en el servidor de la carta que exige mismo origen, topa el cuerpo a 16 KB, verifica un reto invisible de Cloudflare Turnstile, aplica límites por IP (5 órdenes cada 15 minutos y pausa mínima entre envíos) y filtra mediante lista blanca cada campo antes de reenviar con el secreto interno.
+- **El conflicto de la medianoche y los horarios de Lima:** una hamburguesería abre de noche y suele cerrar pasada la medianoche; evaluar horarios usando la hora del navegador del visitante o el UTC del servidor rompe las ventanas reales. Toda lógica de apertura, cuenta regresiva y conversión a pre-orden solo para recojo se calcula estrictamente sobre zona horaria `America/Lima`, bloqueando en el servidor órdenes inmediatas con local cerrado.
+- **Desfase silencioso de recetas en inventario:** si vendes una hamburguesa doble con tocino y descuentas solo el ítem terminado, nunca sabes cuántos panes o láminas de queso te quedan. Por eso `Big Jack RP` vincula cada SKU a su receta de insumos y descuenta en tiempo real por ingrediente al confirmar la venta.
+- **Cambios en la API externa del ERP sin tumbar la venta nocturna:** cuando se decidió replantear la API definitiva del ERP en noviembre de 2026, dejar el sistema rígidamente acoplado habría detenido los pedidos digitales. Al tener la integración detrás de un interruptor de entorno (`feature flag`), apagué el envío automático al ERP sin perder ni el menú ni el validador: hoy la carta arma el pedido validado y lo pasa listo a WhatsApp para confirmar mientras la nueva API queda lista.
 
 ## Solución
 
@@ -42,64 +57,50 @@ Ataqué primero el camino del pedido: que entre **una sola vez**, completo, y ll
   steps={[
     {
       tag: "Canales",
-      title: "Carta digital y bot de WhatsApp",
-      items: ["Checkout en dos pasos", "Mensajes → pedido con IA"],
+      title: "Carta web y bot IA",
+      items: ["Checkout en dos pasos", "WhatsApp → JSON estructurado"],
     },
     {
-      tag: "Integración",
-      title: "Webhook de pedidos",
-      items: ["SKU + cantidades", "ID de evento único", "Turnstile y límite por IP"],
+      tag: "Blindaje",
+      title: "Proxy + Webhook",
+      items: ["Cálculo central de SKU", "Idempotencia por eventId", "Turnstile y límite IP"],
       highlight: true,
     },
     {
       tag: "Operación",
-      title: "ERP: caja y cola de cocina",
-      items: ["Precio calculado aquí", "Pedidos locales y online"],
+      title: "ERP: caja y cocina",
+      items: ["Cola en tiempo real", "Unifica local y online"],
     },
-    { tag: "Control", title: "Inventario", items: ["Descuento por receta vendida"] },
+    { tag: "Control", title: "Inventario por receta", items: ["Descuento de ingredientes"] },
   ]}
 />
 
-### Un pedido completo en tres toques
+### Un pedido completo sin fricción en el pulgar
 
-En la carta, cada hamburguesa abre una hoja para elegir versión (simple o doble) y cantidad. Al agregarla, la carta sugiere una bebida que aún no está en el pedido —una sola vez por visita— y una barra fija muestra el total. El carrito se guarda en el dispositivo y se sincroniza entre pestañas y entre la carta y la ficha de cada producto.
+En la carta, cada hamburguesa abre una hoja inferior para elegir versión (simple o doble) y cantidad. Al agregarla, el sistema detecta si ya hay bebida en la orden y, una sola vez por visita, sugiere acompañarla; el carrito persiste en el dispositivo y se mantiene sincronizado entre pestañas. En el segundo paso del checkout solo aparecen los campos estrictamente necesarios, ocultando o bloqueando en vivo las opciones inválidas —como desactivar efectivo al elegir delivery y mostrar el número exacto si paga con Yape o Plin— para evitar errores antes de enviar.
 
 <Figure
   src="/img/proyectos/pedidos-big-jack/01-pedido-en-tres-toques.webp"
   alt="Tres pantallas móviles de la carta de Big Jack: elegir la versión de la hamburguesa, la sugerencia de gaseosa y el resumen del pedido con total de S/ 30.90"
-  caption="Elegir versión, sumar una bebida y revisar el pedido: el flujo completo cabe en el pulgar."
+  caption="Elegir versión, sumar bebida sugerida y confirmar el resumen: todo el recorrido cabe en pocos toques."
 />
-
-### Entrega y pago sin repreguntar
-
-El segundo paso pide solo lo necesario: recojo o delivery, nombre, teléfono opcional y método de pago. Las reglas se ven en la interfaz antes de que se conviertan en un error: si eliges delivery, **efectivo se desactiva** y aparece el campo de dirección con la opción de usar la ubicación del celular; si pagas con Yape o Plin, la carta te recuerda a qué número.
 
 <Figure
   src="/img/proyectos/pedidos-big-jack/02-entrega-y-pago.webp"
   alt="Barra de pedido flotante y el paso Entrega y pago con delivery elegido, campo de dirección y el método Efectivo desactivado"
-  caption="Con delivery, el efectivo se desactiva solo: la regla se ve antes de convertirse en un error. Datos de prueba."
+  caption="Reglas visibles antes del error: con delivery elegido, efectivo se desactiva solo. Datos simulados."
   simulated
 />
 
-El horario se calcula en **hora de Lima**, incluido el cierre a medianoche. Fuera de horario la carta se puede ver igual, con una cuenta regresiva, y el pedido se convierte en pre-orden solo para recojo; el servidor rechaza cualquier pedido inmediato que llegue con el local cerrado.
+### Ecosistema alrededor de la carta
 
-### Seguridad del canal
-
-El navegador nunca habla directo con el ERP ni conoce su secreto. Un proxy propio exige mismo origen y un cuerpo de máximo 16 KB, valida un desafío invisible de Cloudflare Turnstile, limita a 5 pedidos por IP cada 15 minutos (y uno cada 20 segundos), reconstruye el pedido con una lista blanca de campos y recién entonces lo reenvía. Cada envío lleva un identificador de evento único: si la red falla y el cliente reintenta, el ERP no duplica el pedido en cocina.
-
-### Lo que rodea al pedido
-
-La carta también trabaja de vitrina: metadatos y datos estructurados por producto (`Restaurant`, `Product`, `FAQPage`), una imagen para redes por cada hamburguesa generada en cada build, `llms.txt` para asistentes de IA, instalación como app (PWA) y eventos de e-commerce en GA4. Para redes armé una página de enlaces con el estado abierto/cerrado real y un minijuego, **Arma tu burger**, para la espera del pedido.
+Más allá del carrito, la plataforma web integra SEO técnico con datos estructurados (`Restaurant`, `Product`, `FAQPage`), generación dinámica de vistas sociales por producto, instalación como PWA, página pública de enlaces con estado real de apertura y el minijuego **Arma tu burger** pensado para entretener durante los minutos de espera en cocina.
 
 <Figure
   src="/img/proyectos/pedidos-big-jack/03-carta-enlaces-y-juego.webp"
   alt="Portada de la carta con el pedido en curso, la página de enlaces con el estado Abierto y el minijuego Arma tu burger"
-  caption="Portada de la carta, página de enlaces para redes y el minijuego para la espera."
+  caption="Carta principal, página de enlaces con horario real en vivo y minijuego para la espera."
 />
-
-### Estado actual, sin maquillaje
-
-Desde noviembre de 2026 el envío al ERP está **apagado con un interruptor** mientras se define la API definitiva del ERP: hoy la carta valida y arma el pedido igual, pero lo confirma por WhatsApp con el resumen listo. El código del webhook y Turnstile quedaron intactos; reactivarlo es cambiar una línea y configurar las variables. El libro de reclamaciones también está desactivado hasta completar sus requisitos legales.
 
 ## Resultado
 
@@ -109,11 +110,10 @@ Desde noviembre de 2026 el envío al ERP está **apagado con un interruptor** mi
   context="Estimado · 4 semanas antes vs. después de la implementación"
 />
 
-Además del tiempo, el inventario pasó a descontarse con cada venta según la receta, en lugar de reconciliarse al final del día, y los pedidos por WhatsApp dejaron de llegar incompletos: la carta los manda con versión, entrega y pago ya resueltos.
+Comparando cuatro semanas previas frente a cuatro semanas posteriores al despliegue, el tiempo promedio desde que el cliente pedía hasta que la orden quedaba lista para despachar cayó en **35 %**, eliminando además la transcripción manual desde WhatsApp y actualizando el consumo de ingredientes por receta en el instante de cada venta. Hoy la carta sigue en producción en [bigjack.vercel.app](https://bigjack.vercel.app) confirmando órdenes estructuradas por WhatsApp mientras culmina la nueva versión de la API del ERP.
 
 ## Qué aprendí
 
-- La mejor optimización fue quitar pasos, no acelerar los que ya existían.
-- Decidir _dónde_ vive cada dato —el precio, el stock, las reglas— evita la mitad de los errores.
-- Una regla que se ve en la interfaz (el efectivo apagado) ahorra más soporte que un buen mensaje de error.
-- Dejar una integración detrás de un interruptor me permitió apagarla sin borrar nada cuando el ERP cambió de rumbo.
+- La mayor ganancia de velocidad no salió de optimizar código, sino de **quitar preguntas innecesarias** haciendo visibles las reglas del local en el momento exacto en que el cliente elige.
+- Un webhook hacia cocina no es un endpoint común: exige pensar en doble clic con mala señal, bots, cambios de precio en vuelo y huso horario nocturno.
+- Dejar las integraciones externas detrás de un interruptor te da aire operativo para evolucionar sistemas sin cortar el canal de ventas.

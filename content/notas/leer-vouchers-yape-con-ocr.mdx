@@ -1,29 +1,30 @@
-En **PrestaFacilito**, un sistema para administrar préstamos y cobranzas, el momento más frágil era también el más repetitivo: alguien recibía la captura de un pago por Yape o Plin y escribía el monto, la fecha y el número de operación a mano en la hoja. Un dígito mal copiado desordenaba una cuota, una mora, una conciliación. Quise que el sistema leyera el voucher en lugar de la persona. Esta nota cuenta cómo lo hice con OCR en el navegador y por qué descarté la opción que parecía más obvia.
+En **PrestaFacilito**, un sistema privado para administrar préstamos, alquileres y cobranzas, el punto más frágil de toda la operación era también el más rutinario: recibir por WhatsApp una captura de Yape o Plin y digitar a mano el monto, la fecha y el código de operación en una hoja de cálculo. Un solo dígito mal copiado o una fecha intercambiada bastaba para desordenar el **interés atrasado** de un mes y generar una discusión evitable con el cliente.
 
-## El problema: digitar un comprobante es copiar con riesgo
+Decidí que el sistema debía leer el comprobante en lugar de la persona, pero eligiendo con cuidado qué parte se automatizaba y qué parte seguía bajo control humano.
 
-Un comprobante de Yape o Plin tiene siempre los mismos tres datos que importan para cobranza: **monto, fecha y número de operación**. Copiarlos a mano tiene dos costos. El evidente es el tiempo. El caro es el error: un monto mal digitado hace que una cuota parezca impaga cuando no lo está, o al revés, y eso se descubre tarde, discutiendo con el cliente.
+## El problema: digitar comprobantes mezcla velocidad con riesgo financiero
 
-## Lo que intenté primero (y por qué lo dejé)
+Un voucher bancario móvil resume siempre los mismos tres datos operativos: **monto, fecha y número de operación**. Copiarlos manualmente tiene dos costos. El primero se nota rápido: perder minutos frente a decenas de pagos diarios. El segundo tarda semanas en salir a la luz: un error de tipeo deja una cuota como impaga cuando ya se abonó, distorsiona el saldo de capital o rompe el cálculo del **interés atrasado** al mes siguiente.
 
-<Callout title="Lo que descarté" variant="warning">
-  La primera idea fue mandar la imagen a una **API de OCR en la nube** o a un modelo multimodal. Lee
-  bien, casi sin esfuerzo de mi parte. La descarté por tres razones concretas: un comprobante de pago
-  lleva **datos personales y bancarios** que no quería subir a un tercero, cada lectura tenía un
-  **costo** por volumen de cobranzas, y sumaba una **dependencia de red** a un paso que debía ser
-  inmediato. Para un sistema privado de manejo de dinero, enviar cada captura afuera era un precio
-  demasiado alto por comodidad.
+## Lo que intenté primero (y por qué lo descarté)
+
+<Callout title="Lo que descarté: enviar capturas a una API de OCR o IA en la nube" variant="warning">
+  La ruta rápida era mandar cada imagen a un servicio externo o modelo multimodal en la nube.
+  Funciona bien con poco esfuerzo de código, pero la descarté por tres motivos: los comprobantes
+  contienen **datos personales y movimientos financieros** que no correspondía subir a servidores de
+  terceros, cada lectura añadía costo variable, y creaba una dependencia de red innecesaria justo
+  en el momento de cobrar.
 </Callout>
 
-Mi segundo intento fue correr **Tesseract sobre la captura completa**, tal cual llegaba. El resultado era ruido: encabezados, logos, "¡Yapeaste!", emojis y el monto, todo mezclado, y la lectura del número fallaba seguido. El OCR no estaba mal; le estaba dando una imagen mal preparada.
+El segundo intento fue correr **Tesseract.js** directamente en el navegador sobre la captura completa tal cual salía del teléfono. Tampoco bastó: el motor intentaba leer logos morados, "¡Yapeaste!", fondos con degradados y textos promocionales alrededor, disparando errores en los decimales y en el número de operación. El motor no era malo; simplemente recibía demasiado ruido visual.
 
-## Qué hice: OCR en el navegador, con la imagen preparada
+## Qué hice: preprocesamiento local + confirmación humana
 
-Me quedé con **Tesseract.js corriendo en el cliente** —la imagen nunca sale del dispositivo— pero cambié lo que le daba de comer. En vez de la captura entera, un preprocesamiento acota el trabajo:
+Mantuve la lectura **100 % en el navegador del operador** para que ningún comprobante viaje a terceros para hacer OCR, pero transformé la entrada antes de pasarla a Tesseract.js:
 
-- **Recorto la región** donde vive el monto y el número de operación, no toda la pantalla.
-- Paso la imagen a **escala de grises y aplico umbral** para separar el texto del fondo.
-- Leo, y luego **valido con reglas** el formato del monto y del número de operación antes de aceptarlos.
+- **Recorte focalizado:** aislar únicamente la franja donde aparecen el importe y el número de operación en lugar de procesar toda la pantalla.
+- **Escala de grises y binarización por umbral:** separar el texto nítido del fondo colorido para darle al motor contraste limpio.
+- **Validación estructural del resultado:** comprobar formato numérico del monto y longitud esperada de operación antes de proponer los campos en el formulario.
 
 <FlowDiagram
   label="Del voucher a la cuota conciliada"
@@ -31,30 +32,38 @@ Me quedé con **Tesseract.js corriendo en el cliente** —la imagen nunca sale d
     {
       tag: "Captura",
       title: "Comprobante Yape/Plin",
-      items: ["Se queda en el dispositivo", "No se sube a un tercero"],
+      items: ["Procesado en el dispositivo", "Sin subir a APIs externas"],
     },
     {
       tag: "OCR",
-      title: "Tesseract.js en el navegador",
-      items: ["Recorte de la región", "Grises y umbral", "Monto, fecha y operación"],
+      title: "Tesseract.js preparado",
+      items: ["Recorte de región", "Grises y umbral alto", "Monto, fecha y operación"],
       highlight: true,
     },
     {
-      tag: "Confirmación",
-      title: "La persona valida",
-      items: ["Revisa el monto leído", "Concilia contra el cronograma"],
+      tag: "Criterio",
+      title: "Confirmación humana",
+      items: ["Operador valida el monto", "Concilia contra la cuota"],
     },
   ]}
 />
 
-El último paso es a propósito humano: el OCR propone los datos, pero **la persona confirma el monto antes de conciliarlo** contra el cronograma de cuotas y la mora. El sistema quita la digitación, no el criterio. Una vez confirmado, el pago queda trazado en el registro de auditoría, atado a su cuota.
+El paso final sigue siendo deliberadamente humano: el OCR rellena los campos propuestos en milisegundos, pero **el operador mira la imagen lado a lado y confirma antes de aplicar el abono** contra el cronograma, el interés atrasado o el mes de alquiler. El software quita la transcripción mecánica, no la responsabilidad.
+
+## Qué podía salir mal después
+
+Poner un lector OCR en producción diaria trae tres conflictos previsibles que conviene prever desde el diseño:
+
+- **Actualizaciones visuales de Yape o Plin:** cuando la app bancaria cambia la tipografía, mueve unos píxeles el monto o lanza una campaña visual en el fondo del comprobante, el recorte fijo puede empezar a fallar. Por eso la lectura nunca cierra el pago en automático; si el recorte cambia, el operador lo detecta de inmediato al confirmar y puede corregir un dígito sin detener la cobranza.
+- **Capturas reenviadas con compresión agresiva o recortadas al límite:** WhatsApp comprime fotos repetidamente o algunos clientes mandan solo un recorte borroso sin cabecera. El diseño asume que la lectura imperfecta siempre puede editarse en el mismo diálogo, conservando de todos modos la captura original archivada como respaldo en Storage y Google Drive.
+- **Comprobantes repetidos enviados dos veces:** en cobranza real, alguien reenvía el mismo voucher días después por error. Guardar número de operación y fecha junto al archivo conciliado permite detectar duplicados antes de acreditar el mismo dinero dos veces.
 
 ## Resultado
 
-El dato ya no se escribe: se lee, se revisa y se concilia. Eso **elimina la digitación manual** de los comprobantes —que era la fuente principal de errores de monto— y deja cada pago con su rastro contra la cuota correspondiente. Soy honesto con el límite: el OCR no es perfecto con capturas borrosas o recortadas raras, y por eso el diseño mantiene la confirmación humana en lugar de prometer una lectura automática infalible.
+Los pagos dejaron de tipearse número por número: se prellenan en local, se verifican visualmente y quedan atados a su comprobante original en el historial de PrestaFacilito. Soy claro sobre el límite: el OCR no es infalible ante capturas movidas o cambios de plantilla bancaria, y justamente por eso mantener la confirmación humana convierte una herramienta probabilística en un flujo confiable.
 
 ## Qué aprendí
 
-- "Lo lee una IA" es tentador, pero en datos sensibles **dónde** se procesan importa tanto como qué tan bien se leen. El navegador fue suficiente y no subió nada.
-- El OCR mejora muchísimo cuando le preparas la imagen: recortar y binarizar valió más que cambiar de motor.
-- Automatizar la captura del dato sin quitar la confirmación humana es lo que hace que el sistema sea rápido **y** confiable al mismo tiempo.
+- Con datos financieros o personales, **dónde corre** el modelo importa tanto como su tasa de acierto: el navegador fue suficiente para evitar exponer capturas a terceros.
+- Limpiar y recortar la imagen antes del OCR aporta mucha más precisión que cambiar de librería.
+- Automatizar la captura sin quitar la confirmación final entrega velocidad sin sacrificar control contable.

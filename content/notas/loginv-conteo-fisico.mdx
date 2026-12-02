@@ -1,71 +1,77 @@
-En una iglesia, el inventario lo cuidan voluntarios. Llegan en horarios distintos, rotan entre ministerios y casi nunca tienen una hora libre para contar todo de una vez. Cuando construí **LogINV**, el sistema de inventario de la Iglesia Alianza CNC, la pregunta que más pesó no fue cómo guardar el stock, sino **cómo contarlo sin que el conteo se rompa a la mitad**. Esta nota cuenta las cuatro decisiones que salieron de ahí.
+En una iglesia, el inventario no lo cuida un almacenero fijo de tiempo completo: lo cuidan voluntarios que rotan según su disponibilidad y que casi nunca tienen una tarde entera libre para contar todo un edificio de una sola vez. Cuando diseñé **LogINV**, el sistema de inventario de la Iglesia Alianza CNC, la pregunta central no fue cómo modelar una tabla de productos, sino **cómo lograr que un conteo físico sobreviva a la vida real sin perder datos a la mitad**.
 
-## El problema: un conteo que nunca se termina
+## El problema: un conteo largo siempre queda inconcluso
 
-Contar con papel tiene tres fallas que se repiten en cualquier almacén pequeño:
+Contar con hojas impresas o un Excel compartido fracasa por tres motivos muy humanos:
 
-- **Nunca se termina.** Un conteo general de templo, salones y almacenes de varios pisos no cabe en una tarde, y lo que quedó a medias se pierde.
-- **Se copia mal.** El número se anota en una hoja y después alguien lo transcribe al Excel; en cada paso puede cambiar un dígito.
-- **No explica nada.** Si el Excel dice 3 guitarras y en el salón hay 2, nadie sabe si fue un préstamo, un error de conteo o una baja.
+- **La escala paraliza:** pretender contar templo, salones y almacenes de varios pisos de golpe garantiza que la jornada acabe a medias y el avance termine olvidado en una carpeta.
+- **La transcripción introduce errores:** anotar un número en papel y pasarlo después a la computadora altera cantidades con facilidad.
+- **Las diferencias no cuentan su historia:** cuando el Excel dice «3 guitarras» pero en el salón hay «2», nadie sabe si falta una compra, hubo un préstamo informal o alguien corrigió mal la cifra meses atrás.
 
-## Decisión 1: se cuenta por ubicación
+## Cuatro decisiones pensadas para quien está de pie en el almacén
 
-Cada conteo es de un solo salón o almacén. Así el trabajo tiene un tamaño que un voluntario puede terminar, y el progreso se ve: cuántos artículos van contados, cuántos coinciden y cuántos tienen diferencia.
+Diseñé el flujo completo asumiendo que quien cuenta sostiene el celular con una mano y abre cajas con la otra:
 
-El conteo activo no es un estado aparte que haya que mantener sincronizado: se **deriva** de la lista de conteos en curso de la ubicación elegida. Si alguien cambia de ubicación o finaliza el conteo desde otro dispositivo, la pantalla no queda mostrando uno viejo.
+### 1. Contar por ubicación concreta
 
-## Decisión 2: un toque por unidad, no un número tipeado
+Cada conteo abarca un único salón o almacén. Así el volumen tiene un tamaño manejable para un turno de voluntariado y se muestra el progreso exacto: artículos pendientes, conteos que coinciden y diferencias detectadas. El conteo activo se deriva directamente de los conteos abiertos en esa ubicación, evitando pantallas desincronizadas si alguien más lo cierra desde otro teléfono.
 
-Para artículos que se cuentan de a pocos —instrumentos, micrófonos, sillas—, escribir "3" en un campo es justamente donde se cuelan los errores. La pantalla de conteo es un botón grande: **un toque por cada unidad que ves**, con botones para restar uno o volver a cero, y el stock del sistema a la vista para comparar.
+### 2. Un toque por unidad en lugar de tipear números
+
+En equipos contables de pocas unidades —micrófonos, atriles, instrumentos— abrir un teclado numérico en el celular invita a confundir un «3» con un «8». Reemplacé el campo de texto por un botón grande: **un toque equivale a una unidad vista**, con controles claros para restar o reiniciar y el stock esperado visible como referencia inmediata.
 
 <Figure
   src="/img/proyectos/inventario-loginv/02-conteo-fisico.webp"
   alt="Tres pantallas móviles de LogINV: conteo en curso con artículos que coinciden en verde, la pantalla Toca para contar y las entradas y salidas rápidas"
-  caption="Conteo por ubicación, el botón de un toque por unidad y los ingresos y salidas rápidas. Modo demo."
+  caption="Conteo por ubicación, botón de un toque por unidad y ajustes rápidos con motivo obligatorio. Modo demo."
   simulated
 />
 
-Al confirmar, la fila se pinta de **verde** si coincide con el sistema o de **ámbar** si no. El voluntario sabe al instante dónde mirar dos veces, antes de cerrar.
+Al confirmar un ítem, la fila se pinta de verde si coincide con el saldo teórico o de ámbar si hay descuadre, invitando a mirar dos veces ese estante antes de cerrar.
 
-## Decisión 3: el avance no se pierde
+### 3. El avance sobrevive si cierras la pestaña o cae la señal
 
-Un conteo se puede **guardar y seguir otro día**. Y si alguien cierra la pestaña sin guardar, la app conserva una copia en el dispositivo y la recupera al volver, siempre que tenga más avance que lo guardado en el servidor.
+Los conteos pueden guardarse en pausa para seguir otro día. Además, cada incremento se resguarda automáticamente en almacenamiento local del dispositivo; si el voluntario cierra el navegador sin querer, la aplicación recupera su progreso al volver siempre que vaya más adelantado que el servidor.
 
-<Callout title="Por qué un respaldo local y no guardar en cada toque" variant="info">
-  Guardar en el servidor con cada toque multiplica las escrituras y depende de la señal, que dentro de
-  un almacén no siempre es buena. El borrador vive en el dispositivo y se guarda cuando la
-  persona lo decide; el respaldo local cubre el accidente, no el flujo normal.
+<Callout title="Por qué respaldo local y no grabar en servidor con cada toque" variant="info">
+  Mandar una escritura a Firestore por cada clic multiplicaría costos y fallaría dentro de almacenes
+  cerrados con mala señal. Guardar el borrador localmente y sincronizar al confirmar protege el
+  avance ante accidentes sin depender de conectividad perfecta en cada paso.
 </Callout>
 
-## Decisión 4: ninguna diferencia se corrige en silencio
+### 4. Ningún ajuste ocurre sin dejar su movimiento
 
-Al **finalizar**, el sistema pide confirmación y ajusta solo los artículos con diferencia. Cada ajuste se guarda en la misma transacción que su **movimiento** —tipo, cantidad anterior, nueva y motivo—, y la acción queda en la auditoría con nombre y hora. Si el Excel decía 3 guitarras y había 2, ahora queda escrito quién contó 2 y cuándo.
+Cuando el encargado finaliza el conteo, el sistema pide confirmación explícita y actualiza el stock **dentro de una misma transacción atómica** junto a su registro de movimiento (saldo previo, nuevo saldo y motivo) y su entrada de auditoría con usuario y hora. Para movimientos cotidianos —salió un cable a préstamo o volvió un equipo de reparación— existen ingresos y salidas rápidas con motivo obligatorio.
 
 <FlowDiagram
   label="De la ubicación al registro"
   steps={[
-    { tag: "Elegir", title: "Ubicación", items: ["Un salón o almacén", "Conteo en curso único"] },
+    { tag: "Elegir", title: "Ubicación", items: ["Un salón o almacén", "Alcance terminado en el día"] },
     {
       tag: "Contar",
       title: "Un toque por unidad",
       items: ["Verde: coincide", "Ámbar: diferencia"],
       highlight: true,
     },
-    { tag: "Guardar", title: "Avance", items: ["Seguir otro día", "Respaldo en el dispositivo"] },
-    { tag: "Cerrar", title: "Ajuste con rastro", items: ["Movimiento por artículo", "Auditoría"] },
+    { tag: "Guardar", title: "Avance seguro", items: ["Pausa para otro día", "Respaldo local automático"] },
+    { tag: "Cerrar", title: "Ajuste con rastro", items: ["Transacción atómica", "Auditoría inmutable"] },
   ]}
 />
 
-Para lo cotidiano —entró una caja de cables, salió un parlante a reparación— no hace falta un conteo completo: hay **ingresos y salidas rápidas** por artículo, con un motivo obligatorio.
+## Qué podía salir mal después
 
-## Lo que no puse
+Llevar una herramienta así a voluntarios rotativos abre conflictos previsibles semanas después del estreno:
 
-LogINV no calcula un punto de reorden ni pronostica demanda. Una iglesia no compra insumos por volumen ni depende de un proveedor con plazos de entrega: lo que necesita es saber **qué tiene, dónde está y quién lo movió**. Alcanza con un stock mínimo por artículo, con una regla explícita —está "bajo mínimo" solo si queda **por debajo**; si está justo en el mínimo, está bien— para que nadie discuta qué significa la alerta.
+- **Dos personas contando el mismo almacén a la vez (o con respaldos locales cruzados):** si un voluntario dejó un borrador en su teléfono la semana pasada y otro ya finalizó el conteo hoy en la nube, recuperar ciegamente el archivo local habría sobrescrito datos más recientes. Comparar marcas y estado frente al servidor garantiza no reactivar conteos ya cerrados.
+- **Un voluntario borrando o editando stock por error sin permisos:** por eso separé tres roles con verificación estricta en servidor y en `firestore.rules` (voluntarios prestan y escanean; solo encargados y administradores ajustan conteos), impidiendo además que alguien borre su propio rastro de auditoría.
+- **Alertas ambiguas de «bajo mínimo»:** decidí explícitamente no complicar la herramienta con algoritmos de pronóstico ni puntos de reorden (una iglesia no repone como una cadena de retail), pero sí fijar una regla sin zona gris: un ítem entra en alerta **únicamente** cuando cae estrictamente por debajo de su mínimo; si está justo en el mínimo, todo está en orden.
+
+## Resultado
+
+Los conteos dejaron de depender de hojas sueltas imposibles de terminar y pasaron a ejecutarse por salones desde el celular, dejando un rastro verificable detrás de cada ajuste de inventario. La historia completa del sistema —con escáner de códigos, préstamos vencidos, mantenimiento y fotos en Drive— está en el caso [El inventario de una iglesia, contado desde el celular](/proyectos/inventario-loginv).
 
 ## Qué aprendí
 
-- La forma de capturar el dato decide su calidad: un botón de un toque evitó más errores que cualquier validación posterior.
-- Un trabajo que no se puede pausar no se termina. Partirlo por ubicación fue lo que hizo posible contar.
-- Un ajuste de stock sin su movimiento es un número que nadie puede defender después.
-
-El caso completo, con préstamos, mantenimiento y auditoría, está en [El inventario de una iglesia, contado desde el celular](/proyectos/inventario-loginv).
+- La ergonomía de captura define la calidad de los datos: un botón de un toque evitó más descuadres que cualquier advertencia posterior.
+- Dividir una tarea abrumadora en lotes pequeños (por salón) es la diferencia entre empezar un conteo cada año y completarlo cada mes.
+- Un número cambiado en base de datos sin motivo ni autor en auditoría termina rompiendo la confianza de todo el equipo.

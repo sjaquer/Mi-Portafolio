@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { IconBrandLinkedin, IconBrandWhatsapp, IconMail } from "@tabler/icons-react";
+import {
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconBrandWhatsapp,
+  IconMail,
+} from "@tabler/icons-react";
 import { ContactForm } from "@/components/sections/contact-form";
 import { CopyEmail } from "@/components/sections/copy-email";
 import { Section } from "@/components/ui/section";
@@ -38,6 +43,14 @@ const channels = [
     detail: "linkedin.com/in/sjaquer",
     cta: "contact_linkedin",
     Icon: IconBrandLinkedin,
+    external: true,
+  },
+  {
+    href: profile.links.github,
+    label: "GitHub",
+    detail: "github.com/sjaquer",
+    cta: "contact_github",
+    Icon: IconBrandGithub,
     external: true,
   },
 ];
