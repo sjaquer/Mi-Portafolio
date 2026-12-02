@@ -5,7 +5,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { track } from "@/lib/analytics";
 import { THEME_STORAGE_KEY, type ThemePreference } from "@/lib/theme";
 
-const ORDER: ThemePreference[] = ["system", "light", "dark"];
+const ORDER: ThemePreference[] = ["light", "dark", "system"];
 const LABEL: Record<ThemePreference, string> = {
   system: "sistema",
   light: "claro",
@@ -18,7 +18,7 @@ const media = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 function read(): ThemePreference {
   const stored = localStorage.getItem(THEME_STORAGE_KEY);
-  return stored === "light" || stored === "dark" ? stored : "system";
+  return stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
 }
 
 function apply(pref: ThemePreference) {
@@ -31,9 +31,9 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Claro / oscuro / sistema (§19.2). Un solo botón que rota entre los tres estados. */
+/** Claro / oscuro / sistema (§19.2). Arranca en claro por defecto (v9.0). */
 export function ThemeToggle() {
-  const pref = useSyncExternalStore(subscribe, read, () => "system" as const);
+  const pref = useSyncExternalStore(subscribe, read, () => "light" as const);
 
   // En modo sistema, sigue los cambios del sistema operativo.
   useEffect(() => {
@@ -48,7 +48,7 @@ export function ThemeToggle() {
   const Icon = ICON[pref];
 
   function cycle() {
-    if (next === "system") localStorage.removeItem(THEME_STORAGE_KEY);
+    if (next === "light") localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, next);
     apply(next);
     track({ event: "theme_change", theme: next });

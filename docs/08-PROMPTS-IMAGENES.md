@@ -1,8 +1,8 @@
-# 08 · Prompts e imágenes para Blogs (Notas) y Casos (v7.0)
+# 08 · Prompts e imágenes para Blogs (Notas) y Casos (v9.0)
 
-> **Para quién:** persona o generador de imágenes (Flux, DALL·E, Midjourney, Firefly) al producir material visual para el blog (`content/notas/`).
-> **Objetivo:** habilitar **portadas e imágenes dentro de los blogs (notas)** y capturas simuladas en casos, alineadas con la paleta **v7.0 (Índigo Eléctrico + Cian Luminoso)**.
-> **Regla de marca:** las imágenes en el blog son bienvenidas siempre que aporten claridad visual (diagramas conceptuales, esquemas técnicos o capturas con datos de referencia). **Nada de neón, 3D isométrico, "hologramas", robots ni rostros humanos.**
+> **Para quién:** persona o generador de imágenes al producir material visual para el blog (`content/notas/`).
+> **Objetivo:** portadas e imágenes dentro de los blogs (notas) alineadas con la paleta **v9.0 (modo claro luminoso, auroras cobalto/violeta/cian/esmeralda y vidrio esmerilado)**.
+> **Regla de marca:** ilustraciones limpias que aporten claridad conceptual (vidrio translúcido, nodos, conectores limpios). **Nada de texto legible, rostros humanos, manos, 3D recargado ni neón cyberpunk oscuro.**
 
 ---
 
@@ -32,19 +32,19 @@
 
 ---
 
-## 1. Estilo base v7.0 (para generar ilustraciones editoriales)
+## 1. Estilo base v9.0 (para generar ilustraciones editoriales)
 
 > **BASE_STYLE:**
-> *Editorial technical illustration, clean and minimal, flat vector with subtle matte grain. Deep midnight indigo (#0C1124) and crisp cool paper (#F8F9FC) as the dominant palette, one single accent color per image, generous negative space, calm and precise, "engineering blueprint meets modern product design". Thin 1.5px linework, rounded rectangles as nodes, orthogonal connectors, small tick-mark rulers as a recurring motif. Crisp contrast, soft studio lighting, no chaotic gradients. 16:9, centered composition with breathing room. No text, no logos, no watermark, no UI chrome, no human faces, no hands.*
+> *Modern SaaS & product editorial illustration in 16:9 widescreen aspect ratio. Soft cool daylight aurora background (#F4F7FF) infused with luminous diffused pastel-vivid radial blooms of electric cobalt blue (#2563EB), vibrant violet (#7C3AED), and fresh turquoise cyan (#06B6D4) — NO cream, NO beige, NO warm yellow paper. Centered composition featuring sleek translucent frosted-glass cards and panels with crisp white specular edges, delicate soft blue-tinted shadows, and clean geometric vector iconography/diagrams. Generous breathing room around the subject. STRICTLY NO text, NO letters, NO words, NO numbers, NO watermarks, NO human faces, NO hands, NO cartoon characters, NO dark cyberpunk neon.*
 
 > **NEGATIVE (lo que NO queremos):**
-> *neon glow, cyberpunk, 3D render, isometric, holograms, glowing circuits, wires, brains, robots, lens flare, rainbow gradients, oversaturation, stock-photo businesspeople, readable gibberish text, cartoonish mascots, watermarks.*
+> *cream paper, warm beige, dark cyberpunk neon, isometric 3D clutter, glowing brains, robots, stock-photo people, gibberish text, cartoonish mascots, watermarks.*
 
-**Acento por pilar (v7.0)** (uno solo por imagen):
-- **Construyendo** → Índigo Eléctrico `#4F46E5` / `#818CF8`
-- **Automatización para PYMES** → Cian `#0891B2`
-- **Herramientas e IA** → Cian Luminoso `#22D3EE`
-- **Aprendiendo medición** → Esmeralda `#047857` / `#34D399`
+**Acento por pilar (v9.0):**
+- **Construyendo** → Cobalto Eléctrico `#2563EB` + Violeta `#7C3AED`
+- **Automatización para PYMES** → Turquesa Cian `#06B6D4` + Azul Cielo `#0284C7`
+- **Herramientas e IA** → Violeta `#7C3AED` + Cian `#06B6D4`
+- **Aprendiendo medición** → Esmeralda `#10B981` + Cobalto `#2563EB`
 
 ---
 

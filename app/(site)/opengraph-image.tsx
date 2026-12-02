@@ -6,5 +6,9 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOg({ label: profile.role, title: profile.tagline });
+  return renderOg({
+    label: "Producto digital · Desarrollo web · Automatización",
+    title: "Entiendo el problema. Construyo el producto.",
+    description: profile.tagline,
+  });
 }

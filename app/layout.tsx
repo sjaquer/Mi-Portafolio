@@ -37,8 +37,8 @@ export const metadata: Metadata = defaultMetadata;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F9FC" },
-    { media: "(prefers-color-scheme: dark)", color: "#080A12" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F7FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#070B16" },
   ],
 };
 
@@ -54,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${dmSans.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
     >
       <head>
+        <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: consentInitScript }} />
         {/* Consent Mode v2: estado por defecto antes de cualquier etiqueta (04 §4.2).

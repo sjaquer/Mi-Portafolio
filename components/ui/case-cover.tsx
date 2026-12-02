@@ -50,6 +50,8 @@ interface CoverProps {
   labelled?: boolean;
   /** Muestra la cifra de resultado sobre la cota (se oculta en tarjetas para no duplicar). */
   showMetric?: boolean;
+  /** Embebido dentro de `CaseVisual`: llena el escenario sin doble borde ni desborde. */
+  embedded?: boolean;
   className?: string;
 }
 
@@ -62,11 +64,27 @@ const ariaLabel = (c: CaseStudy) =>
  * cuadrada para el celular, con los nodos en Z (2 × 2) a escala casi 1:1. Antes la
  * horizontal se encogía al 56 % y sus etiquetas quedaban en ~7 px, ilegibles.
  */
-export function CaseCover({ c, labelled = false, showMetric = true, className = "" }: CoverProps) {
+export function CaseCover({
+  c,
+  labelled = false,
+  showMetric = true,
+  embedded = false,
+  className = "",
+}: CoverProps) {
   return (
     <div className={className}>
-      <MobileCover c={c} labelled={labelled} showMetric={showMetric} className="aspect-square sm:hidden" />
-      <WideCover c={c} labelled={labelled} showMetric={showMetric} className="hidden aspect-video sm:block" />
+      <MobileCover
+        c={c}
+        labelled={labelled}
+        showMetric={showMetric}
+        className={embedded ? "h-full w-full rounded-none border-0 sm:hidden" : "aspect-square sm:hidden"}
+      />
+      <WideCover
+        c={c}
+        labelled={labelled}
+        showMetric={showMetric}
+        className={embedded ? "hidden h-full w-full rounded-none border-0 sm:block" : "hidden aspect-video sm:block"}
+      />
     </div>
   );
 }

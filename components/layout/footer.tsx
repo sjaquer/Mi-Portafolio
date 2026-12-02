@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ConsentPreferencesButton } from "@/components/analytics/consent-banner";
-import { MeasureRule } from "@/components/brand/measure-rule";
 import { Container } from "@/components/ui/container";
 import { profile } from "@/content/profile";
 import { formatDate } from "@/lib/format";
@@ -28,14 +27,13 @@ export function Footer() {
       <Container>
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
-            <p className="font-mono text-body font-medium text-brand">{profile.handle}</p>
-            <MeasureRule className="mt-3" />
-            <p className="mt-3 max-w-prose text-small text-ink-500">{profile.role}</p>
+            <p className="font-display text-body font-bold text-ink-900">{profile.handle}</p>
+            <p className="mt-2 max-w-prose text-small text-ink-500">{profile.role}</p>
             <p className="mt-1 text-small text-ink-500">{profile.location} · remoto</p>
           </div>
 
           <nav aria-label="Pie de página" className="md:col-span-2">
-            <p className="text-label-mono text-ink-500">Sitio</p>
+            <p className="text-small font-semibold text-ink-900">Sitio</p>
             <ul className="mt-2 flex flex-col">
               {footerNav.map((item) => (
                 <li key={item.href}>
@@ -48,7 +46,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Redes y contacto" className="md:col-span-2">
-            <p className="text-label-mono text-ink-500">Contacto</p>
+            <p className="text-small font-semibold text-ink-900">Contacto</p>
             <ul className="mt-2 flex flex-col">
               {social.map((s) => (
                 <li key={s.cta}>
@@ -69,7 +67,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Legal" className="col-span-2 md:col-span-3">
-            <p className="text-label-mono text-ink-500">Legal</p>
+            <p className="text-small font-semibold text-ink-900">Legal</p>
             <ul className="mt-2 flex flex-col">
               <li>
                 <Link href="/privacidad" data-cta="footer_privacy" className={legalLink}>

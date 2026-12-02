@@ -14,24 +14,24 @@ export interface ImpactCard {
 }
 
 /**
- * Impacto en producción (v8.0): una tarjeta por proyecto con la cifra, su fuente justo
- * debajo (base, periodo y método desde content/casos) y una micro-animación antes/después.
+ * Impacto en producción (v8.1): una tarjeta por proyecto en vidrio corporativo, fuente `- * `
+ * bajo la cifra y micro-animación antes/después en un contenedor `.glass-well`.
  * Sin JS propio: las animaciones son CSS y con movimiento reducido quedan en el estado final.
  */
 export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
   return (
-    <ul className="grid gap-5 lg:grid-cols-3">
+    <ul className="grid gap-6 lg:grid-cols-3 lg:gap-6">
       {items.map(({ c, org, motion }) => {
         const m = c.result;
         const countable = /^\D*\d+\D*$/.test(m.value);
         return (
           <li
             key={c.slug}
-            className="case-card-surface flex flex-col rounded-lg border border-border bg-surface p-5 lg:p-6"
+            className="glass-panel glass-panel-hover flex flex-col rounded-lg p-5 sm:p-6"
           >
-            <h3 className="text-label-mono text-ink-500">{org}</h3>
+            <h3 className="text-small font-semibold text-accent-600">{org}</h3>
             <p
-              className={`mt-4 font-mono text-metric font-semibold tabular-nums ${isMeasured(m) ? "text-success-700" : "text-ink-900"}`}
+              className={`mt-5 font-mono text-metric font-semibold tabular-nums ${isMeasured(m) ? "text-success-700" : "text-accent-600"}`}
             >
               {m.before && (
                 <span className="mb-1 block text-h3 font-medium text-ink-500">
@@ -45,14 +45,14 @@ export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
                 {countable ? <CountUp value={m.value} /> : m.value}
               </span>
             </p>
-            <p className="mt-2 text-body text-ink-900">{m.label}</p>
-            <p className="mt-2 font-mono text-label text-ink-500">
-              <span aria-hidden>* </span>
+            <p className="mt-3 text-body text-ink-900">{m.label}</p>
+            <p className="mt-3 font-mono text-label text-ink-500">
+              <span aria-hidden>- * </span>
               <span className="sr-only">Fuente: </span>
               {m.context}
             </p>
-            <div className="mt-auto pt-5">
-              <div className="rounded-md border border-border bg-surface-muted p-4">
+            <div className="mt-auto pt-6">
+              <div className="glass-well rounded-md p-4">
                 {motion === "lanes" && <LanesMotion />}
                 {motion === "batches" && <BatchesMotion />}
                 {motion === "converge" && <ConvergeMotion />}
@@ -91,7 +91,7 @@ function LanesMotion() {
       label: "Después",
       end: "65 %",
       cls: "im-lane-fast",
-      tone: "fill-success-700",
+      tone: "fill-emerald-500",
     },
   ];
   return (
@@ -170,7 +170,7 @@ function BatchesMotion() {
               width={W}
               height={4}
               rx={2}
-              className="im-trail im-batch fill-success-700"
+              className="im-trail im-batch fill-emerald-500"
               style={vars({ "--i": i })}
             />
           </g>
@@ -226,7 +226,7 @@ function ConvergeMotion() {
         cx={hub.x}
         cy={hub.y}
         r={18}
-        className="im-hub-ring fill-none stroke-success-700"
+        className="im-hub-ring fill-none stroke-emerald-500"
         strokeWidth={2}
       />
       <circle cx={hub.x} cy={hub.y} r={18} className="fill-success-700" />
@@ -234,7 +234,7 @@ function ConvergeMotion() {
         x={hub.x}
         y={hub.y + 4}
         textAnchor="middle"
-        className="fill-surface font-mono"
+        className="fill-on-accent font-mono"
         fontSize={12}
         fontWeight={600}
       >

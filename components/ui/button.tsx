@@ -9,10 +9,11 @@ const base =
   "active:scale-[0.98] motion-reduce:active:scale-100 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "rounded-md bg-accent-600 text-on-accent shadow-sm hover:bg-accent-700 hover:shadow-md",
+  primary:
+    "rounded-full bg-gradient-to-r from-accent-600 to-violet-600 text-on-accent shadow-[0_12px_26px_-10px_color-mix(in_oklab,var(--color-accent-600)_60%,transparent)] hover:brightness-110",
   secondary:
-    "rounded-md border border-border-strong bg-surface text-ink-900 hover:border-ink-900 hover:bg-surface-muted",
-  ghost: "rounded-md text-accent-600 hover:bg-accent-50",
+    "rounded-full border border-border-strong/55 bg-surface/75 text-ink-900 backdrop-blur-md shadow-sm hover:border-accent-600/60 hover:bg-surface",
+  ghost: "rounded-full text-accent-600 hover:bg-accent-50",
   link: "text-accent-600 underline underline-offset-4 hover:text-accent-700",
 };
 

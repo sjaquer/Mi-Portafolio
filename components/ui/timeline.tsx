@@ -22,25 +22,25 @@ export function Timeline({
         return (
           <li
             key={`${e.org}-${e.from}`}
-            className={`grid gap-2 md:grid-cols-12 md:gap-5 ${animatedRail ? "reveal" : ""}`}
+            className={`group grid gap-2 md:grid-cols-12 md:gap-5 ${animatedRail ? "reveal" : ""}`}
           >
             <p className="pt-px font-mono text-small text-ink-500 tabular-nums md:col-span-3 md:text-right">
               {formatRange(e.from, e.to)}
             </p>
-            <div className="relative flex flex-col gap-2 border-l border-border pb-7 pl-6 md:col-span-9">
+            <div className="relative flex flex-col gap-3 border-l border-border pb-7 pl-6 group-last:pb-0 md:col-span-9 md:pb-8">
               {animatedRail && (
                 <span
                   aria-hidden
-                  className="timeline-spine-fill w-0.5 pointer-events-none absolute top-0 bottom-0 -left-px bg-brand"
+                  className="timeline-spine-fill pointer-events-none absolute top-0 bottom-0 -left-px w-[2px] bg-brand"
                 />
               )}
               <span aria-hidden className="absolute top-1 left-0 size-3 -translate-x-1/2">
-                {current && (
-                  <span className="pulse-ring absolute inset-0 rounded-full border-2 border-accent-600" />
-                )}
+                {current && <span className="absolute -inset-1 rounded-full bg-accent-600/20" />}
                 <span
                   className={`absolute inset-0 rounded-full border-2 ${
-                    current ? "border-ink-900 bg-ink-900" : "border-border-strong bg-bg"
+                    current
+                      ? "border-accent-600 bg-accent-600"
+                      : "border-border-strong bg-bg"
                   }`}
                 />
               </span>
@@ -57,7 +57,7 @@ export function Timeline({
                     {e.focus.map((f) => (
                       <li
                         key={f}
-                        className="inline-flex items-center rounded-sm border border-border px-3 py-1 font-mono text-label text-ink-700"
+                        className="inline-flex items-center rounded-full border border-border/80 bg-surface/75 px-3 py-1 text-label font-medium text-ink-700"
                       >
                         {f}
                       </li>

@@ -1,6 +1,5 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
-import { MeasureRule } from "@/components/brand/measure-rule";
 import { PillarMotif } from "@/components/brand/pillar-motif";
 import { ChapterRail } from "@/components/sections/chapter-rail";
 import { CvButton } from "@/components/sections/cv-button";
@@ -19,7 +18,7 @@ import { formatDate } from "@/lib/format";
 import { jsonLdGraph, profilePageJsonLd } from "@/lib/jsonld";
 import { readingTime } from "@/lib/reading-time";
 
-// Home (v8.0 — newsletter técnico articulado por proyectos, 03-DESIGN.md §25).
+// Home (v9.0 — modo claro vivo, auroras detrás de vidrio real, tarjetas verticales, 03-DESIGN.md).
 
 // Impacto: 1 tarjeta = 1 proyecto; la cifra y su fuente salen del caso (content/casos).
 const impactSpec = [
@@ -55,17 +54,16 @@ export default function Home() {
 
       <ChapterRail chapters={chapters} />
 
-      {/* Hero (v8.0): limpio. Disponibilidad, H1, bajada de 2 líneas, CTAs y stack discreto. */}
+      {/* Hero (v9.0): modo claro vivo con aurora difusa, titular monumental y dock de vidrio. */}
       <section
         id="inicio"
         aria-labelledby="hero-title"
-        className="hero-stage hero-ambient relative flex min-h-[calc(100svh-var(--spacing-header)-0.75rem)] flex-col justify-center overflow-x-clip py-8 lg:py-9"
+        className="hero-stage aurora-hero relative flex min-h-[calc(100svh-var(--spacing-header)-1rem)] flex-col justify-center overflow-x-clip py-6 sm:py-8 lg:py-10"
       >
         <Container className="hero-compress flex flex-col justify-center">
-          <div className="py-4 lg:py-6">
-            <p className="hero-in mb-5 flex items-center gap-2 text-label-mono text-ink-500">
-              <span aria-hidden className="size-2 shrink-0 rounded-full bg-success-700" />
-              <span>{profile.availabilityShort}</span>
+          <div className="py-2 sm:py-4 lg:py-6">
+            <p className="hero-in mb-5 inline-flex items-center rounded-full border border-accent-600/20 bg-surface/75 px-4 py-2 text-small font-semibold text-accent-600 backdrop-blur-md">
+              Producto digital · Desarrollo web · Automatización
             </p>
 
             <h1 id="hero-title" className="hero-in max-w-[16ch] text-hero text-ink-900">
@@ -74,11 +72,9 @@ export default function Home() {
               <span className="hero-gradient-text">Construyo el producto.</span>
             </h1>
 
-            <MeasureRule draw className="mt-6 lg:mt-7" />
-
-            <div className="hero-in mt-6 grid gap-6 lg:mt-7 lg:grid-cols-12 lg:items-end">
+            <div className="hero-in mt-6 grid gap-5 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-6">
               <div className="lg:col-span-7">
-                <p className="max-w-prose text-lead text-ink-900">{profile.tagline}</p>
+                <p className="max-w-prose text-lead text-ink-700">{profile.tagline}</p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
@@ -95,64 +91,65 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-in mt-6 border-t border-border pt-4 lg:mt-7">
+            <div className="hero-in glass-panel mt-7 rounded-lg px-5 py-4 lg:mt-8">
               <HeroStack />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 01. Impacto: 1 tarjeta = 1 proyecto, fuente bajo la cifra y micro-animación antes/después. */}
+      {/* Impacto: tarjetas verticales en vidrio luminoso sobre aurora de color. */}
       {impactItems.length > 0 && (
-        <section
+        <Section
           id="resultados"
           aria-labelledby="resultados-title"
-          className="surface-inverse band-ambient py-8 lg:py-9"
+          className="aurora-section border-t border-border/60"
         >
-          <Container>
-            <p className="mb-3 text-label-mono text-cyan-600">01 / Impacto en producción</p>
-            <h2 id="resultados-title" className="text-h2 text-ink-900">
-              Resultados con base y periodo
-            </h2>
-            <MeasureRule className="mt-4 mb-6" />
-            <ImpactCards items={impactItems} />
-          </Container>
-        </section>
+          <SectionHeader
+            id="resultados-title"
+            label="Impacto en producción"
+            title="Resultados con base y periodo"
+            tone="cyan"
+          />
+          <ImpactCards items={impactItems} />
+        </Section>
       )}
 
-      {/* 02. Proyectos destacados (máx. 3): interfaz → arquitectura al pasar el mouse y un CTA
-          al artículo. Las tarjetas se apilan al bajar: sin overflow-hidden en ancestros (sticky). */}
+      {/* Proyectos destacados: grilla vertical de 3 columnas con captura y arquitectura. */}
       {featuredCases.length > 0 && (
-        <Section id="casos" aria-labelledby="casos-title">
+        <Section
+          id="casos"
+          aria-labelledby="casos-title"
+          className="aurora-section border-t border-border/60"
+        >
           <SectionHeader
             id="casos-title"
-            label="02 / Proyectos destacados"
+            label="Proyectos destacados"
             title="Proyectos con resultado"
             lead={
               <>
                 El problema real, las decisiones que tomé y lo que quedó en producción.
                 <span className="hover-only">
                   {" "}
-                  Pasa el cursor por una imagen para ver su arquitectura.
+                  Pasa el cursor por una tarjeta para ver su arquitectura.
                 </span>
               </>
             }
             tone="accent"
           />
 
-          <div className="flex flex-col gap-6 lg:gap-8">
-            {featuredCases.map((c, i) => (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredCases.map((c) => (
               <div
                 key={c.slug}
-                className="case-stack-card case-card-surface rounded-lg border border-border bg-surface p-5 shadow-sm lg:sticky lg:p-6"
-                style={{ top: `calc(var(--spacing-header) + ${2.5 + i * 1.5}rem)` }}
+                className="glass-panel glass-panel-hover flex flex-col rounded-lg p-4"
               >
-                <FeaturedCase c={c} index={i} total={featuredCases.length} />
+                <FeaturedCase c={c} />
               </div>
             ))}
           </div>
 
-          <div className="mt-7">
+          <div className="mt-8 flex justify-center sm:justify-start lg:mt-9">
             <Button
               href="/proyectos"
               variant="secondary"
@@ -166,16 +163,16 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 03. Trayectoria: rol, empresa, fechas, alcance y responsabilidades. Sin cifras (viven en Impacto). */}
+      {/* Trayectoria: rol, empresa, fechas, alcance y responsabilidades. Sin cifras duplicadas. */}
       <Section
         id="experiencia"
         aria-labelledby="experiencia-title"
-        className="border-t border-border"
+        className="border-t border-border/60"
       >
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
           <SectionHeader
             id="experiencia-title"
-            label="03 / Trayectoria"
+            label="Trayectoria"
             title="Dónde he trabajado"
             flush
           />
@@ -192,13 +189,17 @@ export default function Home() {
         <Timeline items={profile.experience.slice(0, 3)} compact animatedRail />
       </Section>
 
-      {/* 04. Notas: composición editorial asimétrica (1 protagonista + lista técnica). */}
+      {/* Notas: composición asimétrica en vidrio esmerilado con metadatos sans limpios. */}
       {notes.length > 0 && leadNote && (
-        <Section id="notas" aria-labelledby="notas-title" className="border-t border-border">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <Section
+          id="notas"
+          aria-labelledby="notas-title"
+          className="aurora-section border-t border-border/60"
+        >
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
             <SectionHeader
               id="notas-title"
-              label="04 / Notas"
+              label="Notas técnicas"
               title="Lo que estoy aprendiendo"
               tone="cyan"
               flush
@@ -214,9 +215,9 @@ export default function Home() {
             </Button>
           </div>
 
-          <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
-            <article className="group relative flex flex-col gap-4 lg:col-span-7">
-              <div className="media-reveal">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-7">
+            <article className="glass-panel glass-panel-hover group relative flex flex-col gap-4 rounded-lg p-5 lg:col-span-7">
+              <div className="media-reveal overflow-hidden rounded-md">
                 {leadNote.cover ? (
                   <MediaFrame
                     src={leadNote.cover}
@@ -228,12 +229,14 @@ export default function Home() {
                   <PillarMotif pillar={leadNote.pillar} />
                 )}
               </div>
-              <p className="text-label-mono text-ink-500 tabular-nums">
-                {pillarLabel[leadNote.pillar]} ·{" "}
-                <time dateTime={leadNote.date}>{formatDate(leadNote.date)}</time> ·{" "}
+              <p className="text-label font-medium text-ink-500 tabular-nums">
+                <span className="font-semibold text-cyan-600">{pillarLabel[leadNote.pillar]}</span>
+                {" · "}
+                <time dateTime={leadNote.date}>{formatDate(leadNote.date)}</time>
+                {" · "}
                 {readingTime(leadNote.slug, "notas")} min
               </p>
-              <h3 className="text-h2">
+              <h3 className="font-display text-h2 font-bold text-ink-900">
                 <Link
                   href={`/notas/${leadNote.slug}`}
                   data-cta={`post_card_${leadNote.slug}`}
@@ -257,11 +260,11 @@ export default function Home() {
             </article>
 
             {listNotes.length > 0 && (
-              <ol className="divide-y divide-border border-t border-border lg:col-span-5 lg:border-t-0">
+              <ol className="flex flex-col gap-4 lg:col-span-5">
                 {listNotes.map((n) => (
-                  <li key={n.slug} className="reveal py-5 first:pt-0 last:pb-0">
-                    <article className="group relative flex items-start gap-4">
-                      <div className="w-[6.5rem] shrink-0 sm:w-[7.5rem]">
+                  <li key={n.slug} className="reveal">
+                    <article className="glass-panel glass-panel-hover group relative flex items-start gap-4 rounded-lg p-4">
+                      <div className="w-[6.5rem] shrink-0 overflow-hidden rounded-sm sm:w-[7.5rem]">
                         {n.cover ? (
                           <MediaFrame src={n.cover} alt="" ratio="video" sizes="120px" />
                         ) : (
@@ -269,9 +272,13 @@ export default function Home() {
                         )}
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <p className="text-label-mono text-ink-500 tabular-nums">
-                          {pillarLabel[n.pillar]} ·{" "}
-                          <time dateTime={n.date}>{formatDate(n.date)}</time> ·{" "}
+                        <p className="text-label font-medium text-ink-500 tabular-nums">
+                          <span className="font-semibold text-cyan-600">
+                            {pillarLabel[n.pillar]}
+                          </span>
+                          {" · "}
+                          <time dateTime={n.date}>{formatDate(n.date)}</time>
+                          {" · "}
                           {readingTime(n.slug, "notas")} min
                         </p>
                         <h3 className="text-body font-semibold text-ink-900">
@@ -304,36 +311,34 @@ export default function Home() {
         </Section>
       )}
 
-      {/* Cierre: panel arquitectónico con la regla de medición (kit de firma §6.9). */}
-      <section aria-labelledby="cta-final" className="border-t border-border py-8 lg:py-9">
+      {/* Cierre: tarjeta de vidrio luminoso sobre aurora suave con CTA directo. */}
+      <section
+        aria-labelledby="cta-final"
+        className="aurora-section border-t border-border/60 py-9 lg:py-10"
+      >
         <Container>
-          <div className="reveal case-card-surface rounded-lg border border-border bg-surface p-6 lg:p-8">
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label-mono text-ink-500">
-              <span>Disponible desde enero 2027</span>
-              <span aria-hidden className="hidden text-border-strong sm:inline">
-                /
-              </span>
-              <span>Respuesta en 1–2 días hábiles</span>
+          <div className="reveal glass-panel rounded-lg p-6 sm:p-7 lg:p-8">
+            <p className="inline-flex items-center rounded-full border border-cyan-600/20 bg-surface/75 px-3 py-1 text-label font-semibold text-cyan-600 backdrop-blur-md">
+              Contacto directo · Respuesta en 1–2 días hábiles
             </p>
-            <MeasureRule className="mt-3" />
             <div className="mt-5 max-w-prose">
-              <h2 id="cta-final" className="text-h2">
+              <h2 id="cta-final" className="font-display text-h2 font-bold text-ink-900">
                 ¿Buscas a alguien que entienda el problema y construya la solución?
               </h2>
-              <p className="mt-4 text-lead">
-                Busco mi primer rol formal en análisis de producto o desarrollo de soluciones, desde
-                enero 2027. Si tu equipo necesita a alguien que baje un requerimiento complejo a un
-                flujo claro, construya la herramienta y mida si funciona, conversemos.
+              <p className="mt-4 text-lead text-ink-700">
+                Si tu equipo necesita a alguien que baje un requerimiento complejo a un flujo claro,
+                construya la herramienta y mida si funciona en producción, conversemos.
               </p>
             </div>
-            <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
-              <CvButton location="final" className="w-full sm:w-auto" />
+            <div className="mt-7 flex flex-col gap-3 border-t border-border/70 pt-6 sm:flex-row sm:justify-end">
+              <CvButton location="final" variant="secondary" className="w-full sm:w-auto" />
               <Button
                 href="/contacto"
-                variant="secondary"
+                variant="primary"
                 size="lg"
                 cta="final_contact"
                 className="w-full sm:w-auto"
+                icon={<IconArrowRight size={20} stroke={1.5} aria-hidden />}
               >
                 Escribirme
               </Button>

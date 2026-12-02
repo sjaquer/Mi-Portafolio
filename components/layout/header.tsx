@@ -37,9 +37,17 @@ export function Header() {
             </ul>
           </nav>
           <ThemeToggle />
-          <Button href="/cv" variant="secondary" size="sm" cta="header_cv" className="rounded-full">
-            CV
-          </Button>
+          <div className="hidden md:block">
+            <Button
+              href="/cv"
+              variant="secondary"
+              size="sm"
+              cta="header_cv"
+              className="rounded-full"
+            >
+              CV
+            </Button>
+          </div>
           <MobileMenu />
         </div>
       </div>

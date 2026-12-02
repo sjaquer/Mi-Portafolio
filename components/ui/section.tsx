@@ -23,11 +23,11 @@ export function Section({
 export type SectionTone = "neutral" | "accent" | "cyan" | "teal" | "amber";
 
 const toneClass: Record<SectionTone, string> = {
-  neutral: "text-ink-500",
-  accent: "text-accent-600",
-  cyan: "text-cyan-600",
-  teal: "text-chart-3-text",
-  amber: "text-chart-2-text",
+  neutral: "border-border bg-surface/75 text-ink-700",
+  accent: "border-accent-600/20 bg-accent-50/90 text-accent-600",
+  cyan: "border-cyan-600/20 bg-surface/75 text-cyan-600",
+  teal: "border-success-700/20 bg-surface/75 text-chart-3-text",
+  amber: "border-cyan-600/20 bg-surface/75 text-chart-2-text",
 };
 
 interface SectionHeaderProps {
@@ -38,11 +38,11 @@ interface SectionHeaderProps {
   id?: string;
   /** Sin margen inferior (cuando va en una fila con una acción al lado). */
   flush?: boolean;
-  /** Color de la etiqueta + punto guía. Las secciones clave (casos, notas) lo usan. */
+  /** Color del kicker editorial. */
   tone?: SectionTone;
 }
 
-/** Etiqueta mono + h2 + lead opcional (§19.2). */
+/** Kicker limpio en sans + h2 bold + lead opcional (v9.0). */
 export function SectionHeader({
   label,
   title,
@@ -53,11 +53,15 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className={`max-w-prose ${flush ? "" : "mb-7"}`}>
-      <p className={`mb-3 text-label-mono ${toneClass[tone]}`}>{label}</p>
-      <h2 id={id} className="text-h2">
+      <p
+        className={`mb-3 inline-flex items-center rounded-full border px-3 py-1 text-label font-semibold backdrop-blur-md ${toneClass[tone]}`}
+      >
+        {label}
+      </p>
+      <h2 id={id} className="text-h2 font-bold text-ink-900">
         {title}
       </h2>
-      {lead && <p className="mt-4 text-lead text-ink-700">{lead}</p>}
+      {lead && <p className="mt-3 text-lead text-ink-700">{lead}</p>}
     </header>
   );
 }

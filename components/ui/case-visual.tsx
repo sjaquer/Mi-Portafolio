@@ -1,12 +1,15 @@
 "use client";
 
+import { IconBrowser, IconHierarchy2 } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 
+type ViewMode = "auto" | "interface" | "architecture";
+
 /**
- * Panel visual de una tarjeta de proyecto (v8.0): interfaz real en reposo y arquitectura
- * al pasar el mouse por la tarjeta (CSS, `.case-card:hover` / `:focus-within`).
- * En pantallas táctiles no hay hover: un botón sobre el panel alterna las dos vistas.
- * Ambas vistas están siempre en el DOM (la imagen con `alt`, el diagrama con su etiqueta).
+ * Escenario visual limpio para tarjetas verticales de proyecto (v9.0):
+ * captura edge-to-edge en reposo con botón flotante en vidrio (`.glass-chip`) para
+ * alternar `Interfaz ↔ Arquitectura`. En escritorio el hover sobre `.case-card` revela
+ * suavemente el plano de arquitectura (250 ms).
  */
 export function CaseVisual({
   slug,
@@ -17,28 +20,44 @@ export function CaseVisual({
   ui: ReactNode;
   architecture: ReactNode;
 }) {
-  const [showArch, setShowArch] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("auto");
+  const isArchitecture = viewMode === "architecture";
+  const toggleView = () =>
+    setViewMode((cur) => (cur === "architecture" ? "interface" : "architecture"));
+
   return (
     <div
-      data-view={showArch ? "architecture" : "interface"}
-      className="case-visual relative aspect-square overflow-hidden rounded-lg border border-border bg-surface-muted sm:aspect-video"
+      data-view={isArchitecture ? "architecture" : "interface"}
+      data-pinned={viewMode === "auto" ? "false" : "true"}
+      className="case-visual relative aspect-[16/10] w-full overflow-hidden rounded-md border border-border/70 bg-surface-muted"
     >
       <div className="case-visual-ui absolute inset-0">{ui}</div>
       <div className="case-visual-arch absolute inset-0 bg-surface">{architecture}</div>
+
       <button
         type="button"
-        aria-pressed={showArch}
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={toggleView}
+        className="case-visual-tap absolute inset-0 cursor-pointer bg-transparent"
+      />
+
+      <button
+        type="button"
+        aria-pressed={isArchitecture}
         data-cta={`case_visual_${slug}`}
-        onClick={() => setShowArch((v) => !v)}
-        className="case-visual-toggle absolute inset-0 flex items-end justify-start p-3 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus"
+        onClick={toggleView}
+        className="glass-chip absolute top-3 right-3 z-10 inline-flex min-h-control-sm items-center gap-2 rounded-full px-3 text-label font-semibold text-ink-900 transition-colors duration-150 ease-standard before:absolute before:-inset-1 before:content-[''] hover:text-accent-600"
       >
-        <span className="sr-only">Ver arquitectura</span>
-        <span
-          aria-hidden
-          className="inline-flex min-h-control-sm items-center rounded-full border border-border bg-surface px-3 font-mono text-label text-ink-700 shadow-sm"
-        >
-          {showArch ? "Toca para ver la interfaz" : "Toca para ver la arquitectura"}
+        {isArchitecture ? (
+          <IconBrowser size={14} stroke={1.75} aria-hidden />
+        ) : (
+          <IconHierarchy2 size={14} stroke={1.75} aria-hidden />
+        )}
+        <span className="sr-only">
+          {isArchitecture ? "Mostrar interfaz del producto" : "Mostrar diagrama de arquitectura"}
         </span>
+        <span aria-hidden>{isArchitecture ? "Interfaz" : "Arquitectura"}</span>
       </button>
     </div>
   );

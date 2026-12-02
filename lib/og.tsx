@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 
-// Plantilla Open Graph (03-DESIGN.md §12.9.6 y §13.2 v7.0): 1200 × 630, Índigo Nocturno
-// con halo radial suave, barra superior Índigo → Cian, etiqueta mono cian + monograma claro,
-// titular Plus Jakarta Sans 600 y pie con la regla de medición (§6.1).
+// Plantilla Open Graph (v9.0): 1200 × 630, modo claro luminoso con aurora viva
+// cobalto/violeta/cian, tarjeta translúcida estilo vidrio con borde blanco especular,
+// cápsula sans limpia y Plus Jakarta Sans.
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -14,13 +14,16 @@ const font = (pkg: string, file: string) =>
   readFile(join(process.cwd(), "node_modules", pkg, "files", file));
 
 const C = {
-  noche: "#0C1124",
-  tintaClara: "#F8FAFC",
-  textoSec: "#CBD5EC",
-  bordeRegla: "#3B4A73",
-  indigo: "#818CF8",
-  indigoBase: "#4F46E5",
-  cian: "#22D3EE",
+  bg: "#F4F7FF",
+  ink: "#0B1120",
+  inkSecondary: "#334155",
+  cobalt: "#2563EB",
+  cobaltDark: "#1D4ED8",
+  violet: "#7C3AED",
+  cyan: "#06B6D4",
+  divider: "rgba(37, 99, 235, 0.16)",
+  pillBg: "rgba(37, 99, 235, 0.10)",
+  pillBorder: "rgba(37, 99, 235, 0.24)",
 };
 
 interface OgInput {
@@ -30,16 +33,15 @@ interface OgInput {
 }
 
 export async function renderOg({ label, title, description }: OgInput) {
-  const [jakarta400, jakarta600, mono500, monogram] = await Promise.all([
+  const [jakarta400, jakarta600, jakarta700, jakarta800, monogram] = await Promise.all([
     font("@fontsource/plus-jakarta-sans", "plus-jakarta-sans-latin-400-normal.woff"),
     font("@fontsource/plus-jakarta-sans", "plus-jakarta-sans-latin-600-normal.woff"),
-    font("@fontsource/ibm-plex-mono", "ibm-plex-mono-latin-500-normal.woff"),
-    readFile(join(process.cwd(), "public/brand/logo/monograma-negativo.svg")),
+    font("@fontsource/plus-jakarta-sans", "plus-jakarta-sans-latin-700-normal.woff"),
+    font("@fontsource/plus-jakarta-sans", "plus-jakarta-sans-latin-800-normal.woff"),
+    readFile(join(process.cwd(), "public/brand/logo/monograma.svg")),
   ]);
   const monogramSrc = `data:image/svg+xml;base64,${monogram.toString("base64")}`;
-
-  // Regla: marcas cada 8 u, una larga cada 5.
-  const ticks = Array.from({ length: 134 }, (_, i) => i);
+  const titleSize = title.length > 68 ? 44 : title.length > 48 ? 50 : 58;
 
   return new ImageResponse(
     <div
@@ -47,82 +49,99 @@ export async function renderOg({ label, title, description }: OgInput) {
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        backgroundColor: C.noche,
+        backgroundColor: C.bg,
         backgroundImage:
-          "radial-gradient(circle at 86% 14%, rgba(129, 140, 248, 0.22), transparent 52%), radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.16), transparent 48%)",
-        padding: "56px 64px",
+          "radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.30), transparent 52%), radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.25), transparent 52%), radial-gradient(circle at 52% 94%, rgba(6, 182, 212, 0.26), transparent 56%), radial-gradient(circle at 86% 78%, rgba(236, 72, 153, 0.12), transparent 46%)",
+        padding: 36,
         fontFamily: "Plus Jakarta Sans",
-        position: "relative",
       }}
     >
       <div
         style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 5,
-          backgroundImage: `linear-gradient(90deg, ${C.indigoBase} 0%, ${C.indigo} 48%, ${C.cian} 100%)`,
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          borderRadius: 28,
+          backgroundImage:
+            "linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72))",
+          border: "2px solid rgba(255, 255, 255, 0.96)",
+          boxShadow: "0 24px 60px -16px rgba(37, 99, 235, 0.22)",
+          padding: "48px 56px",
+          overflow: "hidden",
+          position: "relative",
         }}
-      />
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 5,
+            backgroundImage: `linear-gradient(90deg, ${C.cobalt} 0%, ${C.violet} 55%, ${C.cyan} 100%)`,
+          }}
+        />
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div
             style={{
-              width: 10,
-              height: 10,
+              display: "flex",
+              alignItems: "center",
+              backgroundColor: C.pillBg,
+              border: `1px solid ${C.pillBorder}`,
               borderRadius: 999,
-              backgroundColor: C.cian,
-            }}
-          />
-          <span
-            style={{
-              fontFamily: "IBM Plex Mono",
+              padding: "8px 20px",
               fontSize: 21,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              color: C.cian,
+              fontWeight: 600,
+              color: C.cobaltDark,
             }}
           >
             {label}
-          </span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={monogramSrc} width={52} height={52} alt="" />
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={monogramSrc} width={48} height={48} alt="" />
-      </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 980 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 980 }}>
+          <div
+            style={{
+              fontSize: titleSize,
+              fontWeight: 800,
+              lineHeight: 1.08,
+              letterSpacing: "-0.03em",
+              color: C.ink,
+            }}
+          >
+            {title}
+          </div>
+          {description && (
+            <div
+              style={{
+                fontSize: 24,
+                fontWeight: 400,
+                lineHeight: 1.45,
+                color: C.inkSecondary,
+              }}
+            >
+              {description}
+            </div>
+          )}
+        </div>
+
         <div
           style={{
-            fontSize: title.length > 60 ? 46 : 58,
-            fontWeight: 600,
-            lineHeight: 1.08,
-            letterSpacing: "-0.025em",
-            color: C.tintaClara,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderTop: `1px solid ${C.divider}`,
+            paddingTop: 22,
+            fontSize: 24,
           }}
         >
-          {title}
-        </div>
-        {description && (
-          <div style={{ fontSize: 25, lineHeight: 1.42, color: C.textoSec }}>{description}</div>
-        )}
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div style={{ display: "flex", alignItems: "flex-end", height: 14, gap: 6 }}>
-          {ticks.map((i) => (
-            <div
-              key={i}
-              style={{ width: 2, height: i % 5 === 0 ? 14 : 7, background: C.bordeRegla }}
-            />
-          ))}
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24 }}>
-          <span style={{ fontWeight: 600, color: C.tintaClara }}>{profile.name}</span>
-          <span style={{ fontFamily: "IBM Plex Mono", color: C.indigo }}>
+          <span style={{ fontWeight: 700, color: C.ink }}>{profile.name}</span>
+          <span style={{ fontWeight: 600, fontSize: 22, color: C.cobalt }}>
             {new URL(profile.siteUrl).host}
           </span>
         </div>
@@ -133,7 +152,8 @@ export async function renderOg({ label, title, description }: OgInput) {
       fonts: [
         { name: "Plus Jakarta Sans", data: jakarta400, weight: 400, style: "normal" },
         { name: "Plus Jakarta Sans", data: jakarta600, weight: 600, style: "normal" },
-        { name: "IBM Plex Mono", data: mono500, weight: 500, style: "normal" },
+        { name: "Plus Jakarta Sans", data: jakarta700, weight: 700, style: "normal" },
+        { name: "Plus Jakarta Sans", data: jakarta800, weight: 800, style: "normal" },
       ],
     },
   );
