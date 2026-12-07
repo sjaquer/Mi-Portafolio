@@ -156,9 +156,10 @@ const allCases: CaseStudy[] = [
     problem:
       "La bolsa laboral, el creador de CV y los formularios de feria vivían en plataformas de terceros, cada una con su usuario, credenciales separadas y datos imposibles de cruzar.",
     result: {
-      value: "3 → 1",
-      label: "plataformas de terceros reemplazadas por una propia",
-      context: "En producción y en uso desde oct. 2026 · base de la feria virtual del 22 oct",
+      value: "+600",
+      label: "estudiantes y egresados registrados en sus primeras 8 semanas",
+      context: "Conteo del sistema · 13 oct – 7 dic 2026 · cifra redondeada hacia abajo",
+      measured: false,
     },
     type: "web",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
@@ -178,7 +179,7 @@ const allCases: CaseStudy[] = [
       },
     },
     status: "produccion",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-07",
     institutional: true,
     links: [
       {
@@ -328,9 +329,11 @@ const allCases: CaseStudy[] = [
     problem:
       "Cada convocatoria recibida por correo o capturada de bolsas externas se copiaba campo por campo a mano, con riesgo de enlaces rotos, sueldos inventados o duplicados.",
     result: {
-      value: "24/7",
-      label: "ingesta y clasificación de ofertas con verificación estricta antes de publicar",
-      context: "De automatización sobre Reqlut a ingesta por API en Empleabilidad Wiener (2026)",
+      value: "+70",
+      label: "ofertas verificadas publicadas por el bot en la bolsa, sin digitarlas",
+      context:
+        "Conteo del sistema · 13 oct – 7 dic 2026 · más de un tercio de las ofertas del periodo",
+      measured: false,
     },
     type: "automatizacion",
     context: "Universidad Norbert Wiener · Dirección de Desarrollo Profesional y Alumni",
@@ -395,6 +398,7 @@ const allCases: CaseStudy[] = [
       value: "−30 %",
       label: "tareas administrativas manuales",
       context: "Estimado · Dearel, ago – nov 2025",
+      measured: false,
     },
     type: "automatizacion",
     context: "Proyecto Freelance · retail e e-commerce en Lima",
@@ -427,6 +431,7 @@ const allCases: CaseStudy[] = [
       value: "−35 %",
       label: "tiempo de procesamiento por pedido",
       context: "Estimado · 4 semanas antes vs. después de la implementación",
+      measured: false,
     },
     type: "automatizacion",
     context: "Big Jack Burgers · hamburguesería en Lima",
@@ -470,7 +475,8 @@ const allCases: CaseStudy[] = [
     result: {
       value: "Sin digitar",
       label: "los montos de los comprobantes se leen por OCR, no se escriben",
-      context: "Proyecto privado de préstamos, alquileres y cobranzas · 2025–2026",
+      context:
+        "Proyecto privado de préstamos, alquileres y cobranzas · 2025–2026 · unos 40 préstamos registrados a dic. 2026",
     },
     type: "automatizacion",
     context: "Proyecto privado · gestión de préstamos, alquileres y cobranzas",
@@ -499,9 +505,10 @@ const allCases: CaseStudy[] = [
     problem:
       "Lo que tenía la iglesia vivía en un Excel: no se sabía dónde estaba cada cosa, los préstamos se acordaban de palabra y los cambios no tenían autor.",
     result: {
-      value: "Sin papel",
-      label: "conteos por ubicación que ajustan el stock y dejan rastro de quién movió qué",
-      context: "En uso en la iglesia · versión 2.0 de nov. 2026", // TODO(Sebastián): artículos y cuentas activas, con fecha
+      value: "~400",
+      label: "artículos inventariados por ubicación, con rastro de quién movió qué",
+      context: "Conteo del sistema · dic. 2026 · en uso en la iglesia (versión 2.0 de nov. 2026)",
+      measured: false,
     },
     type: "web",
     context: "Proyecto Freelance · Iglesia Alianza CNC, Lima",

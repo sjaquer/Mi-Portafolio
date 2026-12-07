@@ -1,5 +1,3 @@
-{/* TODO(Sebastián): medir volumen semanal procesado tras estabilizar el flujo conectado a la API de Empleabilidad Wiener. */}
-
 ## Contexto
 
 Cada semana llegan decenas de convocatorias laborales para alumnos y egresados a través de dos vías distintas: mensajes en la bandeja institucional de correo y vacantes interesantes detectadas al navegar en bolsas externas como LinkedIn, Computrabajo o Bumeran. Al principio todo se publicaba en **Reqlut**, la bolsa de empleo anterior de la universidad; luego, con el lanzamiento del portal propio (**Empleabilidad Wiener**), el sistema evolucionó para hablar directo con nuestra API de ingesta.
@@ -74,6 +72,8 @@ El mismo repositorio (`reqluit_bt`) conserva la suite de pruebas (`pytest` sobre
 ## Resultado
 
 La captura y estructuración de convocatorias opera de forma autónoma sin transcripción manual campo por campo, y el bot sobrevivió a la transición completa de arquitectura —de automatizar formularios de un tercero con Playwright a alimentar directamente por API REST la nueva plataforma institucional con validación estricta de calidad.
+
+Desde que la bolsa salió a producción, el 13 de octubre de 2026, el bot publicó **más de 70 ofertas verificadas**: más de un tercio de todas las ofertas de esas ocho semanas, sin que nadie las digitara.
 
 ## Qué aprendí
 

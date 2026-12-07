@@ -1,5 +1,3 @@
-{/* TODO(Sebastián): sumar métricas acumuladas del primer trimestre de uso (usuarios registrados, empresas aprobadas y postulaciones) con base y periodo verificados. */}
-
 ## Contexto
 
 La Dirección de Desarrollo Profesional y Alumni ofrecía sus servicios de empleabilidad —bolsa laboral, creador de CV y formularios de feria— en tres plataformas de terceros que no conversaban entre sí. Un estudiante tenía que entrar a un sistema para armar su hoja de vida, salir a otro distinto para buscar vacantes y llenar un formulario aparte para participar en la feria. Para el equipo interno, entender qué carreras encontraban oportunidades, qué buscaban sin éxito o en qué paso abandonaban una postulación era prácticamente imposible sin cruzar archivos a mano.
@@ -122,6 +120,23 @@ La **Feria Virtual** —que había nacido meses antes como un sitio separado— 
 El panel del equipo concentra moderación de empresas, cola de ofertas observadas, acciones masivas con trazabilidad, boletines opcionales (máximo dos por semana, sin píxeles de rastreo y con baja en un clic) y siete vistas de análisis: oferta frente a demanda por carrera, búsquedas sin resultados, habilidades más solicitadas, embudo de postulación, respuesta de empresas y movimiento de feria.
 
 ## Resultado
+
+<Metric
+  value="+600"
+  label="estudiantes y egresados registrados en sus primeras 8 semanas"
+  context="Conteo del sistema · 13 oct – 7 dic 2026 · cifras redondeadas hacia abajo"
+  measured={false}
+/>
+
+En sus primeras ocho semanas, además de esos más de 600 estudiantes y egresados, la plataforma sumó:
+
+- **Más de 140 empresas aprobadas**, de unas 160 que pidieron registrarse.
+- **Más de 200 ofertas publicadas:** más de 120 cargadas por las empresas y más de 70 traídas por el [bot de convocatorias](/proyectos/reqlut-bot).
+- **Más de 250 postulaciones** hechas dentro de la plataforma, con el CV ya guardado.
+- **Más de 450 CV creados.** Uno de cada cuatro se armó importando un CV existente con ayuda de IA.
+- **Más de 200 inscripciones a la feria** de octubre y unas 60 postulaciones espontáneas a empresas.
+
+Las asesorías 1 a 1 se estrenaron en diciembre de 2026 y todavía no tienen volumen para reportar.
 
 Hoy la Universidad Norbert Wiener opera sobre una **única plataforma institucional propia** en producción ([empleabilidad.uwiener.edu.pe](https://empleabilidad.uwiener.edu.pe/)), estrenada en vivo durante la Feria Virtual de Empleabilidad de octubre de 2026. Más allá de unificar tres herramientas dispersas en un solo flujo para estudiantes, egresados y empresas, dejó resueltas la seguridad de datos sensibles, la operación continua por parte de TI y una base lista para escalar eventos y analítica sin depender de proveedores rígidos.
 

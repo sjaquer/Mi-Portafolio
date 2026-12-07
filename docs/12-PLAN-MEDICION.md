@@ -5,6 +5,33 @@ Las consultas se escribieron leyendo los esquemas de los repos locales (`Empleak
 
 ---
 
+## 0. Cifras cargadas (7 dic 2026)
+
+Datos que dio Sebastián, redondeados hacia abajo y publicados con autorización de la jefatura para mostrar órdenes de magnitud. Periodo del portal: 13 oct – 7 dic 2026 (8 semanas).
+
+| Proyecto | Dato | Se publica como | Nivel |
+|---|---|---|---|
+| Portal | 624 estudiantes y egresados | +600 | Verificable |
+| Portal | ~160 empresas registradas, 146 aprobadas | más de 140 aprobadas, de unas 160 | Verificable |
+| Portal | 129 ofertas de empresas + 74 del bot (supuesto: se suman) | más de 200 ofertas; más de 120 + más de 70 | Verificable |
+| Portal | 268 postulaciones | más de 250 | Verificable |
+| Portal | 461 CV, 121 importados con IA | más de 450; 1 de cada 4 con IA | Verificable |
+| Feria oct. 2026 | 200+ inscripciones, ~60 espontáneas | más de 200; unas 60 | Verificable |
+| Asesorías | 1 (recién lanzadas) | no se publica | — |
+| Difusión (piloto) | ~50 campañas, 23 087 correos | unas 50; más de 20 000 | Verificable |
+| Bot de convocatorias | 74 ofertas | +70; más de un tercio del periodo | Verificable |
+| Big Jack | +25 % ventas, mes previo vs. posterior a la carta | +25 % · Estimado | Estimado |
+| Big Jack | +15 % margen | sale de hoja de costos real (confirmado) | Verificable |
+| LogINV | ~400 artículos | ~400 | Verificable |
+| PrestaFacilito | ~40 préstamos | unos 40 | Verificable |
+
+**Por confirmar:**
+- Visitas al sitio (4 322, −16,6 %): falta el periodo. No se publica la variación negativa.
+- Ritmo del bot: «unas 3 por semana» no cuadra con 74 ofertas en 8 semanas (~9 por semana).
+- Difusión: confirmar si 23 087 es el total enviado o la campaña más grande.
+
+---
+
 ## 1. Tres niveles de evidencia (y cómo se ve cada uno en el sitio)
 
 | Nivel | Qué es | Cómo se escribe en `context` | Color |

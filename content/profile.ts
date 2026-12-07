@@ -90,10 +90,10 @@ export const profile = {
       to: null,
       location: "Lima",
       highlights: [
-        "Como único desarrollador del área, diseñé y construí Empleabilidad Wiener, que reemplazó tres plataformas de terceros por una propia: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración (Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright). En producción desde oct. 2026, con revisión de TI y QA.",
-        "Construyo el motor interno de difusión y datos del área (en desarrollo con salida prevista a inicios de 2027): carga controlada desde Azure Synapse DWH, segmentación, baja automática bajo Ley 29733 y envío por lotes que en piloto interno pasó de 1–2 horas manuales a 5–10 minutos.",
+        "Como único desarrollador del área, diseñé y construí Empleabilidad Wiener, que reemplazó tres plataformas de terceros por una propia: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración (Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright). En producción desde el 13 oct 2026 con revisión de TI y QA: en sus primeras 8 semanas sumó más de 600 estudiantes y egresados, más de 140 empresas aprobadas, más de 250 postulaciones y más de 450 CV creados.",
+        "Construyo el motor interno de difusión y datos del área (en desarrollo con salida prevista a inicios de 2027): carga controlada desde Azure Synapse DWH, segmentación, baja automática bajo Ley 29733 y envío por lotes que en piloto interno pasó de 1–2 horas manuales a 5–10 minutos; en ese piloto ya salieron unas 50 campañas y más de 20 000 correos.",
         "Desarrollé micrositios, landings y el portal público de formularios con padrón mínimo por DNI, asistencia con QR rotativo, cartas de presentación verificables y tableros para encuestas NPS y seguimiento de egresados.",
-        "Automaticé la ingesta de convocatorias laborales 24/7 con un pipeline de IA en capas (Python, Playwright, extensión Chrome, Ollama/Gemini y API REST con respaldo a convocatorias externas).",
+        "Automaticé la ingesta de convocatorias laborales 24/7 con un pipeline de IA en capas (Python, Playwright, extensión Chrome, Ollama/Gemini y API REST con respaldo a convocatorias externas), que desde oct. 2026 llevó más de 70 ofertas verificadas a la bolsa.",
       ],
       scope:
         "Único desarrollador del área: diseño y construyo sus herramientas digitales, desde el portal de empleabilidad (en producción) hasta el motor interno de difusión (rumbo a 2027), los formularios y la ingesta automatizada.",
@@ -116,6 +116,7 @@ export const profile = {
       location: "Lima",
       highlights: [
         "Diseñé e implementé el ecosistema de pedidos en tiempo real (carta digital interactiva, bot de WhatsApp con IA y panel ERP de cocina y despacho en Next.js y Firebase), con una reducción estimada del 35 % en el tiempo de procesamiento por orden.",
+        "Lancé la carta digital para mostrar y compartir el menú en redes y WhatsApp sin fricción: las ventas registradas del mes posterior superaron en cerca de 25 % a las del mes previo (estimado, sin aislar temporada ni promociones).",
         "Reestructuré la política de precios a partir de análisis de costos unitarios y datos de venta, elevando el margen mensual en 15 %.",
         "Gestioné indicadores de satisfacción y experiencia de comensales para optimizar los flujos operativos del producto digital.",
       ],
@@ -126,6 +127,7 @@ export const profile = {
         value: "−35 %",
         label: "tiempo de procesamiento por pedido",
         context: "Estimado · 4 semanas antes vs. después de la implementación",
+        measured: false,
       },
       stack: ["Next.js", "React", "Firebase"],
     },
@@ -137,8 +139,8 @@ export const profile = {
       location: "Lima · Remoto",
       highlights: [
         "Integré Shopify, CRM (Kommo) y Google Sheets mediante APIs REST y webhooks para retail (Dearel), con una reducción estimada del 30 % en tareas administrativas manuales.",
-        "Desarrollé LogINV, sistema de inventario para una iglesia: escaneo de códigos con el celular, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio.",
-        "Construí PrestaFacilito (gestión privada de préstamos, alquileres y cobranzas con interés atrasado sin recargos, lectura OCR local de comprobantes y respaldo automático en Drive) y tableros de BI para control de inventario y ventas.",
+        "Desarrollé LogINV, sistema de inventario para una iglesia: escaneo de códigos con el celular, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio; hoy guarda unos 400 artículos.",
+        "Construí PrestaFacilito (gestión privada de préstamos, alquileres y cobranzas con interés atrasado sin recargos, lectura OCR local de comprobantes y respaldo automático en Drive), que ya registra unos 40 préstamos, y tableros de BI para control de inventario y ventas.",
       ],
       scope:
         "Construyo integraciones y sistemas a medida para pequeños negocios: retail, inventario y cobranzas.",
@@ -147,6 +149,7 @@ export const profile = {
         value: "−30 %",
         label: "tareas administrativas manuales",
         context: "Estimado · retail e integraciones freelance, 2025",
+        measured: false,
       },
       stack: ["Next.js", "Shopify", "APIs REST", "Python", "Google Sheets", "Power BI"],
     },
@@ -292,7 +295,7 @@ export const profile = {
     },
     {
       q: "¿Qué resultados tiene?",
-      a: "Verificable: 3 plataformas de terceros reemplazadas por una propia en UWiener (en producción desde oct. 2026). En piloto interno: campañas de 8 000 correos que pasaron de 1–2 horas a 5–10 minutos (salida prevista inicios de 2027). Estimados, sin medición formal: −35 % de tiempo de procesamiento por pedido en Big Jack Burgers y −30 % de tareas manuales al integrar Shopify con un CRM en retail.",
+      a: "Verificable: 3 plataformas de terceros reemplazadas por una propia en UWiener, en producción desde el 13 oct 2026; en 8 semanas, más de 600 estudiantes y egresados registrados, más de 140 empresas aprobadas y más de 250 postulaciones (conteos del sistema, redondeados hacia abajo). En piloto interno: campañas de 8 000 correos que pasaron de 1–2 horas a 5–10 minutos (salida prevista inicios de 2027). Estimados, sin medición formal: −35 % de tiempo de procesamiento por pedido y cerca de +25 % en ventas del mes tras lanzar la carta digital en Big Jack Burgers y −30 % de tareas manuales al integrar Shopify con un CRM en retail.",
     },
     {
       q: "¿Para qué roles está disponible?",
