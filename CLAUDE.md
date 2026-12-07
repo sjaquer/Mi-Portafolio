@@ -1,6 +1,6 @@
 # CLAUDE.md — sjaquer-web
 
-Portafolio de Sebastián Jaque (Analista de Producto · Desarrollo web centrado en el usuario · Automatización de procesos). Next.js App Router + TypeScript + Tailwind v4 + MDX. Despliegue en Netlify / Vercel.
+Portafolio de Sebastián Jaque (Product Engineer · Automatización de procesos · Experiencia de usuario). Next.js App Router + TypeScript + Tailwind v4 + MDX. Despliegue en Netlify / Vercel.
 
 ## Lee antes de trabajar
 - `docs/02-PRD.md` — qué se construye y criterios de aceptación.
@@ -12,7 +12,7 @@ Portafolio de Sebastián Jaque (Analista de Producto · Desarrollo web centrado 
 
 ## Reglas
 1. **Fuente única:** todo dato del perfil (cargos, fechas, certificaciones, métricas) vive en `content/profile.ts` o en los MDX de `content/`. Nunca escribirlo a mano en componentes.
-2. **Honestidad y rol de Producto:** Posicionamiento orientado a **Analista de Producto / Product Engineer (Junior)**. Cargos tal como en el CV; certificaciones con nombre y emisor reales; ninguna métrica sin contexto (qué, cuánto, base, periodo). Cero jerga inflada de marketing.
+2. **Honestidad y rol de Producto:** Posicionamiento principal: **Product Engineer (Junior)** que simplifica procesos y crea apps de productividad, con foco en la experiencia de usuario; **Analista de Producto** y automatización/transformación digital como encaje secundario (decisión del 7 dic 2026, ver `docs/11-AUDITORIA-UX-RECLUTADOR.md`). Cargos tal como en el CV; certificaciones con nombre y emisor reales; ninguna métrica sin contexto (qué, cuánto, base, periodo). Cero jerga inflada de marketing.
 3. **Diseño:** solo tokens de `tokens.css` / `@theme`. Nada de colores, tamaños o espacios fuera de la escala. Un solo botón `primary` visible por pantalla. Vidrio técnico controlado (`.glass-surface`) permitido exclusivamente en superficies flotantes de navegación/chrome (header flotante, menú móvil, banner de consentimiento) con contraste AA y respaldo opaco; halos radiales suaves de luz ambiental en `oklab` permitidos en Hero/bandas clave junto a flujo cromático lento en el acento del H1 del Hero (respetando `prefers-reduced-motion` y `forced-colors`); sin neón ni WebGL.
 4. **Rendimiento:** Server Components por defecto; `"use client"` solo para interacción. Respetar el presupuesto (LCP < 2 s, JS home < 100 KB, CLS < 0,05).
 5. **Accesibilidad:** WCAG 2.2 AA; un `h1` por página; foco visible; área táctil ≥ 44 px; `alt` en imágenes.

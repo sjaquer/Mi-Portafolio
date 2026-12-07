@@ -9,7 +9,7 @@ import { profile } from "@/content/profile";
 import { mainNav } from "@/lib/nav";
 
 const socialButton =
-  "inline-flex size-control-sm items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600";
+  "relative inline-flex size-control-sm items-center justify-center rounded-md before:absolute before:-inset-1 before:content-[''] border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600";
 
 /** Header flotante con vidrio técnico controlado (v6.0): cápsula centrada sobre el contenido. */
 export function Header() {

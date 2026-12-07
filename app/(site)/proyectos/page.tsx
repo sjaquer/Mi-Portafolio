@@ -31,7 +31,7 @@ export default function ProyectosPage() {
         <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small">
           {(
             [
-              [cases.length, "casos con resultado"],
+              [cases.length, "casos de estudio"],
               [gallery.length, "sitios y herramientas"],
               [lab.length, "proyectos de práctica"],
             ] as const

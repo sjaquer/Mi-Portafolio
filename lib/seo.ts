@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 
-export const homeTitle = `${profile.name} — Analista de Producto, desarrollo web y automatización | Lima`;
+export const homeTitle = `${profile.name} — Product Engineer junior: automatización y experiencia de usuario | Lima`;
 export const homeDescription =
-  "Analista de Producto y desarrollador orientado a producto en Lima: Next.js, automatización de procesos con Python e integración de APIs. Soluciones en producción y de negocio. Disponible desde enero 2027.";
+  "Product Engineer junior en Lima: apps internas, automatización de procesos con Python e integraciones con APIs, pensadas para quien las usa. Proyectos en producción con base de negocio. Abierto a roles junior en Lima o remoto.";
 
 /** Metadata por defecto del layout raíz (04-TECH-SEO-MEDICION.md §2.1). */
 export const defaultMetadata: Metadata = {

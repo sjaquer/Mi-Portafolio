@@ -63,7 +63,7 @@ export default function Home() {
         <Container className="hero-compress flex flex-col justify-center">
           <div className="py-2 sm:py-4 lg:py-6">
             <p className="hero-in mb-4 text-small font-semibold text-accent-600">
-              Producto digital · Desarrollo web · Automatización
+              Product Engineer · Automatización · Experiencia de usuario
             </p>
 
             <h1 id="hero-title" className="hero-in max-w-[16ch] text-hero text-ink-900">
@@ -75,6 +75,14 @@ export default function Home() {
             <div className="hero-in mt-6 grid gap-5 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-6">
               <div className="lg:col-span-7">
                 <p className="max-w-prose text-lead text-ink-700">{profile.tagline}</p>
+                {/* Quién y en qué etapa (11-AUDITORIA §3.1): el reclutador lo decide en la primera pantalla. */}
+                <div className="mt-5 flex max-w-prose flex-col gap-1 text-small text-ink-500">
+                  <p className="inline-flex items-center gap-2 font-semibold text-ink-900">
+                    <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent-600" />
+                    {profile.availability}
+                  </p>
+                  <p>{profile.summaryShort}</p>
+                </div>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
@@ -98,13 +106,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Impacto medido */}
+      {/* Resultados: cada cifra con su fuente y método (estimado, piloto o verificable). */}
       {impactItems.length > 0 && (
         <Section id="resultados" aria-labelledby="resultados-title" className="border-t border-border">
           <SectionHeader
             id="resultados-title"
             label="Impacto"
-            title="Impacto medido"
+            title="Resultados, con su método"
             tone="accent"
           />
           <ImpactCards items={impactItems} />
@@ -117,7 +125,7 @@ export default function Home() {
           <SectionHeader
             id="casos-title"
             label="Proyectos destacados"
-            title="Proyectos con resultado"
+            title="Lo que construí y por qué"
             lead={
               <>
                 El problema real, las decisiones que tomé y lo que quedó en producción.
@@ -158,7 +166,13 @@ export default function Home() {
       {/* Trayectoria: rol, empresa, fechas, alcance y responsabilidades. Sin cifras duplicadas. */}
       <Section id="experiencia" aria-labelledby="experiencia-title" className="border-t border-border">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
-          <SectionHeader id="experiencia-title" label="Trayectoria" title="Experiencia" flush />
+          <SectionHeader
+            id="experiencia-title"
+            label="Experiencia"
+            title="Trayectoria"
+            tone="accent"
+            flush
+          />
           <Button
             href="/cv"
             variant="secondary"

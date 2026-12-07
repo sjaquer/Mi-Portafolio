@@ -14,7 +14,7 @@ export interface ImpactCard {
 }
 
 /**
- * Impacto en producción (v8.1): una tarjeta por proyecto en vidrio corporativo, fuente `- * `
+ * Impacto en producción (v8.1): una tarjeta por proyecto en vidrio corporativo, fuente y método
  * bajo la cifra y micro-animación antes/después en un contenedor `.glass-well`.
  * Sin JS propio: las animaciones son CSS y con movimiento reducido quedan en el estado final.
  */
@@ -53,7 +53,6 @@ export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
             </p>
             <p className="mt-3 text-body text-ink-900">{m.label}</p>
             <p className="mt-3 font-mono text-label text-ink-500">
-              <span aria-hidden>- * </span>
               <span className="sr-only">Fuente: </span>
               {m.context}
             </p>

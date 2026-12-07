@@ -1,14 +1,17 @@
-/** Navegación principal (02-PRD.md §7, v8.0): mínima, centrada en la home. `cta` alimenta data-cta. */
+/**
+ * Navegación principal (11-AUDITORIA §4): páginas reales, no anclas de la home, para que
+ * funcione igual desde cualquier ruta. Las secciones de la home las recorre el riel de capítulos.
+ * `cta` alimenta data-cta.
+ */
 export const mainNav = [
-  { href: "/#resultados", label: "Impacto", cta: "impacto" },
   { href: "/proyectos", label: "Proyectos", cta: "proyectos" },
-  { href: "/cv", label: "Trayectoria", cta: "trayectoria" },
   { href: "/notas", label: "Notas", cta: "notas" },
+  { href: "/sobre-mi", label: "Sobre mí", cta: "sobre-mi" },
+  { href: "/cv", label: "CV", cta: "cv" },
 ] as const;
 
-/** Pie de página: el mapa completo del sitio (incluye lo que salió del header). */
+/** Pie de página: el mapa completo del sitio. */
 export const footerNav = [
   ...mainNav,
-  { href: "/sobre-mi", label: "Sobre mí", cta: "sobre-mi" },
   { href: "/contacto", label: "Contacto", cta: "contacto" },
 ] as const;

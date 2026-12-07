@@ -2,7 +2,7 @@
 
 ## Contexto
 
-Cada semana llegan decenas de convocatorias laborales para alumnos y egresados a través de dos vías distintas: mensajes en la bandeja institucional de correo y vacantes interesantes detectadas al navegar en bolsas externas como LinkedIn, Computrabajo o Bumeran. Al principio todo se publicaba en **Reqlut**, la bolsa de empleo anterior de la universidad; luego, con el lanzamiento del portal propio (**Empleabilidad Wiener**), el sistema evolucionó para hablar directo con nuestra API de ingesta (`reqluit_bt`).
+Cada semana llegan decenas de convocatorias laborales para alumnos y egresados a través de dos vías distintas: mensajes en la bandeja institucional de correo y vacantes interesantes detectadas al navegar en bolsas externas como LinkedIn, Computrabajo o Bumeran. Al principio todo se publicaba en **Reqlut**, la bolsa de empleo anterior de la universidad; luego, con el lanzamiento del portal propio (**Empleabilidad Wiener**), el sistema evolucionó para hablar directo con nuestra API de ingesta.
 
 El trabajo repetitivo no era difícil, pero sí agotador y propenso a descuidos: abrir cada enlace, resolver redirecciones, rescatar texto escondido dentro de afiches o imágenes, elegir facultad y carrera equivalentes y copiar todo campo por campo en un formulario web.
 
@@ -25,10 +25,10 @@ Diseñé el robot como una línea de ensamblaje autónoma con **controles estric
 
 <Callout title="Decisión: de Playwright poster a ingesta por API y extensión de Chrome" variant="info">
   Mientras la universidad usó Reqlut, `poster_bot.py` automatizaba la publicación manteniendo sesión
-  en navegador. Al lanzar la plataforma propia (`Empleabilidad Wiener`), evolucioné el flujo
-  (`feat/api-migration`): mantuve la captura por correo IMAP + Playwright Stealth y sumé una
+  en navegador. Al lanzar la plataforma propia (`Empleabilidad Wiener`), evolucioné el flujo:
+  mantuve la captura por correo IMAP + Playwright Stealth y sumé una
   **extensión de Chrome** que envía vacantes a una bandeja en **Google Sheets** para alimentar un
-  cliente REST tipado (`POST /api/v1/jobs/ingest`) con monitor en vivo en consola.
+  cliente REST tipado hacia la API de ingesta del portal, con monitor en vivo en consola.
 </Callout>
 
 ## Qué podía salir mal después

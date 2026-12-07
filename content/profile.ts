@@ -50,16 +50,16 @@ export const profile = {
   name: "Sebastián Jaque",
   fullName: "Sebastián Emiliano Jaque Reátegui",
   handle: "sjaquer",
-  role: "Analista de Producto · Desarrollo Web · Automatización de Procesos",
+  role: "Product Engineer · Automatización de procesos · Experiencia de usuario",
   tagline:
-    "Diseño plataformas web y automatizaciones pensadas para usarse sin fricción — desde definir el flujo operativo hasta medir el resultado en producción.",
+    "Construyo apps y automatizaciones que le quitan trabajo manual a los equipos. Empiezo por entender a quien las va a usar y termino comprobando si de verdad le ahorran tiempo.",
   summary:
-    "Estudiante de último ciclo de Administración y Negocios Internacionales con perfil técnico (Next.js, Python, PostgreSQL, APIs). Especializado en análisis de producto, descubrimiento y diseño de flujos de usuario, y construcción de soluciones digitales que optimizan la operación de negocio y reducen tiempos de ciclo. Actualmente desarrollo herramientas internas en la Universidad Norbert Wiener.",
+    "Product Engineer junior con formación en negocios: estudiante de último ciclo de Administración y Negocios Internacionales. Construyo de punta a punta (Next.js, Python, PostgreSQL, APIs) herramientas internas, automatizaciones e integraciones que simplifican procesos y mejoran la productividad, con foco en la experiencia de quien las usa. Hoy soy el único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener.",
   /** Versión de 2–3 líneas del resumen para la primera pantalla en el celular (hero). */
   summaryShort:
-    "Último ciclo de Administración y Negocios Internacionales. Hoy desarrollo herramientas internas en la Universidad Norbert Wiener.",
+    "Último ciclo de Administración y Negocios Internacionales. Hoy, único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener.",
   location: "Lima, Perú",
-  availability: "Disponible para roles junior en Lima o remoto",
+  availability: "Abierto a roles junior · Lima o remoto",
   /** Antetítulo secundario (uso en textos planos). */
   availabilityShort: "Lima, Perú (Remoto)",
 
@@ -85,18 +85,18 @@ export const profile = {
   experience: [
     {
       org: "Universidad Privada Norbert Wiener",
-      title: "Practicante Pre Profesional — Dirección de Empleabilidad y Alumni",
+      title: "Practicante Pre Profesional — Dirección de Desarrollo Profesional y Alumni",
       from: "2026-06",
       to: null,
       location: "Lima",
       highlights: [
-        "Lideré el producto, arquitectura y desarrollo completo de Empleabilidad Wiener (bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel admin en Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright), unificando tres plataformas de terceros en una propia. En producción desde oct. 2026.",
+        "Como único desarrollador del área, diseñé y construí Empleabilidad Wiener, que reemplazó tres plataformas de terceros por una propia: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración (Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright). En producción desde oct. 2026, con revisión de TI y QA.",
         "Construyo el motor interno de difusión y datos del área (en desarrollo con salida prevista a inicios de 2027): carga controlada desde Azure Synapse DWH, segmentación, baja automática bajo Ley 29733 y envío por lotes que en piloto interno pasó de 1–2 horas manuales a 5–10 minutos.",
         "Desarrollé micrositios, landings y el portal público de formularios con padrón mínimo por DNI, asistencia con QR rotativo, cartas de presentación verificables y tableros para encuestas NPS y seguimiento de egresados.",
         "Automaticé la ingesta de convocatorias laborales 24/7 con un pipeline de IA en capas (Python, Playwright, extensión Chrome, Ollama/Gemini y API REST con respaldo a convocatorias externas).",
       ],
       scope:
-        "Lidero el producto y el desarrollo de las herramientas digitales del área: portal de empleabilidad (en producción), motor interno de difusión (rumbo a 2027), formularios e ingesta automatizada.",
+        "Único desarrollador del área: diseño y construyo sus herramientas digitales, desde el portal de empleabilidad (en producción) hasta el motor interno de difusión (rumbo a 2027), los formularios y la ingesta automatizada.",
       focus: ["Arquitectura full-stack", "QA automatizado", "Producto interno"],
       metric: {
         value: "5–10 min",
@@ -110,17 +110,17 @@ export const profile = {
     },
     {
       org: "Big Jack Burgers",
-      title: "Operaciones y Sistemas",
+      title: "Operaciones, Sistemas y Marketing",
       from: "2025-11",
       to: "2026-09",
       location: "Lima",
       highlights: [
-        "Diseñé e implementé el ecosistema de pedidos en tiempo real (carta digital interactiva, bot de WhatsApp con IA y panel ERP de cocina y despacho en Next.js y Firebase), reduciendo en 35% el tiempo de procesamiento por orden.",
-        "Reestructuré la política de precios a partir de análisis de costos unitarios y datos de venta, elevando el margen mensual en 15%.",
+        "Diseñé e implementé el ecosistema de pedidos en tiempo real (carta digital interactiva, bot de WhatsApp con IA y panel ERP de cocina y despacho en Next.js y Firebase), con una reducción estimada del 35 % en el tiempo de procesamiento por orden.",
+        "Reestructuré la política de precios a partir de análisis de costos unitarios y datos de venta, elevando el margen mensual en 15 %.",
         "Gestioné indicadores de satisfacción y experiencia de comensales para optimizar los flujos operativos del producto digital.",
       ],
       scope:
-        "Diseñé y operé el sistema de pedidos del local —carta digital, bot de WhatsApp y panel de cocina— y revisé la política de precios con datos de costo y venta.",
+        "Rol todoterreno en operaciones, sistemas y marketing: diseñé y operé el sistema de pedidos del local —carta digital, bot de WhatsApp y panel de cocina— y revisé la política de precios con datos de costo y venta.",
       focus: ["Sistemas en tiempo real", "Operación de restaurante", "Análisis de costos"],
       metric: {
         value: "−35 %",
@@ -136,7 +136,7 @@ export const profile = {
       to: null,
       location: "Lima · Remoto",
       highlights: [
-        "Integré Shopify, CRM (Kommo) y Google Sheets mediante APIs REST y webhooks para retail (Dearel), reduciendo las tareas administrativas manuales en 30%.",
+        "Integré Shopify, CRM (Kommo) y Google Sheets mediante APIs REST y webhooks para retail (Dearel), con una reducción estimada del 30 % en tareas administrativas manuales.",
         "Desarrollé LogINV, sistema de inventario para una iglesia: escaneo de códigos con el celular, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio.",
         "Construí PrestaFacilito (gestión privada de préstamos, alquileres y cobranzas con interés atrasado sin recargos, lectura OCR local de comprobantes y respaldo automático en Drive) y tableros de BI para control de inventario y ventas.",
       ],
@@ -157,7 +157,7 @@ export const profile = {
       to: "2025-08",
       location: "Lima",
       highlights: [
-        "Ejecuté estrategias de SEO técnico, semántico y arquitectura de contenidos que incrementaron los leads orgánicos en 40%.",
+        "Ejecuté estrategias de SEO técnico, semántico y arquitectura de contenidos que incrementaron los leads orgánicos en 40 %.",
         "Medí y reporté rendimiento y embudos de usuario con Google Analytics. Reconocido como Colaborador del Mes tres meses consecutivos.",
       ],
       scope:
@@ -248,23 +248,24 @@ export const profile = {
 
   /** Cargos objetivo respaldados por proyectos reales. */
   targetRoles: [
-    "Analista de producto",
     "Product Engineer junior",
-    "Desarrollador de soluciones de negocio",
     "Analista de automatización de procesos",
-    "Desarrollador web junior",
+    "Analista de transformación digital / mejora de procesos",
+    "Desarrollador full-stack junior",
+    "Analista de producto junior",
   ],
 
   /**
    * Búsquedas que debe responder el sitio (SEO, GEO y asistentes de IA).
    */
   keywords: [
+    "product engineer junior Lima",
+    "analista de automatización de procesos",
+    "analista de transformación digital",
     "analista de producto Lima",
     "product analyst junior Peru",
-    "product engineer junior Lima",
     "desarrollador de soluciones de negocio",
-    "analista de automatización de procesos",
-    "desarrollador web junior Lima",
+    "desarrollador full-stack junior Lima",
     "desarrollador Next.js Perú",
     "automatización de procesos",
     "integración de APIs",
@@ -283,19 +284,19 @@ export const profile = {
   faq: [
     {
       q: "¿Quién es Sebastián Jaque?",
-      a: "Analista de producto y desarrollador de soluciones en Lima, Perú. Estudiante de último ciclo de Administración y Negocios Internacionales (egreso dic. 2026). Une comprensión de negocio, diseño de flujos y desarrollo técnico: construye con Next.js, automatiza con Python y conecta plataformas con APIs.",
+      a: "Product Engineer junior en Lima, Perú. Estudiante de último ciclo de Administración y Negocios Internacionales (egreso dic. 2026). Construye de punta a punta apps y automatizaciones que simplifican procesos y ahorran trabajo manual: entiende el flujo y a quien lo usa, lo construye con Next.js y Python, conecta plataformas con APIs y mide el resultado.",
     },
     {
       q: "¿Qué productos en producción ha construido?",
       a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV con IA, asesorías 1 a 1 y feria virtual; además del ecosistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
     },
     {
-      q: "¿Qué resultados medidos tiene?",
-      a: "−35 % de tiempo de procesamiento por pedido en Big Jack Burgers, −30 % en tareas manuales integrando Shopify con CRM en retail, 3 plataformas reemplazadas por una propia en UWiener, y campañas de 8 000 correos de 1–2 horas a 5–10 minutos en piloto interno (en desarrollo, salida prevista inicios 2027).",
+      q: "¿Qué resultados tiene?",
+      a: "Verificable: 3 plataformas de terceros reemplazadas por una propia en UWiener (en producción desde oct. 2026). En piloto interno: campañas de 8 000 correos que pasaron de 1–2 horas a 5–10 minutos (salida prevista inicios de 2027). Estimados, sin medición formal: −35 % de tiempo de procesamiento por pedido en Big Jack Burgers y −30 % de tareas manuales al integrar Shopify con un CRM en retail.",
     },
     {
       q: "¿Para qué roles está disponible?",
-      a: "Roles junior de Analista de Producto, Product Engineer, desarrollo de soluciones de negocio, desarrollo web y automatización de procesos, en Lima o remoto.",
+      a: "Roles junior de Product Engineer, automatización de procesos, transformación digital, desarrollo full-stack y análisis de producto, en Lima o remoto.",
     },
     {
       q: "¿Con qué tecnologías trabaja?",
@@ -311,7 +312,7 @@ export const profile = {
     whatsapp: "51946978919",
   },
 
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-07",
 } as const;
 
 export type Profile = typeof profile;

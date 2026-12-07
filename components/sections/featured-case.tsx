@@ -59,7 +59,7 @@ export function FeaturedCase({ c }: { c: Featured }) {
               icon={<IconArrowRight size={18} stroke={1.5} aria-hidden />}
             >
               <span>
-                Leer artículo completo
+                Ver el caso
                 <span className="sr-only">: {name}</span>
               </span>
             </Button>

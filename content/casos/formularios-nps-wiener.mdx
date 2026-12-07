@@ -20,7 +20,7 @@ Separé la captura pública en tres responsabilidades claras: **verificar quién
 
 <Callout title="Decisión: validar DNI contra un padrón mínimo propio, no exponer la API de TI">
   En lugar de conectar el micrositio público directamente contra servicios internos de la
-  universidad, la plataforma de Difusión publica un padrón mínimo (`padron_alumnos`) en Neon
+  universidad, la plataforma de Difusión publica un padrón mínimo en Neon
   exclusivamente con los campos estrictamente necesarios para validar si un documento corresponde a
   un alumno o egresado activo. Si mañana cambia la API interna de TI, los formularios públicos
   siguen validando sin interrupción y sin exponer credenciales internas.
@@ -37,10 +37,10 @@ Separé la captura pública en tres responsabilidades claras: **verificar quién
 
 Al ampliar el micrositio desde encuestas NPS hacia asistencia presencial, inscripciones, cartas de presentación y registro rápido de empresas, surgieron cuatro límites reales de arquitectura y operación:
 
-- **Chocar contra el techo de 12 Serverless Functions en Vercel Hobby:** al agregar nuevos módulos (validación de DNI, eventos con cupo, asistencia, cartas de presentación, verificación pública y recepción de vacantes) habría sido muy fácil superar las 12 funciones permitidas del plan. Consolidé el backend en **6 endpoints bien agrupados** (separando consultas ligeras como `/api/validate-dni` o `/api/verificar` de un router unificado de escritura `/api/enviar`), evitando crear una función por formulario.
-- **Préstamo de enlaces de asistencia sin estar presente en el evento:** en charlas o talleres, un alumno inscrito suele reenviar el enlace del formulario de asistencia a un compañero por WhatsApp. Implementé **asistencia con QR rotativo** (`asistencia_secreto`), exigiendo el código vigente proyectado durante el evento e integrando cupo máximo con paso automático a **lista de espera** por combinación única de evento y DNI.
-- **Falsificación de cartas de presentación o sobreexposición de datos al verificar:** al habilitar el formulario de solicitud de cartas de presentación, cualquier empresa debía poder comprobar si una carta era auténtica sin ver datos privados de otros estudiantes. Agregué un endpoint público `GET /api/verificar?codigo=` protegido por límite de 30 consultas por minuto por IP que valida únicamente la autenticidad de la carta contra `cartas_verificacion`.
-- **Acumulación innecesaria de datos personales en la nube pública:** dejar respuestas históricas indefinidamente en una base serverless intermedia multiplica riesgos bajo la Ley 29733. Por diseño, las respuestas procesadas e importadas por el sistema interno se marcan con `importado_en` y el propio micrositio **purga automáticamente los registros importados a los 7 días**, manteniendo los datos maestros únicamente dentro de la plataforma interna.
+- **Chocar contra el techo de 12 Serverless Functions en Vercel Hobby:** al agregar nuevos módulos (validación de DNI, eventos con cupo, asistencia, cartas de presentación, verificación pública y recepción de vacantes) habría sido muy fácil superar las 12 funciones permitidas del plan. Consolidé el backend en **6 endpoints bien agrupados** (consultas ligeras por un lado y un único punto de escritura por otro), evitando crear una función por formulario.
+- **Préstamo de enlaces de asistencia sin estar presente en el evento:** en charlas o talleres, un alumno inscrito suele reenviar el enlace del formulario de asistencia a un compañero por WhatsApp. Implementé **asistencia con QR rotativo**, exigiendo el código vigente proyectado durante el evento e integrando cupo máximo con paso automático a **lista de espera** por combinación única de evento y DNI.
+- **Falsificación de cartas de presentación o sobreexposición de datos al verificar:** al habilitar el formulario de solicitud de cartas de presentación, cualquier empresa debía poder comprobar si una carta era auténtica sin ver datos privados de otros estudiantes. Agregué una verificación pública por código, con límite de consultas por minuto, que confirma únicamente si la carta es auténtica.
+- **Acumulación innecesaria de datos personales en la nube pública:** dejar respuestas históricas indefinidamente en una base serverless intermedia multiplica riesgos bajo la Ley 29733. Por diseño, las respuestas que ya importó el sistema interno quedan marcadas y el propio micrositio **purga automáticamente los registros importados a los 7 días**, manteniendo los datos maestros únicamente dentro de la plataforma interna.
 
 ## Solución
 

@@ -1,6 +1,6 @@
 # sjaquer-web
 
-Portafolio de **Sebastián Jaque** — Analista de Producto · Desarrollo Web · Automatización de Procesos.
+Portafolio de **Sebastián Jaque** — Product Engineer · Automatización de procesos · Experiencia de usuario.
 Sitio en `sjaquer.is-a.dev`. Next.js 16.4 (App Router) + React 19.3 + TypeScript + Tailwind CSS 4 + MDX, desplegado en Vercel.
 
 ## Empezar

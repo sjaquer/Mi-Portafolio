@@ -430,7 +430,7 @@ const allCases: CaseStudy[] = [
     },
     type: "automatizacion",
     context: "Big Jack Burgers · hamburguesería en Lima",
-    role: "Operaciones y Marketing · único programador del sistema",
+    role: "Operaciones, sistemas y marketing · único programador del sistema",
     duration: "nov 2025 – sep 2026",
     year: 2025,
     stack: ["Next.js", "Firebase", "Webhooks", "Ollama / Gemini"],

@@ -3,6 +3,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import { CvButton } from "@/components/sections/cv-button";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { jsonLdGraph, profilePageJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -10,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Sobre mí",
   description:
-    "Estudiante de Administración y Negocios Internacionales que construye herramientas web y automatizaciones para negocio, y mide si funcionan.",
+    "Product Engineer junior con formación en negocios: construyo apps y automatizaciones que simplifican procesos, pensadas para quien las usa, y mido si funcionan.",
   path: "/sobre-mi",
 });
 
@@ -49,27 +50,43 @@ export default function SobreMiPage() {
         }}
       />
       <Section tight className="hero-ambient">
-        <div className="max-w-prose">
-          <p className="mb-3 text-label-mono text-accent-600">Sobre mí</p>
-          <h1 className="text-h1">De Administración al código</h1>
-          <div className="mt-6 flex flex-col gap-4">
-            <p className="text-lead text-ink-900">
-              Estudio Administración y Negocios Internacionales en la Universidad Norbert Wiener y
-              egreso en diciembre de 2026. En el camino descubrí que lo que más me gusta es
-              convertir un proceso manual en una herramienta que funcione sola.
-            </p>
-            <p>
-              Como freelance, desarrollé integraciones para retail conectando Shopify, el CRM y
-              Google Sheets para eliminar la digitación manual de pedidos, además de plataformas de
-              gestión de inventarios (LogINV) y cobranzas (PrestaFacilito). En Big Jack Burgers
-              construí, como único programador, el sistema de pedidos y cocina en tiempo real. Hoy,
-              en la Dirección de Desarrollo Profesional y Alumni de la universidad, lideré la
-              plataforma de empleabilidad y los flujos de comunicación con estudiantes.
-            </p>
-            <p>
-              Mi formación en negocios es la razón por la que empiezo preguntando qué tiene que
-              cambiar y cómo lo vamos a medir. El código viene después.
-            </p>
+        <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
+          <div className="max-w-prose lg:col-span-7">
+            <p className="mb-3 text-label-mono text-accent-600">Sobre mí</p>
+            <h1 className="text-h1">De Administración al código</h1>
+            <div className="mt-6 flex flex-col gap-4">
+              <p className="text-lead text-ink-900">
+                Estudio Administración y Negocios Internacionales en la Universidad Norbert Wiener y
+                egreso en diciembre de 2026. En el camino descubrí que lo que más me gusta es
+                convertir un proceso manual en una herramienta que funcione sola y que cualquiera
+                pueda usar sin manual.
+              </p>
+              <p>
+                Hoy soy el único desarrollador de la Dirección de Desarrollo Profesional y Alumni:
+                construí la plataforma de empleabilidad, que reemplazó tres herramientas de terceros,
+                y ahora construyo el motor de comunicación con estudiantes. Antes, en Big Jack
+                Burgers, hice de todo un poco entre operaciones, sistemas y marketing, y construí el
+                sistema de pedidos y cocina en tiempo real. Como freelance, conecté Shopify, un CRM y
+                Google Sheets para una tienda retail, y desarrollé sistemas de inventario (LogINV) y
+                cobranzas (PrestaFacilito).
+              </p>
+              <p>
+                Me defino como Product Engineer: construyo de punta a punta, pero me importa tanto el
+                código como la experiencia de quien usa la herramienta. Por eso también me atrae el
+                análisis de producto: entender dónde se traba alguien, decidir qué construir primero
+                y medir si el cambio funcionó. Mi formación en negocios hace que empiece preguntando
+                qué tiene que cambiar y cómo lo vamos a medir. El código viene después.
+              </p>
+            </div>
+          </div>
+          <div className="max-w-xs lg:col-span-4 lg:col-start-9 lg:max-w-none">
+            <MediaFrame
+              src="/img/retrato.webp"
+              alt="Retrato de Sebastián Jaque en blanco y negro sobre fondo azul"
+              ratio="portrait"
+              sizes="(min-width: 1024px) 360px, 320px"
+              priority
+            />
           </div>
         </div>
       </Section>
