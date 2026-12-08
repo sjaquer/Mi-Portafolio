@@ -16,7 +16,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm check` | Lint + TypeScript + formato (antes de cada commit) |
 | `pnpm lint` · `pnpm typecheck` · `pnpm format` | Por separado |
 | `pnpm lhci` | Lighthouse CI con los umbrales de `docs/04-TECH-SEO-MEDICION.md` §3.1 |
-| `pnpm cv:pdf` | Exporta el CV de Word a `public/cv/CV-Sebastian-Jaque.pdf` (LibreOffice + fuente Carlito) |
+| `pnpm cv` | Genera el CV (PDF con diseño y Word) desde `content/profile.ts` (Chrome + LibreOffice) |
 | `pnpm brand` | Logo, monograma, favicon e íconos |
 | `pnpm brand:figma` | Kit de marca para Figma en `design/figma/` |
 

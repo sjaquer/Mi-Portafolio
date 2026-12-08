@@ -169,7 +169,7 @@ const allCases: CaseStudy[] = [
     stack: ["Next.js", "PostgreSQL / Supabase Auth", "Docker", "Playwright"],
     featured: 1,
     showcase: {
-      name: "Portal de Empleabilidad Todo-en-Uno",
+      name: "Portal de empleabilidad todo en uno",
       summary:
         "Bolsa laboral, CV con IA y feria virtual sobre identidad propia, cinco roles y endurecimiento de seguridad.",
       teaser: "Identidad desacoplada, Safe Links, Ley 31814 y despliegue para TI.",
@@ -225,7 +225,7 @@ const allCases: CaseStudy[] = [
     stack: ["React 19", "Express 5", "PostgreSQL / Drizzle", "Azure Synapse"],
     featured: 3,
     showcase: {
-      name: "Motor de Campañas Masivas con Baja Automática",
+      name: "Motor de campañas masivas con baja automática",
       summary:
         "Base DWH, campañas por lotes con exclusión automática y gestión de alumnos; en piloto rumbo a inicios de 2027.",
       teaser: "Por qué retiramos WhatsApp y cómo protegemos ediciones humanas frente al DWH.",
@@ -442,7 +442,7 @@ const allCases: CaseStudy[] = [
     // La carta sigue en producción (bigjack.vercel.app); el envío al ERP está apagado por flag desde nov. 2026.
     featured: 2,
     showcase: {
-      name: "Sistema de Pedidos con Bot IA y Panel de Cocina",
+      name: "Sistema de pedidos con bot de IA y panel de cocina",
       summary:
         "La carta, el bot de WhatsApp y la cocina reciben el mismo pedido, con un solo precio.",
       teaser: "De “una doble sin cebolla” a un pedido que entra solo a cocina.",

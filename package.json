@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "check": "pnpm lint && pnpm typecheck && pnpm format:check",
     "lhci": "lhci autorun",
-    "cv:pdf": "scripts/cv-pdf.sh",
+    "cv": "node scripts/cv/build.ts",
     "brand": "node scripts/brand/build-assets.mjs && scripts/brand/render-png.sh",
     "brand:figma": "node scripts/brand/figma-kit.mjs"
   },

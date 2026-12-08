@@ -1,8 +1,7 @@
 /**
  * FUENTE ÚNICA del perfil (CLAUDE.md, regla 1).
  * llms.txt, resume.txt, metadatos y JSON-LD se generan desde aquí.
- * Cargos, fechas y certificaciones deben ser idénticos al CV vigente.
- * Alineado con content/cv/CV-Sebastian-Jaque.docx (versión del 11 oct 2026).
+ * El CV descargable (PDF y Word) se genera desde aquí con `pnpm cv`: no se edita a mano.
  */
 
 export type YearMonth = `${number}-${string}`;
@@ -230,13 +229,13 @@ export const profile = {
       "PostgreSQL",
     ],
     product: [
-      "Análisis y descubrimiento de producto",
-      "Especificación de requerimientos y User Stories",
-      "Diseño de flujos y prototipado (Figma)",
-      "Métricas de producto y analítica (GA4)",
-      "Pruebas de usuario y QA",
+      "Descubrir el dolor con quien vive el proceso",
+      "Mapeo y simplificación de procesos",
+      "Comparar opciones antes de construir",
+      "Iterar según el uso real",
+      "Adaptar el producto a cada tipo de usuario",
     ],
-    web: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML5", "Figma (UI/UX)"],
+    web: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML5"],
     automation: [
       "Python",
       "APIs REST",
@@ -303,7 +302,7 @@ export const profile = {
     },
     {
       q: "¿Con qué tecnologías trabaja?",
-      a: "Next.js, React, TypeScript, Tailwind CSS, Python, PostgreSQL/Supabase, Firebase, Docker, Playwright, Power Automate, APIs REST, Shopify, Figma y GA4.",
+      a: "Next.js, React, TypeScript, Tailwind CSS, Python, PostgreSQL/Supabase, Firebase, Docker, Playwright, Power Automate, APIs REST y Shopify.",
     },
   ],
 
@@ -313,6 +312,91 @@ export const profile = {
     email: "sjaquer@outlook.es",
     /** Número publicado en el CV. */
     whatsapp: "51946978919",
+  },
+
+  /**
+   * Textos propios del CV descargable (scripts/cv/build.ts → PDF y Word). Formato híbrido
+   * orientado a proyectos (03-DESIGN.md §13.1): perfil → proyectos con cifras → experiencia.
+   * Cargos, fechas, educación y certificaciones se toman de arriba; aquí solo va la redacción
+   * condensada. Cifras redondeadas hacia abajo, con periodo y nivel de evidencia.
+   */
+  cv: {
+    summary:
+      "Product Engineer y desarrollador full stack con formación en negocios. Diseño, construyo y pongo en producción apps y automatizaciones que le quitan trabajo manual a los equipos, desde entender a quien las usa hasta medir si de verdad le ahorran tiempo. Como único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener, lancé su plataforma de empleabilidad: **más de 600 usuarios en sus primeras 8 semanas**. Egreso de Administración y Negocios Internacionales en dic. 2026, bachiller en trámite. Busco un rol a tiempo completo en producto, desarrollo o automatización.",
+    projects: [
+      {
+        name: "Empleabilidad Wiener",
+        context: "Universidad Norbert Wiener · en producción desde oct. 2026",
+        url: "https://empleabilidad.uwiener.edu.pe",
+        bullets: [
+          "Diseñé y construí solo la plataforma que reemplazó tres servicios de terceros: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración con 5 roles, acceso con Microsoft Entra ID y pruebas E2E.",
+          "En sus primeras 8 semanas sumó **más de 600 estudiantes y egresados**, **más de 140 empresas aprobadas**, **más de 200 ofertas** y **más de 250 postulaciones**; **1 de cada 4 CV** se creó importando uno existente con IA.",
+        ],
+        stack: "Next.js · TypeScript · PostgreSQL · Supabase Auth · Docker · Playwright",
+      },
+      {
+        name: "Motor de difusión por correo",
+        context: "Universidad Norbert Wiener · piloto interno, salida prevista 2027",
+        bullets: [
+          "Segmentación desde el data warehouse institucional, baja automática bajo la Ley 29733 y envío por lotes con un plan que se revisa antes de disparar.",
+          "Una campaña de 8 000 destinatarios pasó **de 1–2 horas manuales a 5–10 minutos**; en el piloto ya salieron **unas 50 campañas** y **más de 20 000 correos**.",
+        ],
+        stack: "React · Express · PostgreSQL · Drizzle · Azure Synapse",
+      },
+      {
+        name: "Sistema de pedidos en tiempo real",
+        context: "Big Jack Burgers · 2025–2026",
+        url: "https://bigjack.vercel.app",
+        bullets: [
+          "Carta digital, bot de WhatsApp con IA y panel de cocina y despacho conectados al mismo flujo de pedido: reducción estimada **del 35 %** en el tiempo de procesamiento por orden.",
+          "La carta, pensada para compartir el menú en redes y WhatsApp sin fricción, coincidió con cerca de **25 % más ventas** en el mes posterior a su lanzamiento (estimado).",
+        ],
+        stack: "Next.js · React · Firebase",
+      },
+    ],
+    /** Viñetas condensadas por organización (mismo `org` que en `experience`). */
+    experience: {
+      "Universidad Privada Norbert Wiener": [
+        "Único desarrollador del área: levanto requerimientos con el equipo, diseño los flujos, construyo, pruebo y despliego con revisión de TI y QA.",
+        "Automaticé la ingesta de convocatorias laborales con un pipeline de IA (Python, Playwright, Ollama/Gemini) que verifica cada oferta antes de publicarla: **más de 70 ofertas** en la bolsa desde oct. 2026, sin digitarlas.",
+        "Construí el portal público de formularios: validación por DNI contra un padrón mínimo, asistencia con QR rotativo y tablero de encuestas con **unas 3 000 respuestas** de egresados.",
+      ],
+      "Big Jack Burgers": [
+        "Reestructuré la política de precios a partir de costos unitarios y datos de venta: el margen mensual **subió 15 %**.",
+        "Diseñé y operé el sistema de pedidos del local (ver Proyectos) y seguí indicadores de satisfacción de comensales.",
+      ],
+      "Freelance — Soluciones Digitales y de Producto": [
+        "Integré Shopify, un CRM (Kommo) y Google Sheets con APIs REST y webhooks para un retail (Dearel): reducción estimada **del 30 %** en tareas administrativas manuales.",
+        "LogINV: inventario para una iglesia con escaneo desde el celular, conteos por ubicación, préstamos y auditoría de cada cambio; **unos 400 artículos** registrados.",
+        "PrestaFacilito: gestión de préstamos y cobranzas con lectura OCR de comprobantes y respaldo automático en Drive; **unos 40 préstamos** registrados.",
+      ],
+      "Neon Led Store": [
+        "SEO técnico y arquitectura de contenidos: los leads orgánicos **subieron 40 %** (jun. – ago. 2025). Colaborador del Mes tres meses seguidos.",
+      ],
+      "Zeus Maritime Ship Supply": [
+        "Gestioné órdenes de compra de suministros marítimos en el ERP con **95 % de precisión** en entregas.",
+      ],
+    } as Record<string, string[]>,
+    skills: [
+      {
+        group: "Producto",
+        items:
+          "Entender el dolor del usuario antes de construir, mapear y simplificar procesos, comparar opciones y ajustar en entregas cortas según lo que el usuario ve y usa",
+      },
+      {
+        group: "Desarrollo",
+        items: "Next.js, React, TypeScript, Node.js, Tailwind CSS, APIs REST y webhooks",
+      },
+      {
+        group: "Datos e infraestructura",
+        items: "PostgreSQL, Supabase, Firebase, SQL Server, Docker, Power BI",
+      },
+      {
+        group: "Automatización e IA",
+        items:
+          "Python, Playwright (RPA), Power Automate, Google Apps Script, LLMs (Gemini, Ollama), Shopify y CRM",
+      },
+    ],
   },
 
   updatedAt: "2026-12-07",

@@ -21,10 +21,11 @@ import { readingTime } from "@/lib/reading-time";
 // Home (v10.0 Editorial Craft — lienzo claro arquitectónico, cero badges/blobs IA).
 
 // Impacto: 1 tarjeta = 1 proyecto; la cifra y su fuente salen del caso (content/casos).
+// Orden por fuerza de la evidencia: conteo verificable → medido → estimado.
 const impactSpec = [
-  { slug: "pedidos-big-jack", org: "Big Jack Burgers · Pedidos", motion: "lanes" },
-  { slug: "difusion-correo-wiener", org: "U. Norbert Wiener · Difusión", motion: "batches" },
   { slug: "bolsa-de-trabajo-wiener", org: "U. Norbert Wiener · Empleabilidad", motion: "converge" },
+  { slug: "difusion-correo-wiener", org: "U. Norbert Wiener · Difusión", motion: "batches" },
+  { slug: "pedidos-big-jack", org: "Big Jack Burgers · Pedidos", motion: "lanes" },
 ] as const;
 const impactItems: ImpactCard[] = impactSpec.flatMap(({ slug, org, motion }) => {
   const c = getCase(slug);

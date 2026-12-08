@@ -147,7 +147,7 @@ Selección y justificación completas en `07-PROYECTOS.md`.
 
 ### 8.5 CV
 - CV en HTML (indexable, accesible) generado desde la fuente única.
-- Botón "Descargar PDF". El PDF se exporta del `.docx` vigente; nombre de archivo `CV-Sebastian-Jaque.pdf`.
+- Botón "Descargar PDF". El PDF y el `.docx` se generan desde `content/profile.ts` con `pnpm cv` (formato híbrido: perfil, proyectos con cifras, experiencia); nombre de archivo `CV-Sebastian-Jaque.pdf`.
 
 ### 8.6 Notas (blog / espacio LinkedIn)
 Ver detalle en `06-CONTENIDO.md`. Requisitos funcionales:
