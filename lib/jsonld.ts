@@ -13,8 +13,9 @@ export function personJsonLd() {
     jobTitle: profile.role,
     description: profile.tagline,
     url: profile.siteUrl,
-    // Imagen de marca (v4.2): se retiró el retrato; se usa la OG generada desde la fuente única.
-    image: `${profile.siteUrl}/opengraph-image`,
+    // Imagen de marca (v4.2): sin retrato; la vista previa del portafolio, en una URL estable
+    // (la ruta /opengraph-image lleva un sufijo y devolvía 404).
+    image: `${profile.siteUrl}/brand/og/inicio.jpg`,
     email: `mailto:${profile.links.email}`,
     hasOccupation: profile.targetRoles.map((name) => ({
       "@type": "Occupation",

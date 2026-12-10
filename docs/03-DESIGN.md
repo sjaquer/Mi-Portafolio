@@ -3,7 +3,7 @@
 > **Fuente de verdad visual y verbal** de la marca Sebastián Jaque, para la web, el CV, LinkedIn, GitHub, presentaciones, documentos y cualquier pieza futura.
 > Si una decisión no está aquí, se agrega aquí antes de implementarla o publicarla.
 >
-> **Versión:** 8.0 · **Actualizado:** 1 dic 2026 · **Responsable:** Sebastián Jaque
+> **Versión:** 9.0 · **Actualizado:** 9 dic 2026 · **Responsable:** Sebastián Jaque
 
 ---
 
@@ -140,76 +140,64 @@ Concreta, en primera persona, con números que tienen contexto, curiosa y honest
 
 ## 3. Logotipo
 
-La marca es una **marca personal tipográfica**: el nombre es el logo. No hay isotipo ilustrado.
+La marca es **el ícono «Convergencia» + el nombre**. Tres entradas que se juntan en una salida cobalto: muchas herramientas o pasos manuales que terminan en uno solo.
+
+El ícono se **generó en Google Flow** (Nano Banana 3, `docs/14-PIEZAS-FLOW.md`) y se calcó a vector con `scripts/brand/trace-flow-icon.mjs`. No se redibuja a mano.
 
 ### 3.1 Versiones
 
-| Versión | Construcción | Uso |
+| Versión | Archivo | Uso |
 |---|---|---|
-| **Wordmark principal** | "Sebastián Jaque" en **Plus Jakarta Sans** SemiBold (600), `letter-spacing: -0.02em` | Header flotante de la web, CV, portada de slides, banner de LinkedIn |
-| **Wordmark compacto** | `sjaquer` en **IBM Plex Mono** Medium (500), minúsculas | Pies de pieza, marcas de agua, URL, GitHub |
-| **Monograma** | `sj` en **IBM Plex Mono** SemiBold (600) dentro de un cuadrado de esquinas redondeadas, con la **marca de medición** (§6.1) bajo las letras | Favicon, avatar de redes secundarias, sello en carruseles, app icon |
+| **Logo horizontal** (ícono + nombre) | `public/brand/logo/logo-horizontal.svg` · `-dark` | Documentos, firma, portadas de slides |
+| **Ícono** (placa redondeada) | `monograma.svg` · `-negativo` · `-mono` · PNG en `design/flow/marca/icono.png` | Header, OG, correos, sellos en piezas |
+| **Ícono a sangre** (trazo grueso) | `design/flow/marca/icono-cuadrado.png` | Íconos de app, avatar de GitHub, favicon |
+| **Símbolo suelto** | `simbolo.svg` · `design/flow/marca/simbolo.png` | Sobre fondos planos con contraste suficiente |
+| **Wordmark** | "Sebastián Jaque" en Plus Jakarta Sans 600, tracking −0,02 em | Cuando el ícono ya aparece cerca o no cabe |
+| **Wordmark compacto** | `sjaquer` en IBM Plex Mono 500 | Pies de pieza, URL, GitHub |
 
-### 3.2 Construcción del monograma
-- Lienzo cuadrado de **64 × 64 u**; radio de esquina **14 u** (≈ 22 %).
-- Letras `sj` centradas ópticamente, altura de x = 24 u.
-- Bajo las letras, una regla de 3 marcas verticales (alto 6 u, 4 u, 4 u; separación 6 u; trazo 2 u), alineada a la izquierda con la `s`. Es la firma gráfica "construir y medir".
-- Versión positiva: fondo `indigo-900` (`#312E81`) + letras `papel` (`#F8F9FC`). Versión negativa: fondo `papel` + letras `indigo-900`. Versión monocroma: `tinta` (`#0F1424`) o blanco.
-
-Borrador vectorial de referencia (convertir texto a contornos antes de exportar el final con `scripts/brand/build-assets.mjs`):
-
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sebastián Jaque">
-  <rect width="64" height="64" rx="14" fill="#312E81"/>
-  <text x="14" y="38" font-family="IBM Plex Mono" font-weight="600" font-size="26" fill="#F8F9FC">sj</text>
-  <g stroke="#F8F9FC" stroke-width="2" stroke-linecap="round">
-    <line x1="15" y1="46" x2="15" y2="52"/>
-    <line x1="21" y1="48" x2="21" y2="52"/>
-    <line x1="27" y1="48" x2="27" y2="52"/>
-  </g>
-</svg>
-```
+### 3.2 Construcción
+- Retícula de **64 × 64 u**; radio de la placa **13,5 u** (≈ 21 %).
+- Tres entradas separadas ~13 u; la central recta y las otras en curva en S; se unen a la derecha del centro y continúan como una sola salida cobalto.
+- En componentes React: `Monogram` (`components/brand/wordmark.tsx`); la prop `small` usa el trazo grueso.
 
 ### 3.3 Área de protección y tamaños mínimos
-- **Área de protección:** alrededor del wordmark, un espacio libre igual a la altura de la "S" mayúscula. Alrededor del monograma, ¼ de su ancho.
-- **Tamaño mínimo:** wordmark 96 px de ancho en pantalla / 25 mm impreso. Monograma 16 px (favicon) / 8 mm impreso. Bajo 24 px, el monograma pierde la marca de medición (versión simplificada solo `sj`).
+- **Área de protección:** ¼ del ancho de la placa alrededor del ícono; alrededor del wordmark, la altura de la "S".
+- **Mínimos:** ícono 16 px / 8 mm; wordmark 96 px / 25 mm.
+- A **32 px o menos** se usa la versión de trazo grueso.
+- En recortes circulares (redes) se usa el ícono a sangre.
 
-### 3.4 Combinaciones de color permitidas
+### 3.4 Color
 
-| Fondo | Logo | Contraste |
-|---|---|---|
-| Papel `#F8F9FC` | Tinta `#0F1424` | 17,4:1 ✅ |
-| Papel `#F8F9FC` | Índigo Profundo `#312E81` | 10,8:1 ✅ |
-| Índigo Profundo `#312E81` | Papel `#F8F9FC` | 11,4:1 ✅ |
-| Tinta `#0F1424` | Papel `#F8F9FC` | 17,4:1 ✅ |
-| Fotografía | Solo sobre zona plana y oscura/clara con contraste ≥ 4,5:1; si no, usar placa de color sólido | — |
+| Placa | Entradas | Salida | Cuándo |
+|---|---|---|---|
+| Tinta `#0B0D12` | Papel `#FAFAFB` | Cobalto `#3B82F6` (5,3:1 sobre tinta) | Versión principal |
+| Papel `#FAFAFB` | Tinta `#0B0D12` | Cobalto `#2563EB` (5,0:1 sobre papel) | Negativa, sobre fondos oscuros |
+| Tinta | Blanco | Blanco | Una sola tinta |
 
 ### 3.5 Usos incorrectos
-- ✗ Cambiar la tipografía, estirar, inclinar o rotar.
-- ✗ Aplicar degradados, sombras, brillos, contornos o efectos de vidrio en el logotipo.
-- ✗ Usar el índigo de acción (`accent-600`) en el logo: `accent-600` es para elementos clicables y acento de producto.
-- ✗ Colocarlo sobre fotos con fondo cargado.
-- ✗ Escribir el nombre sin tilde o en Tipo Título dentro del handle (`SJaquer`).
-- ✗ Añadir íconos de cerebro, circuitos, robots o "IA".
+- ✗ Redibujar, estirar, rotar o cambiar el grosor de los trazos.
+- ✗ Pintar las entradas de cobalto o la salida de otro color: el cobalto marca **una sola** salida.
+- ✗ Degradados, sombras, brillos, contornos o vidrio.
+- ✗ Colocarlo sobre fotos cargadas.
+- ✗ Escribir el nombre sin tilde.
 
 ---
 
 ## 4. Color
 
-Marca **técnica, viva y de alto contraste (v7.0 — Índigo Eléctrico + Cian Luminoso)**: neutros fríos limpios con clara separación tonal entre capas, identidad en **Índigo Profundo**, acción en **Índigo Eléctrico**, apoyo luminoso en **Cian Luminoso** y **Esmeralda** reservado exclusivamente para métricas medidas. Todos los contrastes están verificados con WCAG 2.2 AA.
+Marca **editorial y técnica (v10.0 del código: Lienzo arquitectónico + Cobalto)**: neutros limpios, texto en tinta y **un solo acento cobalto**. El esmeralda queda reservado para cifras medidas. La fuente de verdad de los valores es `app/tokens.css`.
 
 ### 4.1 Colores principales de marca
 
-| Nombre | Hex (Claro / Oscuro) | Rol |
+| Nombre | Hex (claro / oscuro) | Rol |
 |---|---|---|
-| **Papel / Noche** | `#F8F9FC` / `#080A12` | Fondo principal de la página. Claro frío muy limpio; oscuro profundo para separar tarjetas. |
-| **Tinta** | `#0F1424` / `#F3F5FB` | Texto protagonista y logotipo. |
-| **Índigo Profundo** | `#312E81` / `#A5B4FC` | **Color de identidad.** Logo, monograma, OG, encabezados de documentos y piezas de marca. |
-| **Índigo Eléctrico** | `#4F46E5` / `#818CF8` | **Acción primaria y foco**: botones, enlaces, riel lateral y puntos guía clave. |
-| **Cian Luminoso** | `#0E7490` (`#06B6D4` gráfico) / `#22D3EE` | **Acento secundario y notas**: bordes de métricas, barras de lectura, halos radiales suaves y sección de Notas. |
-| **Esmeralda resultado** | `#047857` / `#34D399` | **Solo métricas medidas.** Si aparece esmeralda, es un número con contexto y base real. |
+| **Papel / Noche** | `#FAFAFB` / `#0A0C10` | Fondo |
+| **Tinta** | `#0B0D12` / `#F8FAFC` | Texto, ícono y piezas oscuras |
+| **Cobalto** | `#2563EB` / `#3B82F6` | Acción, foco y la salida del ícono. **Un acento por pieza** |
+| **Gris** | `#6B7280` / `#94A3B8` | Etiquetas y apoyo |
+| **Esmeralda resultado** | `#047857` / `#34D399` | **Solo cifras medidas, con su contexto** |
 
-> CMYK y Pantone: no se definen hasta que haya una pieza impresa real. Se calcularán con el perfil de la imprenta y se agregarán aquí (no inventar equivalencias).
+> Las tablas §4.2–§4.4 todavía describen la paleta índigo de la v7.0 y quedan como historial: donde choquen, manda esta tabla y `app/tokens.css`.
 
 ### 4.2 Paleta extendida (primitivos)
 
@@ -552,6 +540,8 @@ Para generar imágenes editoriales coherentes con la marca: **fondos de piezas d
 - ✅ Escenas de trabajo **sin rostros**, objetos, pantallas con interfaz genérica, composiciones abstractas basadas en diagramas.
 - ❌ Retratos o avatares de Sebastián (§10.5), personas reconocibles, logos o marcas reales (Wiener, Big Jack, Google…), datos legibles que parezcan reales, estética "IA" (robots, cerebros, hologramas, neón).
 - Toda imagen generada se revisa con el checklist de §23 antes de publicarse. **Lección de la v3.2:** el prompt negativo no basta; si la imagen tiene brillo, neón, vidrio o 3D, se descarta aunque "se vea bien".
+
+> **v9.0:** para piezas de marca (logo, banner, portadas, posts) se usa el bloque de estilo y los prompts de `docs/14-PIEZAS-FLOW.md`. El prompt de abajo queda solo para fotos de ambiente, con la paleta v10 (§4.1) en lugar de los hex que menciona.
 
 **Prompt base (se antepone siempre)**
 
@@ -1188,8 +1178,10 @@ En Tailwind v4, `@theme` con `initial` anula la escala por defecto: **fuera de l
 
 | Ruta | Contenido | Estado |
 |---|---|---|
-| `public/brand/logo/wordmark.svg` · `wordmark-dark.svg` · `wordmark-marino.svg` · `wordmark-compacto.svg` | Wordmark principal y compacto | ✅ Generado (`scripts/brand/`) |
-| `public/brand/logo/monograma.svg` · `monograma-negativo.svg` · `monograma-mono.svg` · `monograma-simple.svg` | Monograma | ✅ Generado (`scripts/brand/`) |
+| `public/brand/logo/wordmark.svg` · `wordmark-dark.svg` · `wordmark-compacto.svg` · `logo-horizontal(-dark).svg` | Wordmark y logo horizontal | ✅ Generado (`scripts/brand/`) |
+| `public/brand/logo/monograma.svg` · `-negativo` · `-mono` · `-simple` · `simbolo.svg` · `avatar-800.png` | Ícono «Convergencia» (calcado del de Flow) | ✅ v9.0 |
+| `design/flow/` (`marca/`, `linkedin/`, `redes/`) | Piezas hechas en Google Flow (`14-PIEZAS-FLOW.md`) | ✅ v9.0 |
+| `public/brand/og/` | Vista previa del portafolio y de 4 casos | ✅ v9.0 (conectadas en el sitio) |
 | `public/brand/avatar-silhouette.svg` | Ilustración vectorial (solo piezas gráficas, §10.6) | ✅ Generado |
 | `public/img/retrato.webp` | Retrato del hero y de /sobre-mi (4:5), fondo marino-700 | ✅ v4.0 (38 KB) |
 | `scripts/brand/retrato-fondo.py` | Cambia el fondo de color de un retrato por marino (§10.3) | ✅ v4.0 |
@@ -1210,6 +1202,7 @@ En Tailwind v4, `@theme` con `initial` anula la escala por defecto: **fuera de l
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 9.0 | 9 dic 2026 | **Logo «Convergencia» y piezas hechas en Google Flow.** §3 reescrito (ícono + nombre, versiones, color); §4.1 alineado con la paleta cobalto del código; banner, portadas, post, carrusel y vista previa en `design/flow/` (`docs/14-PIEZAS-FLOW.md`). |
 | 8.0 | 1 dic 2026 | **Home como newsletter técnico articulado por proyectos.** **Hero:** sin antetítulo de cargos ni tarjeta lateral; antetítulo de disponibilidad con punto `success-700` estático (`profile.availabilityShort`), bajada nueva (`profile.tagline`), `Ver proyectos` primario + `Descargar CV` secundario y fila discreta de íconos de stack (Tabler, monocromos) con tooltip de uso real (`profile.heroStack`), visible con hover o foco, sin fundidos de texto. **Impacto:** 1 tarjeta = 1 proyecto (Big Jack, Difusión, Empleabilidad); la cifra y su fuente salen de `result` del caso, la fuente va en mono `text-label` `ink-500` justo bajo la cifra; las pestañas se reemplazan por micro-animaciones CSS antes/después (carril dual, lotes en paralelo, convergencia de nodos) con un ciclo compartido de 7 s y estado natural = estado final (con movimiento reducido quedan estáticas). **Proyectos:** máximo 3 en portada (`featured: 1–3` + `showcase`), nombre humano en lugar del titular-resultado (que sigue en el artículo), captura real en reposo → plano de arquitectura (`CaseCover`) con hover/foco por fundido de opacidad y escala leve de 250 ms (solo gráficos); en táctil, botón con `aria-pressed` y aviso “Toca para ver la arquitectura”; un único CTA secundario `Leer artículo completo` con gancho debajo y cierre `Ver más proyectos y notas técnicas`. **Trayectoria:** en la home solo rol, empresa, fechas, `scope` (una frase) y `focus` (2–3 etiquetas); sin cifras, que viven en Impacto. **Navegación:** Impacto · Proyectos · Trayectoria · Notas + CV; Sobre mí y Contacto pasan al pie (`footerNav`). |
 | 7.1 | 24 nov 2026 | **Capturas en tarjetas de galería y figuras por proyecto.** Campo opcional `image` en `GalleryItem` (16:9, `MediaFrame`, §6.8); primera en usarlo: TaskMe, que pasa del laboratorio a la galería. Casos de Big Jack, Empleabilidad, Difusión y LogINV con `<Figure />`: pantallas móviles compuestas en tiras sobre fondo transparente (funcionan en claro y oscuro) y capturas de escritorio con datos reemplazados o difuminados. |
 | 7.0 | 24 nov 2026 | **Paleta Índigo Eléctrico + Cian Luminoso, luz ambiental y jerarquía en 3 niveles.** **Color (§4, §15):** reemplazo de azul/marino opacos por Índigo Profundo (`#312E81`), Índigo Eléctrico (`#4F46E5` / `#818CF8`), Cian Luminoso (`#0E7490` / `#22D3EE`) y Esmeralda resultado (`#047857` / `#34D399`), con clara separación tonal en modo oscuro (`#080A12` → `#111625` → `#0B0F1B`). **Luz y Hero (§6.7):** halos radiales suaves en `oklab` (`.hero-ambient`, `.band-ambient`) y flujo cromático lento solo en la 2.ª línea del H1 (`.hero-gradient-text`), con respaldos para `prefers-reduced-motion` y `forced-colors`. **Jerarquía (§15.3, §18):** capacidades laterales subordinadas, `CaseCover showMetric={false}` en tarjetas para eliminar métricas duplicadas, CTA unificado en `accent-600`, regeneración de SVG/PNG/ICO y actualización de OG, emails y consola DevTools. |

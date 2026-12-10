@@ -84,7 +84,7 @@ function layout({ preheader, body, footer }: { preheader: string; body: string; 
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
       <tr><td style="padding:0 0 20px;">
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td style="padding-right:12px;"><img src="${ASSET}/monograma.png" width="32" height="32" alt="sj" style="display:block;border:0;border-radius:7px;"></td>
+          <td style="padding-right:12px;"><img src="${ASSET}/monograma.png" width="32" height="32" alt="Sebastián Jaque" style="display:block;border:0;border-radius:8px;"></td>
           <td style="font-family:${SANS};font-size:15px;font-weight:600;color:${C.tinta};">${esc(profile.name)}</td>
         </tr></table>
       </td></tr>

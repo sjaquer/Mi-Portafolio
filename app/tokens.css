@@ -30,6 +30,10 @@
   --color-danger-700: #e11d48;
   --color-focus: #2563eb;
 
+  /* Salida cobalto del logo sobre su placa ink-900 (03-DESIGN.md §3.4): usa el cobalto del
+     tema contrario porque la placa se invierte con el tema. 5,28:1 sobre #0b0d12. */
+  --color-brand-on-ink: #3b82f6;
+
   /* Marca para piezas tonales */
   --color-brand-50: #f3f4f6;
   --color-brand-900: #0b0d12;
@@ -131,6 +135,7 @@
   --color-ink-700: #cbd5e1;
   --color-ink-500: #94a3b8;
   --color-brand: #3b82f6;
+  --color-brand-on-ink: #2563eb;
   --color-brand-50: #181c26;
   --color-accent-600: #3b82f6;
   --color-accent-700: #60a5fa;
@@ -166,6 +171,7 @@
   --color-ink-900: #f8fafc;
   --color-ink-700: #cbd5e1;
   --color-ink-500: #94a3b8;
+  --color-brand-on-ink: #2563eb;
   --color-accent-600: #3b82f6;
   --color-accent-700: #60a5fa;
   --color-accent-50: #172554;

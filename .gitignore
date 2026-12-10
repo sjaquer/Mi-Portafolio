@@ -31,3 +31,9 @@ pnpm-debug.log*
 .clinespec
 .cursorrules
 **/.mcp.json
+
+# originales de Flow (pesados): se conservan en local; al repo van las exportaciones
+design/flow/originales/
+
+# notas personales: el repositorio es público
+privado/

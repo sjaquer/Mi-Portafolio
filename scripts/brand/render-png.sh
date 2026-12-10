@@ -1,20 +1,25 @@
 #!/usr/bin/env bash
-# Rasteriza los íconos de app desde los SVG de marca (03-DESIGN.md §13.7).
-# Requiere rsvg-convert (librsvg) e ImageMagick.
+# Rasteriza los íconos de app desde los originales de Flow (design/flow/marca, 03-DESIGN.md §3.6).
+# Requiere ImageMagick.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+M=design/flow/marca
+sq=$M/icono-cuadrado.png
 
-rsvg-convert -w 180 -h 180 public/brand/logo/monograma.svg -o public/apple-touch-icon.png
-rsvg-convert -w 512 -h 512 public/brand/logo/monograma.svg -o public/icon-512.png
-rsvg-convert -w 192 -h 192 public/brand/logo/monograma.svg -o public/icon-192.png
+# iOS y Android aplican su propia máscara: se entrega a sangre.
+magick $sq -resize 180x180 -strip public/apple-touch-icon.png
+magick $sq -resize 512x512 -strip public/icon-512.png
+magick $sq -resize 192x192 -strip public/icon-192.png
+# Avatar de redes (GitHub, correo): recorte circular seguro.
+magick $sq -resize 800x800 -strip public/brand/logo/avatar-800.png
 
-# Bajo 24 px se usa la versión simplificada, sin regla (§3.3).
+# Favicon .ico: versión a sangre (trazo grueso) con esquinas redondeadas.
 tmp=$(mktemp -d)
-rsvg-convert -w 16 -h 16 public/brand/logo/monograma-simple.svg -o "$tmp/16.png"
-rsvg-convert -w 32 -h 32 public/brand/logo/monograma-simple.svg -o "$tmp/32.png"
-magick "$tmp/16.png" "$tmp/32.png" app/favicon.ico
+magick $sq -resize 256x256 \( -size 256x256 xc:black -fill white -draw "roundrectangle 0,0 255,255 54,54" \) \
+  -alpha off -compose CopyOpacity -composite "$tmp/r.png"
+magick "$tmp/r.png" -define icon:auto-resize=48,32,16 app/favicon.ico
 rm -rf "$tmp"
 
-# Correos transaccionales (§13.4): monograma a 3× de 32 px.
-rsvg-convert -w 96 -h 96 public/brand/logo/monograma.svg -o public/brand/email/monograma.png
+# Correos transaccionales (§13.4): ícono a 3× de 32 px.
+magick $M/icono.png -trim +repage -resize 96x96 -strip public/brand/email/monograma.png
 echo "✓ PNG e ICO generados"

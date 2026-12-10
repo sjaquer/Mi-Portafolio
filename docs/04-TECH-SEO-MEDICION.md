@@ -281,7 +281,7 @@ Así sabrás qué canal trae reclutadores que descargan el CV.
 | Search Console: propiedad de prefijo de URL verificada; sitemap leído el 8 dic (30 URLs, correcto) | ✅ |
 | Search Console: 22 páginas indexadas; 10 "descubiertas, sin indexar" (entre ellas `/sobre-mi`, `/cv`, `/contacto`) | ⚠️ pedir indexación tras el próximo despliegue |
 | Diagnóstico de GTM "tasa de consentimiento 0 %": son las señales de publicidad, siempre denegadas a propósito (sin remarketing) | ✅ esperado |
-| Tráfico propio: el filtro "Internal Traffic" está en modo Prueba y sin regla; las visitas de Sebastián se cuentan | ⚠️ pendiente (ver `decisiones.md`) |
+| Tráfico propio: el filtro "Internal Traffic" queda en modo Prueba y sin regla; las visitas de Sebastián se cuentan | ✅ decidido el 9 dic: no se excluyen |
 
 **Terminado cuando:** los 9 eventos aparecen en DebugView con sus parámetros, rechazar el consentimiento no deja cookies `_ga` (✅ ya verificado) y el embudo existe en GA4.
 

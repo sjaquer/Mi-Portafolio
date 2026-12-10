@@ -21,7 +21,7 @@ export function Header() {
           data-cta="nav_home"
           className="-mx-2 flex min-h-control-md items-center gap-3 rounded-full px-2 text-ink-900"
         >
-          <Monogram className="hidden size-6 shrink-0 sm:block" labelled={false} />
+          <Monogram className="hidden size-6 shrink-0 sm:block" labelled={false} small />
           <Wordmark className="h-4 w-auto" />
         </Link>
 

@@ -1,8 +1,9 @@
 import { FigConnector, FigNode, step } from "@/components/brand/figure";
+import { symbolPath } from "@/components/brand/paths";
 
 /**
  * Composición de marca del hero (03-DESIGN.md §6.9, §10.6 v4.2): reemplaza al retrato.
- * Monograma + el flujo de trabajo en tres nodos —descubrir, construir, medir— con el
+ * Ícono de marca + el flujo de trabajo en tres nodos —descubrir, construir, medir— con el
  * nodo central (lo que construyo) sellado, y una mini barra de impacto. Decorativa:
  * el texto del hero la explica. Entra con el hero (`hero-in`) y se traza al cargar.
  */
@@ -86,23 +87,22 @@ export function HeroFigure({ className = "" }: { className?: string }) {
       aria-hidden
       focusable="false"
     >
-      {/* Monograma: origen del flujo, centrado sobre la columna de nodos (§6.9). */}
-      <g className="fig-fade">
-        <rect x={CX - 28} y={2} width={56} height={56} rx={14} className="fill-brand" />
-        <text
-          x={CX}
-          y={40}
-          textAnchor="middle"
-          className="fill-bg font-mono lowercase"
-          fontSize={26}
-          fontWeight={700}
-        >
-          sj
-        </text>
-        <path d={`M${CX - 18} 48h36`} className="stroke-bg" strokeWidth={2} strokeLinecap="round" />
+      {/* Ícono de marca (§3.2): origen del flujo, centrado sobre la columna de nodos (§6.9). */}
+      <g className="fig-fade" transform={`translate(${CX - 28} 2) scale(${56 / 64})`}>
+        <rect width={64} height={64} rx={symbolPath.radius} className="fill-ink-900" />
+        <path
+          d={symbolPath.normal.inputs.d}
+          transform={symbolPath.normal.inputs.transform}
+          className="fill-bg"
+        />
+        <path
+          d={symbolPath.normal.output.d}
+          transform={symbolPath.normal.output.transform}
+          className="fill-brand-on-ink"
+        />
       </g>
 
-      {/* El monograma entra al flujo: "yo" → descubro. */}
+      {/* El ícono entra al flujo: "yo" → descubro. */}
       <FigConnector
         d={`M${CX} 58V${YS[0] - 2}`}
         head={{ x: CX, y: YS[0] - 2, dir: "down" }}

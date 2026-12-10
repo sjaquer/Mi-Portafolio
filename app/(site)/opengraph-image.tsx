@@ -1,14 +1,15 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { profile } from "@/content/profile";
-import { ogContentType, ogSize, renderOg } from "@/lib/og";
+import { ogSize } from "@/lib/og";
 
+// Vista previa del portafolio generada en Google Flow (docs/14-PIEZAS-FLOW.md). Lleva el cargo
+// y la frase dibujados: si cambian en content/profile.ts, hay que regenerarla.
 export const alt = `${profile.name} — ${profile.role}`;
 export const size = ogSize;
-export const contentType = ogContentType;
+export const contentType = "image/jpeg";
 
-export default function Image() {
-  return renderOg({
-    label: "Producto digital · Desarrollo web · Automatización",
-    title: "Entiendo el problema. Construyo el producto.",
-    description: profile.tagline,
-  });
+export default async function Image() {
+  const file = await readFile(join(process.cwd(), "public/brand/og/inicio.jpg"));
+  return new Response(file, { headers: { "content-type": contentType } });
 }

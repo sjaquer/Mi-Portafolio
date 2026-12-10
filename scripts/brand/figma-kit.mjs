@@ -1,4 +1,4 @@
-// Kit de marca para Figma (03-DESIGN.md §3–§12.9, v7.0): un SVG por tablero, con textos vivos
+// Kit de marca para Figma (03-DESIGN.md §3–§12.9, v9.0): un SVG por tablero, con textos vivos
 // (Plus Jakarta Sans / DM Sans / IBM Plex Mono), capas con nombre (id → nombre de capa en Figma)
 // y fondos e imágenes en capas separadas. Arrastra los SVG a Figma: todo queda editable.
 // Uso: node scripts/brand/figma-kit.mjs  →  design/figma/*.svg
@@ -7,33 +7,36 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const OUT = "design/figma";
 mkdirSync(OUT, { recursive: true });
 
+// Paleta v10.0 (app/tokens.css). Los nombres antiguos (marino*, azul*) se conservan como
+// claves para no reescribir los tableros: ahora apuntan a tinta y cobalto (03-DESIGN.md §4, v9.0).
 const C = {
-  papel: "#F8F9FC",
-  blanco: "#FFFFFF",
-  gris50: "#EFF2F8",
-  gris100: "#DCE2EE",
-  gris400: "#7B8499",
-  gris500: "#5B657E",
-  gris700: "#333C52",
-  tinta: "#0F1424",
-  noche: "#0C1124",
-  marino50: "#EEF2FF",
-  marino100: "#C7D2FE",
-  marino300: "#818CF8",
-  marino500: "#4338CA",
-  marino700: "#312E81",
-  marino900: "#0D1126",
-  azul50: "#EEF2FF",
-  azul600: "#4F46E5",
-  azul700: "#4338CA",
-  cian: "#0E7490",
-  cianOsc: "#22D3EE",
+  papel: "#FAFAFB", // bg
+  blanco: "#FFFFFF", // surface
+  gris50: "#F3F4F6", // surface-muted
+  gris100: "#E5E7EB", // border
+  gris400: "#9CA3AF", // chart-other · reglas
+  gris500: "#6B7280", // ink-500
+  gris700: "#374151", // ink-700
+  tinta: "#0B0D12", // ink-900 · identidad
+  noche: "#0A0C10", // bg oscuro
+  marino50: "#EFF6FF", // accent-50
+  marino100: "#CBD5E1", // ink-700 oscuro: texto secundario sobre tinta
+  marino300: "#94A3B8", // ink-500 oscuro: texto terciario sobre tinta
+  marino500: "#1D4ED8", // accent-700
+  marino700: "#0B0D12", // identidad = tinta
+  marino900: "#0B0D12", // fondo de piezas oscuras = tinta
+  azul50: "#EFF6FF",
+  azul600: "#2563EB", // cobalto
+  azul700: "#1D4ED8",
+  cobaltoClaro: "#3B82F6", // cobalto sobre tinta
+  cian: "#0284C7",
+  cianOsc: "#38BDF8",
   verde: "#047857",
   verdeOsc: "#34D399",
   ambar: "#B45309",
-  rojo: "#BE123C",
-  chart1: "#4F46E5",
-  chart2: "#0891B2",
+  rojo: "#E11D48",
+  chart1: "#2563EB",
+  chart2: "#0284C7",
   chart3: "#059669",
 };
 const DISPLAY = "Plus Jakarta Sans";
@@ -44,8 +47,13 @@ const MONO = "IBM Plex Mono";
 const paths = readFileSync("components/brand/paths.ts", "utf8");
 const pick = (key) => paths.match(new RegExp(`${key}: "([^"]+)"`))[1];
 const WORDMARK = { viewBox: pick("viewBox"), d: pick("  d") };
-const MONO_LETTERS = pick("letters");
-const MONO_RULE = pick("rule");
+const SYMBOL = JSON.parse(readFileSync("scripts/brand/symbol-paths.json", "utf8"));
+/** Las dos formas del símbolo (calcadas del ícono de Flow) en la retícula de 64 u. */
+const symbolPaths = (fg, out, small = false) => {
+  const v = small ? SYMBOL.small : SYMBOL.normal;
+  return `<path id="Entradas" transform="${v.inputs.transform}" d="${v.inputs.d}" fill="${fg}"/>
+    <path id="Salida" transform="${v.output.transform}" d="${v.output.d}" fill="${out}"/>`;
+};
 
 // Rol y frase desde la fuente única (content/profile.ts), como el sitio.
 const profileSrc = readFileSync("content/profile.ts", "utf8");
@@ -108,13 +116,13 @@ function text(
 const rect = (id, x, y, w, h, fill, extra = "") =>
   `<rect id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 
-/** Monograma (§3.2) como grupo editable, con el texto en contornos. */
-function monogram(id, x, y, size, { bg = C.marino700, fg = C.papel } = {}) {
+/** Ícono «Convergencia» (§3.2, v9.0) como grupo editable. A 32 px o menos, trazo grueso. */
+function monogram(id, x, y, size, { bg = C.tinta, fg = C.papel, out } = {}) {
   const s = size / 64;
+  const o = out ?? (bg === C.tinta ? C.cobaltoClaro : C.azul600);
   return `<g id="${id}" transform="translate(${x} ${y}) scale(${s})">
-    <rect id="Fondo" width="64" height="64" rx="14" fill="${bg}"/>
-    <path id="sj" d="${MONO_LETTERS}" fill="${fg}"/>
-    <path id="Regla" d="${MONO_RULE}" stroke="${fg}" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <rect id="Placa" width="64" height="64" rx="${SYMBOL.radius}" fill="${bg}"/>
+    ${symbolPaths(fg, o, size <= 32)}
   </g>`;
 }
 
@@ -169,25 +177,23 @@ board(
   `
 ${rect("Fondo", 0, 0, 1600, 1100, C.papel)}
 ${text("Título", 80, 110, "Logotipo", { size: 48, weight: 600, tracking: -0.02 })}
-${text("Nota", 80, 150, "Wordmark y monograma en contornos (listos para exportar) + versión de texto vivo para editar.", { size: 18, fill: C.gris500 })}
+${text("Nota", 80, 150, "Ícono «Convergencia» + wordmark en contornos (listos para exportar) y wordmark en texto vivo para editar.", { size: 18, fill: C.gris500 })}
 ${text("Etiqueta wordmark", 80, 240, "Wordmark principal · Plus Jakarta Sans 600 · tracking −0,02 em", { size: 14, family: MONO, fill: C.gris500, upper: true, tracking: 0.06 })}
 ${wordmark("Wordmark · contornos · tinta", 80, 270, 60, C.tinta)}
 ${text("Wordmark · texto vivo", 80, 430, "Sebastián Jaque", { size: 78, weight: 600, family: DISPLAY, tracking: -0.02 })}
-<g id="Wordmark · sobre índigo">${rect("Fondo índigo", 860, 260, 660, 220, C.marino700, 'rx="16"')}${wordmark("Wordmark · papel", 905, 340, 60, C.papel)}</g>
+<g id="Logo horizontal · sobre tinta">${rect("Fondo tinta", 860, 260, 660, 220, C.tinta, 'rx="16"')}${monogram("Ícono", 900, 322, 96, { bg: C.papel, fg: C.tinta })}${wordmark("Wordmark · papel", 1020, 352, 34, C.papel)}</g>
 ${text("Etiqueta compacto", 80, 560, "Wordmark compacto · IBM Plex Mono 500", { size: 14, family: MONO, fill: C.gris500, upper: true, tracking: 0.06 })}
-${text("Compacto · texto vivo", 80, 640, "sjaquer", { size: 64, weight: 500, family: MONO, fill: C.marino700 })}
-${text("Etiqueta monograma", 80, 760, "Monograma 64 × 64 · radio 14 · regla de 3 marcas (§3.2)", { size: 14, family: MONO, fill: C.gris500, upper: true, tracking: 0.06 })}
-${monogram("Monograma · positivo", 80, 800, 192)}
-${monogram("Monograma · negativo", 320, 800, 192, { bg: C.blanco, fg: C.marino700 })}
-${monogram("Monograma · monocromo", 560, 800, 192, { bg: C.tinta, fg: C.blanco })}
-<g id="Monograma · texto vivo (editable)">
-  <rect id="Fondo" x="800" y="800" width="192" height="192" rx="42" fill="${C.marino700}"/>
-  ${text("sj", 850, 912, "sj", { size: 78, weight: 600, family: MONO, fill: C.papel })}
-  ${ruler("Regla", 845, 930, 40, { step: 18, color: C.papel, stroke: 6, short: 12, long: 18 })}
+${text("Compacto · texto vivo", 80, 640, "sjaquer", { size: 64, weight: 500, family: MONO, fill: C.tinta })}
+${text("Etiqueta ícono", 80, 760, "Ícono 64 × 64 u · radio 13,5 · generado en Flow · trazo grueso a ≤ 32 px (§3.2)", { size: 14, family: MONO, fill: C.gris500, upper: true, tracking: 0.06 })}
+${monogram("Ícono · positivo", 80, 800, 192)}
+${monogram("Ícono · negativo", 320, 800, 192, { bg: C.blanco, fg: C.tinta })}
+${monogram("Ícono · monocromo", 560, 800, 192, { bg: C.tinta, fg: C.blanco, out: C.blanco })}
+<g id="Símbolo sin placa">
+  <g transform="translate(800 800) scale(3)">${symbolPaths(C.tinta, C.azul600)}</g>
 </g>
 <g id="Tamaños mínimos">
   ${monogram("Favicon 32", 1100, 830, 32)}${monogram("Favicon 16", 1150, 846, 16)}
-  ${text("Nota tamaños", 1100, 900, ["Mínimo: 16 px (favicon).", "Bajo 24 px se quita la regla."], { size: 16, fill: C.gris500, lh: 1.5 })}
+  ${text("Nota tamaños", 1100, 900, ["Mínimo: 16 px (favicon).", "A 32 px o menos, trazo grueso."], { size: 16, fill: C.gris500, lh: 1.5 })}
 </g>
 `,
 );
@@ -195,42 +201,40 @@ ${monogram("Monograma · monocromo", 560, 800, 192, { bg: C.tinta, fg: C.blanco 
 // ── 02 · Color (§4) ─────────────────────────────────────────────────────────
 const swatches = [
   [
-    "Principales (v7.0)",
+    "Principales (v10.0)",
     [
       ["Papel", C.papel],
       ["Tinta", C.tinta],
-      ["Índigo Profundo", C.marino700],
-      ["Índigo Eléctrico", C.azul600],
-      ["Cian Luminoso", C.cian],
+      ["Cobalto", C.azul600],
+      ["Cobalto sobre tinta", C.cobaltoClaro],
       ["Esmeralda", C.verde],
     ],
   ],
   [
     "Neutros",
     [
-      ["gris-0", C.blanco],
-      ["gris-50", C.gris50],
-      ["gris-100", C.gris100],
-      ["gris-400", C.gris400],
-      ["gris-500", C.gris500],
-      ["gris-700", C.gris700],
+      ["surface", C.blanco],
+      ["surface-muted", C.gris50],
+      ["border", C.gris100],
+      ["chart-other", C.gris400],
+      ["ink-500", C.gris500],
+      ["ink-700", C.gris700],
     ],
   ],
   [
-    "Índigo y Noche",
+    "Cobalto y noche",
     [
-      ["indigo-50", C.marino50],
-      ["indigo-200", C.marino100],
-      ["indigo-400", C.marino300],
-      ["indigo-700", C.marino500],
-      ["indigo-900", C.marino700],
+      ["accent-50", C.azul50],
+      ["accent-700", C.azul700],
+      ["ink-700 oscuro", C.marino100],
+      ["ink-500 oscuro", C.marino300],
       ["noche", C.noche],
     ],
   ],
   [
     "Cian y estado",
     [
-      ["cian claro", C.cian],
+      ["cian (gráfico)", C.cian],
       ["cian oscuro", C.cianOsc],
       ["esmeralda oscuro", C.verdeOsc],
       ["ámbar", C.ambar],
@@ -240,14 +244,14 @@ const swatches = [
   [
     "Gráficos (§9)",
     [
-      ["serie 1 (índigo)", C.chart1],
+      ["serie 1 (cobalto)", C.chart1],
       ["serie 2 (cian)", C.chart2],
       ["serie 3 (esmeralda)", C.chart3],
       ["otros", C.gris400],
     ],
   ],
 ];
-let colorBody = `${rect("Fondo", 0, 0, 1600, 1300, C.papel)}${text("Título", 80, 110, "Color · v7.0", { size: 48, weight: 600, family: DISPLAY, tracking: -0.02 })}`;
+let colorBody = `${rect("Fondo", 0, 0, 1600, 1300, C.papel)}${text("Título", 80, 110, "Color · v10.0", { size: 48, weight: 600, family: DISPLAY, tracking: -0.02 })}`;
 swatches.forEach(([group, items], gi) => {
   const y = 190 + gi * 215;
   colorBody += `<g id="${group}">${text("Grupo", 80, y, group, { size: 14, family: MONO, fill: C.gris500, upper: true, tracking: 0.06 })}`;
@@ -348,7 +352,7 @@ function post(file, dark) {
     file,
     1080,
     1350,
-    `Post 4:5 · ${dark ? "marino" : "papel"}`,
+    `Post 4:5 · ${dark ? "tinta" : "papel"}`,
     `
 ${rect("Fondo", 0, 0, 1080, 1350, bg)}
 <g id="Header">${text("Pilar", 80, 120, "Automatización", { size: 22, weight: 500, family: MONO, fill: sub, upper: true, tracking: 0.06 })}${monogram("Monograma", 960, 88, 40, dark ? { bg: C.papel, fg: C.marino700 } : {})}</g>
