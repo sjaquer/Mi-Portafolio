@@ -5,3 +5,7 @@ package-lock.json
 public
 components/brand/paths.ts
 pnpm-lock.yaml
+
+# Textos en MDX: Prettier solo entiende MDX v1 y puede romper el JSX; se editan a mano.
+content/**/*.mdx
+privado

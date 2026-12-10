@@ -10,7 +10,7 @@
 
 | Dimensión | Estado | Detalle |
 |---|---|---|
-| **Posicionamiento** | ✅ Consolidado | Analista de Producto / Product Engineer (Junior). Vía de marketing/MarTech totalmente descartada. |
+| **Posicionamiento** | ✅ Consolidado | Product Engineer: apps internas y automatización. Vía de marketing descartada. |
 | **Experiencia Freelance** | ✅ Sincronizada | Dearel integrado dentro de Freelance (Jun 2025 – Actualidad), junto con LogINV y PrestaFacilito. |
 | **Permiso institucional** | ✅ Confirmado | Autorización de Desarrollo Profesional y Alumni UWiener (`institutionalPermission = true`). |
 | **CV y fuente única** | ✅ Alineados | Word (`.docx`), PDF (`.pdf`), `content/profile.ts` y `/cv` idénticos. |

@@ -9,14 +9,23 @@ import { cvPdfPath } from "@/lib/cv-path";
  * Se ejecuta una vez, cuando el navegador está inactivo: no compite con la carga.
  */
 
+// Mismos valores que app/tokens.css: la consola no lee variables CSS.
 const C = {
-  marino: "#312E81",
-  papel: "#F8F9FC",
-  azul: "#818CF8",
-  verde: "#34D399",
-  gris: "#8E9AB8",
+  tinta: "#0B0D12",
+  papel: "#FAFAFB",
+  cobalto: "#3B82F6",
+  gris: "#6B7280",
 };
-const mono = "font-family: 'IBM Plex Mono', ui-monospace, monospace";
+const mono = "font-family: ui-monospace, 'IBM Plex Mono', monospace";
+
+/** Datos de content/profile.ts, pasados desde el servidor para no sumar el perfil al JS. */
+interface Props {
+  name: string;
+  role: string;
+  email: string;
+  linkedin: string;
+}
+let contact: Pick<Props, "email" | "linkedin">;
 
 type Entry = Record<string, unknown>;
 
@@ -70,7 +79,7 @@ const api = {
     console.log(
       "%csj.ayuda()%c       esta lista\n%csj.rendimiento()%c LCP, CLS, TTFB y peso medidos en tu navegador\n%csj.eventos()%c     lo que este sitio envía al dataLayer (sin datos personales)\n%csj.stack()%c       cómo está construido\n%csj.contacto()%c    dónde escribirme\n%csj.cv()%c          abrir el CV en PDF",
       ...Array.from({ length: 6 }).flatMap(() => [
-        `${mono}; color: ${C.azul}; font-weight: 600`,
+        `${mono}; color: ${C.cobalto}; font-weight: 600`,
         `${mono}; color: ${C.gris}`,
       ]),
     );
@@ -108,8 +117,8 @@ const api = {
   },
   contacto() {
     console.log(
-      `%c✉  sjaquer@outlook.es\n→  ${location.origin}/contacto\n→  https://www.linkedin.com/in/sjaquer`,
-      `${mono}; color: ${C.papel}; background: ${C.marino}; padding: 8px 12px; border-radius: 6px; line-height: 1.8`,
+      `%c✉  ${contact.email}\n→  ${location.origin}/contacto\n→  ${contact.linkedin}`,
+      `${mono}; color: ${C.papel}; background: ${C.tinta}; padding: 8px 12px; border-radius: 6px; line-height: 1.8`,
     );
     return "Respondo en 1 a 2 días hábiles.";
   },
@@ -119,8 +128,9 @@ const api = {
   },
 };
 
-export function ConsoleGreeting() {
+export function ConsoleGreeting({ name, role, email, linkedin }: Props) {
   useEffect(() => {
+    contact = { email, linkedin };
     const w = window as unknown as { sj?: typeof api; __sjGreeted?: boolean };
     if (w.__sjGreeted) return;
     w.__sjGreeted = true;
@@ -129,21 +139,20 @@ export function ConsoleGreeting() {
 
     const greet = () => {
       console.log(
-        "%c sj %c Sebastián Jaque · desarrollo web, automatización e integraciones ",
-        `${mono}; background: ${C.marino}; color: ${C.papel}; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 6px 0 0 6px`,
-        `${mono}; background: ${C.papel}; color: ${C.marino}; font-size: 12px; padding: 7px 10px; border-radius: 0 6px 6px 0; border: 1px solid ${C.marino}`,
+        `%c ${name} %c ${role} `,
+        `${mono}; background: ${C.tinta}; color: ${C.papel}; font-weight: 700; font-size: 13px; padding: 6px 10px; border-radius: 6px 0 0 6px`,
+        `${mono}; background: ${C.cobalto}; color: ${C.papel}; font-size: 12px; padding: 7px 10px; border-radius: 0 6px 6px 0`,
       );
       console.log(
-        "%c¿Inspeccionando el código? Bien: aquí no hay nada que esconder.\n%cEste sitio es estático, accesible y medido con consentimiento. Escribe %csj.ayuda()%c para explorarlo desde la consola.",
-        `font-size: 13px; font-weight: 600; color: ${C.verde}`,
+        "%cEste sitio es estático, accesible y mide solo con tu consentimiento. Escribe %csj.ayuda()%c para explorarlo desde la consola.",
         `font-size: 12px; color: ${C.gris}; line-height: 1.6`,
-        `${mono}; font-size: 12px; color: ${C.azul}; font-weight: 600`,
+        `${mono}; font-size: 12px; color: ${C.cobalto}; font-weight: 600`,
         `font-size: 12px; color: ${C.gris}`,
       );
     };
     const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
     idle(greet);
-  }, []);
+  }, [name, role, email, linkedin]);
 
   return null;
 }

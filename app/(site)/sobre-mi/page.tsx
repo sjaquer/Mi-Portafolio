@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Sobre mí",
   description:
-    "Product Engineer junior con formación en negocios: construyo apps y automatizaciones que simplifican procesos, pensadas para quien las usa, y mido si funcionan.",
+    "Product Engineer con formación en negocios: construyo apps y automatizaciones que simplifican procesos, pensadas para quien las usa, y mido si funcionan.",
   path: "/sobre-mi",
 });
 
@@ -63,19 +63,19 @@ export default function SobreMiPage() {
               </p>
               <p>
                 Hoy soy el único desarrollador de la Dirección de Desarrollo Profesional y Alumni:
-                construí la plataforma de empleabilidad, que reemplazó tres herramientas de terceros,
-                y ahora construyo el motor de comunicación con estudiantes. Antes, en Big Jack
-                Burgers, hice de todo un poco entre operaciones, sistemas y marketing, y construí el
-                sistema de pedidos y cocina en tiempo real. Como freelance, conecté Shopify, un CRM y
-                Google Sheets para una tienda retail, y desarrollé sistemas de inventario (LogINV) y
-                cobranzas (PrestaFacilito).
+                construí la plataforma de empleabilidad, que reemplazó tres herramientas de
+                terceros, y ahora construyo el motor de comunicación con estudiantes. Antes, en Big
+                Jack Burgers, hice de todo un poco entre operaciones, sistemas y marketing, y
+                construí el sistema de pedidos y cocina en tiempo real. Como freelance, conecté
+                Shopify, un CRM y Google Sheets para una tienda retail, y desarrollé sistemas de
+                inventario (LogINV) y cobranzas (PrestaFacilito).
               </p>
               <p>
-                Me defino como Product Engineer: construyo de punta a punta, pero me importa tanto el
-                código como la experiencia de quien usa la herramienta. Por eso también me atrae el
-                análisis de producto: entender dónde se traba alguien, decidir qué construir primero
-                y medir si el cambio funcionó. Mi formación en negocios hace que empiece preguntando
-                qué tiene que cambiar y cómo lo vamos a medir. El código viene después.
+                Me defino como Product Engineer: construyo de punta a punta, pero me importa tanto
+                el código como la experiencia de quien usa la herramienta. Por eso también me atrae
+                el análisis de producto: entender dónde se traba alguien, decidir qué construir
+                primero y medir si el cambio funcionó. Mi formación en negocios hace que empiece
+                preguntando qué tiene que cambiar y cómo lo vamos a medir. El código viene después.
               </p>
             </div>
           </div>
@@ -92,7 +92,12 @@ export default function SobreMiPage() {
       </Section>
 
       <Section aria-labelledby="como-trabajo" className="border-t border-border">
-        <SectionHeader id="como-trabajo" label="Cómo trabajo" title="Cuatro principios" tone="accent" />
+        <SectionHeader
+          id="como-trabajo"
+          label="Cómo trabajo"
+          title="Cuatro principios"
+          tone="accent"
+        />
         <ol className="grid gap-6 md:grid-cols-2">
           {principles.map((p) => (
             <li
@@ -124,9 +129,10 @@ export default function SobreMiPage() {
         <Container>
           <div className="reveal glass-panel flex flex-col gap-5 rounded-lg p-6 md:flex-row md:items-center md:justify-between lg:p-8">
             <p className="max-w-prose text-lead text-ink-900">
-              Si tu equipo necesita convertir un proceso complejo en producto funcional, conversemos.
+              Si tu equipo necesita convertir un proceso complejo en producto funcional,
+              conversemos.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+            <div className="flex flex-col gap-3 sm:shrink-0 sm:flex-row">
               <CvButton location="about" variant="secondary" />
               <Button
                 href="/contacto"

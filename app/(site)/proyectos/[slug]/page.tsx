@@ -102,8 +102,9 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
           <header className="grid gap-7 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="mb-3 text-label-mono text-ink-500">
-                Caso · <span className={toneText[caseTypeTone[c.type]]}>{caseTypeLabel[c.type]}</span>{" "}
-                · {c.year}
+                Caso ·{" "}
+                <span className={toneText[caseTypeTone[c.type]]}>{caseTypeLabel[c.type]}</span> ·{" "}
+                {c.year}
               </p>
               <h1 className="max-w-prose text-h1">{c.title}</h1>
               {/* Resumen en 3 piezas (06-CONTENIDO.md §4.2): antes → qué construí → resultado (a la derecha). */}

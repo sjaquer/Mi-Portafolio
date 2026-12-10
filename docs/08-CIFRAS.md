@@ -1,4 +1,4 @@
-# 12 · Plan de medición de proyectos (para poder mostrar cifras)
+# 08 · Cifras: de dónde sale cada número y cómo medir el resto
 
 Fecha: 7 dic 2026. Contexto: casi ningún resultado está medido. Este plan dice **qué contar en cada proyecto, cómo sacarlo y cómo mostrarlo** sin inflar nada.
 Las consultas se escribieron leyendo los esquemas de los repos locales (`Empleakit-Wiener`, `difusion`, `big-jack-rp`). Las corres tú, en modo solo lectura. Revisa los nombres de columna antes de ejecutar.

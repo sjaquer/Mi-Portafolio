@@ -22,7 +22,7 @@ export interface Note {
   pillar: Pillar;
   /**
    * Imagen de portada (v4.2): ruta en /public, p. ej. "/img/notas/<slug>.webp".
-   * Si falta, la cabecera usa el motivo gráfico del pilar. Prompts en docs/08-PROMPTS-IMAGENES.md.
+   * Si falta, la cabecera usa el motivo gráfico del pilar. Piezas en docs/05-PIEZAS-FLOW.md.
    */
   cover?: string;
   /** Texto alternativo de la portada (obligatorio si hay `cover`). */
@@ -107,8 +107,7 @@ const allNotes: Note[] = [
     date: "2026-10-13",
     pillar: "construyendo",
     cover: "/img/proyectos/difusion-correo-wiener/04-dashboards.webp",
-    coverAlt:
-      "Tablero de indicadores de empleabilidad y análisis de encuestas de egresados.",
+    coverAlt: "Tablero de indicadores de empleabilidad y análisis de encuestas de egresados.",
   },
   {
     slug: "robot-sunat-playwright",
@@ -118,8 +117,7 @@ const allNotes: Note[] = [
     date: "2026-10-13",
     pillar: "pymes",
     cover: "/img/notas/robot-sunat-playwright.webp",
-    coverAlt:
-      "Flujo escalonado de automatización con un punto de control y verificación humana.",
+    coverAlt: "Flujo escalonado de automatización con un punto de control y verificación humana.",
   },
   {
     slug: "postgresql-vs-firestore",
@@ -173,8 +171,7 @@ const allNotes: Note[] = [
     date: "2026-10-12",
     pillar: "construyendo",
     cover: "/img/notas/por-que-redisene-mi-portafolio.webp",
-    coverAlt:
-      "Comparativa antes y después con cuadrícula ordenada y cota de medición técnica.",
+    coverAlt: "Comparativa antes y después con cuadrícula ordenada y cota de medición técnica.",
   },
 ];
 

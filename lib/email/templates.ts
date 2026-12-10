@@ -2,9 +2,9 @@ import { profile } from "@/content/profile";
 import { cvPdfPath } from "@/lib/cv-path";
 
 /**
- * Correos del formulario de contacto con la línea gráfica de 03-DESIGN.md
- * (§4 color, §5 tipografía, §6.1 regla de medición, §13.4 firma), adaptada a correo:
- * tablas, estilos en línea, 600 px de ancho y fuentes con alternativas seguras.
+ * Correos del formulario de contacto (03-DESIGN.md §13.4): una columna de 600 px, una imagen de
+ * cabecera generada en Flow (sin texto dentro), un título, un solo botón y firma. Tablas y estilos
+ * en línea porque los clientes de correo no leen variables CSS.
  */
 
 export type ContactReason = "empleo" | "proyecto" | "otro";
@@ -28,21 +28,21 @@ const reasonLabel: Record<ContactReason, string> = {
   otro: "Otro",
 };
 
-// Tokens de marca en hex: los clientes de correo no entienden variables CSS.
+// Mismos valores que app/tokens.css (tema claro).
 const C = {
-  papel: "#F8F9FC",
-  blanco: "#FFFFFF",
-  gris50: "#EFF2F8",
-  gris100: "#DCE2EE",
-  gris500: "#5B657E",
-  gris700: "#333C52",
-  tinta: "#0F1424",
-  marino: "#312E81",
-  azul: "#4F46E5",
+  bg: "#FAFAFB",
+  surface: "#FFFFFF",
+  border: "#E5E7EB",
+  ink900: "#0B0D12",
+  ink700: "#374151",
+  ink500: "#6B7280",
+  accent: "#2563EB",
 };
-const SANS = "'DM Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const MONO = "'IBM Plex Mono', Menlo, Consolas, 'Courier New', monospace";
+const BODY = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+const DISPLAY = `'Plus Jakarta Sans', ${BODY}`;
+
 const ASSET = `${profile.siteUrl}/brand/email`;
+const host = new URL(profile.siteUrl).host;
 
 const esc = (s: string) =>
   s.replace(
@@ -52,22 +52,47 @@ const esc = (s: string) =>
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
-/** Etiqueta mono en mayúsculas (§5.3). */
-const label = (text: string) =>
-  `<p style="margin:0 0 12px;font-family:${MONO};font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:${C.gris500};">${esc(text)}</p>`;
+// ── Piezas ───────────────────────────────────────────────────────────────────
+// Ritmo vertical en múltiplos de 8: 8 dentro de un grupo, 24 entre grupos, 32 antes de la firma.
 
-/** Botón: primario (azul acción) o secundario (borde), §19.1. */
-const button = (href: string, text: string, variant: "primary" | "secondary" = "primary") => {
-  const primary = variant === "primary";
-  return `<a href="${href}" style="display:inline-block;padding:12px 20px;border-radius:10px;font-family:${SANS};font-size:15px;font-weight:600;text-decoration:none;${
-    primary
-      ? `background:${C.azul};color:${C.blanco};border:1px solid ${C.azul};`
-      : `background:${C.blanco};color:${C.tinta};border:1px solid #7B8499;`
-  }">${esc(text)}</a>`;
-};
+const eyebrow = (text: string) =>
+  `<p style="margin:0 0 8px;font-family:${BODY};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${C.ink500};">${esc(text)}</p>`;
 
-/** Marco común: papel, tarjeta blanca de 600 px, cabecera con monograma y pie con la regla. */
-function layout({ preheader, body, footer }: { preheader: string; body: string; footer: string }) {
+const title = (text: string) =>
+  `<h1 style="margin:0 0 16px;font-family:${DISPLAY};font-size:26px;line-height:32px;font-weight:600;letter-spacing:-0.02em;color:${C.ink900};">${esc(text)}</h1>`;
+
+const paragraph = (html: string, margin = "0 0 24px") =>
+  `<p style="margin:${margin};font-family:${BODY};font-size:16px;line-height:26px;color:${C.ink700};">${html}</p>`;
+
+/** Mensaje citado: una línea a la izquierda, sin caja. */
+const quote = (text: string) =>
+  `<div style="margin:0 0 24px;padding:0 0 0 16px;border-left:2px solid ${C.border};font-family:${BODY};font-size:15px;line-height:24px;color:${C.ink900};white-space:pre-wrap;">${esc(text)}</div>`;
+
+const link = (href: string, text: string, color: string = C.accent) =>
+  `<a href="${href}" style="color:${color};text-decoration:underline;text-underline-offset:3px;">${esc(text)}</a>`;
+
+/** Botón único por correo (§19.1). La celda con color lo mantiene visible en Outlook. */
+const button = (href: string, text: string) =>
+  `<table role="presentation" class="btn" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="${C.accent}" style="border-radius:8px;">
+  <a href="${href}" style="display:inline-block;padding:14px 24px;font-family:${BODY};font-size:15px;line-height:20px;font-weight:600;color:${C.surface};text-decoration:none;">${esc(text)}</a>
+</td></tr></table>`;
+
+const signature = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:32px;">
+  <tr><td style="padding-top:24px;border-top:1px solid ${C.border};font-family:${BODY};">
+    <p style="margin:0;font-family:${DISPLAY};font-size:15px;line-height:22px;font-weight:600;color:${C.ink900};">${esc(profile.name)}</p>
+    <p style="margin:0;font-size:13px;line-height:20px;color:${C.ink500};">${esc(profile.role)}</p>
+    <p style="margin:8px 0 0;font-size:13px;line-height:20px;">${link(profile.siteUrl, host)}&nbsp;&nbsp;·&nbsp;&nbsp;${link(profile.links.linkedin, "LinkedIn")}</p>
+  </td></tr>
+</table>`;
+
+interface Layout {
+  preheader: string;
+  header: { file: "confirmacion" | "notificacion"; alt: string };
+  body: string;
+  footer: string;
+}
+
+function layout({ preheader, header, body, footer }: Layout) {
   return `<!doctype html>
 <html lang="es-PE">
 <head>
@@ -76,25 +101,28 @@ function layout({ preheader, body, footer }: { preheader: string; body: string; 
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>${esc(profile.name)}</title>
+<style>
+@font-face{font-family:'DM Sans';src:url('${ASSET}/dm-sans.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Plus Jakarta Sans';src:url('${ASSET}/plus-jakarta.woff2') format('woff2');font-weight:200 800}
+@media only screen and (max-width:480px){
+  .wrap{padding:16px 8px!important}
+  .content{padding:24px 20px!important}
+  .btn,.btn a{width:100%!important;box-sizing:border-box}
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background:${C.papel};">
+<body style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.papel};">
-  <tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};">
+  <tr><td align="center" class="wrap" style="padding:32px 16px;">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
-      <tr><td style="padding:0 0 20px;">
-        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td style="padding-right:12px;"><img src="${ASSET}/monograma.png" width="32" height="32" alt="Sebastián Jaque" style="display:block;border:0;border-radius:8px;"></td>
-          <td style="font-family:${SANS};font-size:15px;font-weight:600;color:${C.tinta};">${esc(profile.name)}</td>
-        </tr></table>
+      <tr><td style="background:${C.surface};border:1px solid ${C.border};border-radius:12px;overflow:hidden;">
+        <img src="${ASSET}/${header.file}.jpg" width="600" height="150" alt="${esc(header.alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:11px 11px 0 0;background:${C.ink900};color:${C.surface};font-family:${BODY};font-size:14px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="content" style="padding:32px 40px 40px;">
+          ${body}
+        </td></tr></table>
       </td></tr>
-      <tr><td style="background:${C.blanco};border:1px solid ${C.gris100};border-radius:16px;padding:32px 24px;font-family:${SANS};color:${C.gris700};font-size:16px;line-height:1.6;">
-        ${body}
-      </td></tr>
-      <tr><td style="padding:24px 4px 0;">
-        <img src="${ASSET}/regla.png" width="552" height="12" alt="" style="display:block;width:100%;max-width:552px;height:auto;border:0;">
-      </td></tr>
-      <tr><td style="padding:16px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.gris500};">
+      <tr><td style="padding:16px 8px 0;font-family:${BODY};font-size:12px;line-height:18px;color:${C.ink500};">
         ${footer}
       </td></tr>
     </table>
@@ -104,20 +132,9 @@ function layout({ preheader, body, footer }: { preheader: string; body: string; 
 </html>`;
 }
 
-/** Firma de correo (§13.4). */
-const signature = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:1px solid ${C.gris100};">
-  <tr><td style="padding-top:20px;font-family:${SANS};">
-    <p style="margin:0;font-size:15px;font-weight:600;color:${C.tinta};">${esc(profile.name)}</p>
-    <p style="margin:2px 0 0;font-size:13px;color:${C.gris500};">${esc(profile.role)}</p>
-    <p style="margin:8px 0 0;font-size:13px;">
-      <a href="${profile.siteUrl}" style="color:${C.azul};text-decoration:none;">sjaquer.is-a.dev</a>
-      <span style="color:${C.gris100};">&nbsp;·&nbsp;</span>
-      <a href="${profile.links.linkedin}" style="color:${C.azul};text-decoration:none;">LinkedIn</a>
-    </p>
-  </td></tr>
-</table>`;
+// ── Correos ──────────────────────────────────────────────────────────────────
 
-/** Notificación para Sebastián: quién escribió, por qué y el mensaje. */
+/** Aviso para mí: quién escribió, el mensaje y un botón para responder. */
 export function notificationEmail(m: ContactMessage, receivedAt = new Date()): EmailContent {
   const reason = reasonLabel[m.reason];
   const when = receivedAt.toLocaleString("es-PE", {
@@ -125,89 +142,62 @@ export function notificationEmail(m: ContactMessage, receivedAt = new Date()): E
     dateStyle: "long",
     timeStyle: "short",
   });
-  const replyHref = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(`Re: tu mensaje (${reason}) en ${new URL(profile.siteUrl).host}`)}`;
-  const row = (term: string, value: string) =>
-    `<tr><td style="padding:10px 0;border-bottom:1px solid ${C.gris100};font-family:${MONO};font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:${C.gris500};width:96px;vertical-align:top;">${term}</td><td style="padding:10px 0;border-bottom:1px solid ${C.gris100};font-family:${SANS};font-size:15px;color:${C.tinta};">${value}</td></tr>`;
+  const replyHref = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(`Re: tu mensaje en ${host}`)}`;
 
   const body = `
-    ${label(`Nuevo mensaje · ${reason}`)}
-    <h1 style="margin:0 0 20px;font-family:${SANS};font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;color:${C.tinta};">${esc(m.name)} te escribió</h1>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
-      ${row("Nombre", esc(m.name))}
-      ${row("Email", `<a href="mailto:${esc(m.email)}" style="color:${C.azul};text-decoration:none;">${esc(m.email)}</a>`)}
-      ${row("Motivo", reason)}
-    </table>
-    ${label("Mensaje")}
-    <div style="background:${C.gris50};border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;color:${C.tinta};white-space:pre-wrap;">${esc(m.message)}</div>
-    <p style="margin:28px 0 0;">${button(replyHref, `Responder a ${firstName(m.name)}`)}</p>`;
+    ${eyebrow(`Nuevo mensaje · ${reason}`)}
+    ${title(`${m.name} te escribió`)}
+    ${paragraph(`${link(`mailto:${esc(m.email)}`, m.email)}<br><span style="color:${C.ink500};font-size:14px;">${esc(when)}</span>`)}
+    ${quote(m.message)}
+    ${button(replyHref, `Responder a ${firstName(m.name)}`)}`;
 
   return {
     subject: `[Web] ${reason} — ${m.name}`,
     html: layout({
-      preheader: `${reason}: ${m.message.slice(0, 90)}`,
+      preheader: m.message.slice(0, 90),
+      header: { file: "notificacion", alt: "Nuevo mensaje del formulario" },
       body,
-      footer: `Recibido el ${esc(when)} desde el formulario de <a href="${profile.siteUrl}/contacto" style="color:${C.gris500};">${new URL(profile.siteUrl).host}</a>. Responder a este correo escribe directamente a ${esc(m.email)}.`,
+      footer: `Formulario de ${link(`${profile.siteUrl}/contacto`, `${host}/contacto`, C.ink500)}. Si respondes a este correo, le escribes a ${esc(m.email)}.`,
     }),
-    text: `Nuevo mensaje · ${reason}\n\n${m.name} <${m.email}>\nMotivo: ${reason}\nRecibido: ${when}\n\n${m.message}\n\n— Formulario de ${profile.siteUrl}/contacto`,
+    text: `Nuevo mensaje · ${reason}\n\n${m.name} <${m.email}>\n${when}\n\n${m.message}\n\n— Formulario de ${profile.siteUrl}/contacto`,
   };
 }
 
-/**
- * Confirmación automática para quien escribe.
- * Incluye el resumen exacto del mensaje enviado (motivo y texto) y aviso de carpeta de correo no deseado.
- */
+/** Confirmación automática para quien escribe, con la copia exacta de su mensaje. */
 export function confirmationEmail(m: ContactMessage): EmailContent {
   const name = firstName(m.name);
-  const reason = reasonLabel[m.reason];
-  const isJob = m.reason === "empleo";
-  const reasonPhrase =
+  const projects = `${profile.siteUrl}/proyectos?utm_source=email&utm_medium=confirmacion&utm_campaign=contacto`;
+  const cv = `${profile.siteUrl}${cvPdfPath}`;
+  // Con motivo «Empleo» el CV es la acción principal; en el resto, los proyectos.
+  const [primary, secondary] =
     m.reason === "empleo"
-      ? "una oportunidad de empleo"
-      : m.reason === "proyecto"
-        ? "un proyecto"
-        : "tu consulta";
-
-  const row = (term: string, value: string) =>
-    `<tr><td style="padding:10px 0;border-bottom:1px solid ${C.gris100};font-family:${MONO};font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:${C.gris500};width:96px;vertical-align:top;">${term}</td><td style="padding:10px 0;border-bottom:1px solid ${C.gris100};font-family:${SANS};font-size:15px;font-weight:600;color:${C.tinta};">${value}</td></tr>`;
+      ? [
+          { href: cv, text: "Descargar CV" },
+          { href: projects, text: "Ver proyectos" },
+        ]
+      : [
+          { href: projects, text: "Ver proyectos" },
+          { href: cv, text: "Descargar CV" },
+        ];
 
   const body = `
-    ${label("Mensaje recibido")}
-    <h1 style="margin:0 0 16px;font-family:${SANS};font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;color:${C.tinta};">Gracias, ${esc(name)}</h1>
-    <p style="margin:0 0 16px;">Recibí tu mensaje sobre <strong style="color:${C.tinta};">${esc(reasonPhrase)}</strong> y te responderé en un plazo de <strong style="color:${C.tinta};">1 a 2 días hábiles</strong>.</p>
-    
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;margin-bottom:12px;">
-      ${row("Motivo", reason)}
-    </table>
-    ${label("Copia de tu mensaje")}
-    <div style="background:${C.gris50};border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;color:${C.tinta};white-space:pre-wrap;margin-bottom:20px;">${esc(m.message)}</div>
-
-    <div style="background:${C.gris50};border:1px solid ${C.gris100};border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:13px;line-height:1.5;color:${C.gris700};">
-      <strong style="color:${C.tinta};">Aviso:</strong> Si en algún momento no recibes mi respuesta en tu bandeja principal, por favor revisa tu carpeta de <strong>correo no deseado (spam)</strong>.
-    </div>
-
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${C.gris700};">${
-      isJob
-        ? "Mientras tanto, puedes revisar mi CV actualizado o ver mis proyectos y experiencia:"
-        : "Mientras tanto, puedes ver cómo trabajo: cada caso cuenta el problema, las decisiones y lo que cambió, con su base y su periodo."
-    }</p>
-    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-      ${
-        isJob
-          ? `<td style="padding:0 12px 12px 0;">${button(`${profile.siteUrl}${cvPdfPath}`, "Descargar CV", "primary")}</td>
-             <td style="padding:0 0 12px;">${button(`${profile.siteUrl}/proyectos?utm_source=email&utm_medium=confirmacion&utm_campaign=contacto`, "Ver proyectos", "secondary")}</td>`
-          : `<td style="padding:0 12px 12px 0;">${button(`${profile.siteUrl}/proyectos?utm_source=email&utm_medium=confirmacion&utm_campaign=contacto`, "Ver proyectos", "primary")}</td>
-             <td style="padding:0 0 12px;">${button(`${profile.siteUrl}${cvPdfPath}`, "Descargar CV", "secondary")}</td>`
-      }
-    </tr></table>
+    ${eyebrow("Mensaje recibido")}
+    ${title(`Gracias, ${name}`)}
+    ${paragraph("Ya tengo tu mensaje. Te respondo en 1 a 2 días hábiles.")}
+    ${quote(m.message)}
+    ${paragraph("Mientras tanto, en mis proyectos cuento cada problema, lo que decidí y qué cambió.")}
+    ${button(primary.href, primary.text)}
+    ${paragraph(`${link(secondary.href, secondary.text)}`, "16px 0 0")}
     ${signature}`;
 
   return {
-    subject: `Recibí tu mensaje (${reason}) — ${profile.name}`,
+    subject: `Recibí tu mensaje — ${profile.name}`,
     html: layout({
-      preheader: `Recibí tu mensaje sobre ${reasonPhrase}. Te respondo en 1 a 2 días hábiles.`,
+      preheader: "Te respondo en 1 a 2 días hábiles. Aquí va una copia de lo que escribiste.",
+      header: { file: "confirmacion", alt: profile.name },
       body,
-      footer: `Recibes este correo porque escribiste en el formulario de contacto de <a href="${profile.siteUrl}" style="color:${C.gris500};">${new URL(profile.siteUrl).host}</a> con el motivo ${esc(reason)}. No es una lista de envíos: no recibirás más correos automáticos. <a href="${profile.siteUrl}/privacidad" style="color:${C.gris500};">Aviso de privacidad</a>.`,
+      footer: `Recibes este correo porque escribiste en el formulario de ${link(`${profile.siteUrl}/contacto`, host, C.ink500)}. No es una lista de envíos. Si no ves mi respuesta, revisa la carpeta de spam. ${link(`${profile.siteUrl}/privacidad`, "Aviso de privacidad", C.ink500)}.`,
     }),
-    text: `Gracias, ${name}.\n\nRecibí tu mensaje sobre ${reasonPhrase} y te responderé en un plazo de 1 a 2 días hábiles.\n\nCopia de tu mensaje:\nMotivo: ${reason}\nMensaje:\n${m.message}\n\nAviso: Si en algún momento no recibes mi respuesta en tu bandeja principal, por favor revisa tu carpeta de correo no deseado (spam).\n\nMientras tanto:\n→ CV: ${profile.siteUrl}${cvPdfPath}\n→ Proyectos: ${profile.siteUrl}/proyectos\n\n${profile.name}\n${profile.role}\n${profile.siteUrl}`,
+    text: `Gracias, ${name}.\n\nYa tengo tu mensaje. Te respondo en 1 a 2 días hábiles.\n\nLo que escribiste:\n${m.message}\n\n${primary.text}: ${primary.href}\n${secondary.text}: ${secondary.href}\n\nSi no ves mi respuesta, revisa la carpeta de spam.\n\n${profile.name}\n${profile.role}\n${profile.siteUrl}`,
   };
 }

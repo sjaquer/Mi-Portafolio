@@ -1,7 +1,7 @@
 // Vectoriza los íconos generados en Flow calcando sus formas con potrace: no se dibuja nada a
-// mano. Salida: scripts/brand/symbol-paths.json, que usan build-assets.mjs y figma-kit.mjs.
-//   normal ← design/flow/marca/icono.png           (placa redondeada, fondo transparente)
-//   small  ← design/flow/marca/icono-cuadrado.png  (trazo grueso, a sangre: ≤ 32 px)
+// mano. Salida: scripts/brand/symbol-paths.json, que usa build-assets.mjs.
+//   normal ← scripts/brand/fuentes/icono.png           (placa redondeada, fondo transparente)
+//   small  ← scripts/brand/fuentes/icono-cuadrado.png  (trazo grueso, a sangre: ≤ 32 px)
 // Requiere ImageMagick y potrace.  Uso: node scripts/brand/trace-flow-icon.mjs
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -52,14 +52,16 @@ function traceIcon(src, tag) {
   const output = trace("output", BLUE);
   // Columna donde empieza el cobalto, para solapar solo la unión (sin rendija ni halo).
   const joinX = Number(
-    run("magick", [join(dir, `${tag}-output.pbm`), "-negate", "-format", "%@", "info:"]).split("+")[1],
+    run("magick", [join(dir, `${tag}-output.pbm`), "-negate", "-format", "%@", "info:"]).split(
+      "+",
+    )[1],
   );
   const inputs = trace("inputs", `(${WHITE}) || ((${BLUE}) && i < ${joinX + 16 * SCALE})`);
   return { source: src, inputs, output };
 }
 
-const normal = traceIcon("design/flow/marca/icono.png", "normal");
-const small = traceIcon("design/flow/marca/icono-cuadrado.png", "small");
+const normal = traceIcon("scripts/brand/fuentes/icono.png", "normal");
+const small = traceIcon("scripts/brand/fuentes/icono-cuadrado.png", "small");
 rmSync(dir, { recursive: true, force: true });
 
 writeFileSync(

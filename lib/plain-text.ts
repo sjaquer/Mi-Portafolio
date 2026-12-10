@@ -41,7 +41,10 @@ function skillsBlock() {
 }
 
 function faqBlock() {
-  return profile.faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
+  return profile.faq
+    .filter((f) => profile.openToWork || !("jobSearch" in f))
+    .map((f) => `### ${f.q}\n${f.a}`)
+    .join("\n\n");
 }
 
 function languagesBlock() {
@@ -67,8 +70,7 @@ export function llmsTxt() {
 
 ${profile.summary}
 
-- Ubicación: ${profile.location}
-- Disponibilidad: ${profile.availability}
+- Ubicación: ${profile.location}${profile.openToWork ? `\n- Disponibilidad: ${profile.availability}` : ""}
 
 ## Preguntas frecuentes
 
@@ -124,7 +126,10 @@ export function resumeTxt() {
   const section = (title: string, body: string) => `${title.toUpperCase()}\n${rule}\n${body}\n`;
   return [
     `${profile.fullName.toUpperCase()}\n${profile.role}\n${profile.location} · ${profile.siteUrl}\n`,
-    section("Perfil", `${profile.tagline}\n\n${profile.summary}\n${profile.availability}.`),
+    section(
+      "Perfil",
+      `${profile.tagline}\n\n${profile.summary}${profile.openToWork ? `\n${profile.availability}.` : ""}`,
+    ),
     section("Especialidad", skillsBlock()),
     section("Experiencia", experienceBlock()),
     section("Educación", educationBlock()),

@@ -32,9 +32,7 @@ export function ImpactCards({ items }: { items: readonly ImpactCard[] }) {
           >
             <h3 className="text-small font-semibold text-accent-600">
               {org}
-              {isDev && (
-                <span className="font-medium text-ink-500"> · En desarrollo (2027)</span>
-              )}
+              {isDev && <span className="font-medium text-ink-500"> · En desarrollo (2027)</span>}
             </h3>
             <p
               className={`mt-5 font-mono text-metric font-semibold tabular-nums ${isMeasured(m) ? "text-success-700" : "text-accent-600"}`}
@@ -156,7 +154,14 @@ function LanesMotion() {
       <text x={fast} y={109} textAnchor="end" {...mono}>
         65 %
       </text>
-      <text x={280} y={90} textAnchor="end" className="fill-success-700 font-mono" fontSize={12} fontWeight={600}>
+      <text
+        x={280}
+        y={90}
+        textAnchor="end"
+        className="fill-success-700 font-mono"
+        fontSize={12}
+        fontWeight={600}
+      >
         −35 %
       </text>
     </svg>
@@ -241,7 +246,14 @@ function BatchesMotion() {
         );
       })}
 
-      <text x={280} y={120} textAnchor="end" className="fill-ink-700 font-mono" fontSize={11} fontWeight={500}>
+      <text
+        x={280}
+        y={120}
+        textAnchor="end"
+        className="fill-ink-700 font-mono"
+        fontSize={11}
+        fontWeight={500}
+      >
         8 000 / 8 000 en piloto
       </text>
     </svg>

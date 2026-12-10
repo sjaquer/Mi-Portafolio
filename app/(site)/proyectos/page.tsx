@@ -91,7 +91,7 @@ export default function ProyectosPage() {
                 <p className="text-small text-ink-700">{g.angle}</p>
                 {g.isPrivate && (
                   <p className="font-mono text-label text-ink-500">
-                    Proyecto privado · disponible en entrevista
+                    Proyecto privado · se muestra a pedido
                   </p>
                 )}
                 {g.href && (

@@ -4,21 +4,30 @@
  *  - content/cv/CV-Sebastian-Jaque.docx → misma estructura en Word, para portales que lo piden.
  *
  * Uso: pnpm cv   (requiere Google Chrome y LibreOffice; Node ≥ 23 ejecuta TypeScript directo).
+ *      pnpm cv:privado → copia para postular, con el objetivo, en privado/cv/ (fuera de git).
  * Las cifras van marcadas con **…** en profile.cv: en el PDF y el Word salen en negrita.
  * Fuentes estáticas a propósito: Chrome incrusta las variables como Type 3, que algunos ATS no leen.
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { profile } from "../../content/profile.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const privado = process.env.CV_PRIVADO === "1";
 const out = {
-  pdf: join(root, "public/cv/CV-Sebastian-Jaque.pdf"),
-  docx: join(root, "content/cv/CV-Sebastian-Jaque.docx"),
+  pdf: join(root, privado ? "privado/cv" : "public/cv", "CV-Sebastian-Jaque.pdf"),
+  docx: join(root, privado ? "privado/cv" : "content/cv", "CV-Sebastian-Jaque.docx"),
 };
+mkdirSync(dirname(out.pdf), { recursive: true });
+mkdirSync(dirname(out.docx), { recursive: true });
+/** Perfil del CV: el objetivo («busco un rol…») solo si hay búsqueda abierta o es la copia privada. */
+const summary =
+  profile.openToWork || privado
+    ? `${profile.cv.summary} ${profile.cv.objective}`
+    : profile.cv.summary;
 
 // ── Formato ────────────────────────────────────────────────────────────────
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
@@ -154,7 +163,7 @@ li::marker{color:${C.accent}}
     .map((c) => (c.href ? `<a href="${c.href}">${esc(c.text)}</a>` : esc(c.text)))
     .join('<span class="sep">·</span>')}</p>
 </header>
-${section("Perfil", `<p class="summary">${rich(profile.cv.summary)}</p>`)}
+${section("Perfil", `<p class="summary">${rich(summary)}</p>`)}
 ${section("Proyectos destacados", projects)}
 ${section("Experiencia", experience)}
 ${section("Habilidades", `<div class="skills">${skills}</div>`)}
@@ -181,7 +190,7 @@ function docxHtml() {
     p(`<b>${esc(profile.role)}</b>`, `color:${C.accent};font-size:11pt`),
     p(contact.map((c) => esc(c.text)).join(" · "), `color:${C.muted}`),
     h2("Perfil"),
-    p(rich(profile.cv.summary)),
+    p(rich(summary)),
     h2("Proyectos destacados"),
     ...profile.cv.projects.flatMap((pr) => [
       `<h3 style="${H3}">${esc(pr.name)} <span style="font-weight:normal;color:${C.muted}">· ${esc(pr.context)}${"url" in pr && pr.url ? ` · ${esc(bare(pr.url))}` : ""}</span></h3>`,
@@ -228,7 +237,7 @@ try {
     ],
     { stdio: "ignore" },
   );
-  console.log("✓ public/cv/CV-Sebastian-Jaque.pdf");
+  console.log("✓", out.pdf.slice(root.length + 1));
 
   const docSrc = join(tmp, "CV-Sebastian-Jaque.html");
   writeFileSync(docSrc, docxHtml());
@@ -247,7 +256,7 @@ try {
     { stdio: "ignore" },
   );
   copyFileSync(join(tmp, "CV-Sebastian-Jaque.docx"), out.docx);
-  console.log("✓ content/cv/CV-Sebastian-Jaque.docx");
+  console.log("✓", out.docx.slice(root.length + 1));
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

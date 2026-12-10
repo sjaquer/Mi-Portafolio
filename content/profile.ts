@@ -53,14 +53,18 @@ export const profile = {
   tagline:
     "Construyo apps y automatizaciones que le quitan trabajo manual a los equipos. Empiezo por entender a quien las va a usar y termino comprobando si de verdad le ahorran tiempo.",
   summary:
-    "Product Engineer junior con formación en negocios: estudiante de último ciclo de Administración y Negocios Internacionales. Construyo de punta a punta (Next.js, Python, PostgreSQL, APIs) herramientas internas, automatizaciones e integraciones que simplifican procesos y mejoran la productividad, con foco en la experiencia de quien las usa. Hoy soy el único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener.",
+    "Product Engineer con formación en negocios: estudiante de último ciclo de Administración y Negocios Internacionales. Construyo de punta a punta (Next.js, Python, PostgreSQL, APIs) herramientas internas, automatizaciones e integraciones que simplifican procesos y mejoran la productividad, con foco en la experiencia de quien las usa. Hoy soy el único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener.",
   /** Versión de 2–3 líneas del resumen para la primera pantalla en el celular (hero). */
   summaryShort:
     "Último ciclo de Administración y Negocios Internacionales. Hoy, único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener.",
   location: "Lima, Perú",
-  availability: "Abierto a roles junior · Lima o remoto",
-  /** Antetítulo secundario (uso en textos planos). */
-  availabilityShort: "Lima, Perú (Remoto)",
+  /**
+   * ¿El sitio dice que busco empleo? En `false` (desde el 9 dic 2026, hasta nuevo aviso) no se
+   * muestran la disponibilidad, los roles buscados, el objetivo del CV ni «Empleo» en el
+   * formulario. Para reactivarlo: `true`, `pnpm cv` y desplegar.
+   */
+  openToWork: false as boolean,
+  availability: "Abierto a nuevos roles · Lima o remoto",
 
   /**
    * Stack del hero: íconos monocromáticos con tooltip. `usedIn` nombra solo proyectos
@@ -250,24 +254,24 @@ export const profile = {
 
   /** Cargos objetivo respaldados por proyectos reales. */
   targetRoles: [
-    "Product Engineer junior",
+    "Product Engineer",
     "Analista de automatización de procesos",
     "Analista de transformación digital / mejora de procesos",
-    "Desarrollador full-stack junior",
-    "Analista de producto junior",
+    "Desarrollador full-stack",
+    "Analista de producto",
   ],
 
   /**
    * Búsquedas que debe responder el sitio (SEO, GEO y asistentes de IA).
    */
   keywords: [
-    "product engineer junior Lima",
+    "product engineer Lima",
     "analista de automatización de procesos",
     "analista de transformación digital",
     "analista de producto Lima",
-    "product analyst junior Peru",
+    "product analyst Peru",
     "desarrollador de soluciones de negocio",
-    "desarrollador full-stack junior Lima",
+    "desarrollador full-stack Lima",
     "desarrollador Next.js Perú",
     "automatización de procesos",
     "integración de APIs",
@@ -286,7 +290,7 @@ export const profile = {
   faq: [
     {
       q: "¿Quién es Sebastián Jaque?",
-      a: "Product Engineer junior en Lima, Perú. Estudiante de último ciclo de Administración y Negocios Internacionales (egreso dic. 2026). Construye de punta a punta apps y automatizaciones que simplifican procesos y ahorran trabajo manual: entiende el flujo y a quien lo usa, lo construye con Next.js y Python, conecta plataformas con APIs y mide el resultado.",
+      a: "Product Engineer en Lima, Perú. Estudiante de último ciclo de Administración y Negocios Internacionales (egreso dic. 2026). Construye de punta a punta apps y automatizaciones que simplifican procesos y ahorran trabajo manual: entiende el flujo y a quien lo usa, lo construye con Next.js y Python, conecta plataformas con APIs y mide el resultado.",
     },
     {
       q: "¿Qué productos en producción ha construido?",
@@ -298,7 +302,9 @@ export const profile = {
     },
     {
       q: "¿Para qué roles está disponible?",
-      a: "Roles junior de Product Engineer, automatización de procesos, transformación digital, desarrollo full-stack y análisis de producto, en Lima o remoto.",
+      /** Solo se publica con `openToWork`. */
+      jobSearch: true,
+      a: "Roles de Product Engineer, automatización de procesos, transformación digital, desarrollo full-stack y análisis de producto, en Lima o remoto.",
     },
     {
       q: "¿Con qué tecnologías trabaja?",
@@ -322,7 +328,9 @@ export const profile = {
    */
   cv: {
     summary:
-      "Product Engineer y desarrollador full stack con formación en negocios. Diseño, construyo y pongo en producción apps y automatizaciones que le quitan trabajo manual a los equipos, desde entender a quien las usa hasta medir si de verdad le ahorran tiempo. Como único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener, lancé su plataforma de empleabilidad: **más de 600 usuarios en sus primeras 8 semanas**. Egreso de Administración y Negocios Internacionales en dic. 2026, bachiller en trámite. Busco un rol a tiempo completo en producto, desarrollo o automatización.",
+      "Product Engineer y desarrollador full stack con formación en negocios. Diseño, construyo y pongo en producción apps y automatizaciones que le quitan trabajo manual a los equipos, desde entender a quien las usa hasta medir si de verdad le ahorran tiempo. Como único desarrollador de la Dirección de Desarrollo Profesional y Alumni de la Universidad Norbert Wiener, lancé su plataforma de empleabilidad: **más de 600 usuarios en sus primeras 8 semanas**. Egreso de Administración y Negocios Internacionales en dic. 2026, bachiller en trámite.",
+    /** Cierre del perfil del CV cuando `openToWork` o en la copia privada (`pnpm cv:privado`). */
+    objective: "Busco un rol a tiempo completo en producto, desarrollo o automatización.",
     projects: [
       {
         name: "Empleabilidad Wiener",

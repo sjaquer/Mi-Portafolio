@@ -51,7 +51,7 @@ interface NodeProps {
   /** El componente que construí o que cambió (§8.1). */
   highlight?: boolean;
   i?: number;
-  /** Clase de trazo del destacado (color del caso, v4.2). Por defecto marino. */
+  /** Clase de trazo del destacado (color del caso, v4.2). Por defecto cobalto. */
   accentStroke?: string;
   /** Sello de medición sobre el nodo. Se oculta en figuras pequeñas para no leerse como ruido. */
   seal?: boolean;
@@ -87,7 +87,7 @@ export function FigNode({
   );
 }
 
-/** Sello: las 3 marcas del monograma (§6.1) sobre el nodo destacado. */
+/** Sello: 3 marcas cortas sobre el nodo destacado. */
 export function Seal({
   x,
   y,
@@ -114,7 +114,7 @@ interface ConnectorProps {
   i?: number;
   /** Un punto recorre el conector una vez (§11.2). */
   pulse?: boolean;
-  /** Clase de trazo del pulso (color del caso, v4.2). Por defecto marino. */
+  /** Clase de trazo del pulso (color del caso, v4.2). Por defecto cobalto. */
   pulseClass?: string;
 }
 

@@ -9,7 +9,7 @@ interface Props {
   ratio: "video" | "portrait" | "square";
   sizes: string;
   priority?: boolean;
-  /** Ícono del placeholder; sin ícono se muestra el monograma. */
+  /** Ícono del placeholder; sin ícono se muestra el de marca. */
   icon?: Icon;
   /** Sin borde, radio ni fondo: para recortes especiales (hero con clip diagonal). */
   frameless?: boolean;

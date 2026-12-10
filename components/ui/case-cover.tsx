@@ -1,5 +1,11 @@
 import { Dimension, FigConnector, FigNode, FigureFrame, step } from "@/components/brand/figure";
-import { caseTypeTone, toneSvg, type CaseStudy, type CaseTone, type CaseType } from "@/content/casos";
+import {
+  caseTypeTone,
+  toneSvg,
+  type CaseStudy,
+  type CaseTone,
+  type CaseType,
+} from "@/content/casos";
 import { isMeasured } from "@/content/profile";
 
 const frameBorder: Record<CaseTone, string> = {
@@ -77,13 +83,19 @@ export function CaseCover({
         c={c}
         labelled={labelled}
         showMetric={showMetric}
-        className={embedded ? "h-full w-full rounded-none border-0 sm:hidden" : "aspect-square sm:hidden"}
+        className={
+          embedded ? "h-full w-full rounded-none border-0 sm:hidden" : "aspect-square sm:hidden"
+        }
       />
       <WideCover
         c={c}
         labelled={labelled}
         showMetric={showMetric}
-        className={embedded ? "hidden h-full w-full rounded-none border-0 sm:block" : "hidden aspect-video sm:block"}
+        className={
+          embedded
+            ? "hidden h-full w-full rounded-none border-0 sm:block"
+            : "hidden aspect-video sm:block"
+        }
       />
     </div>
   );
@@ -178,7 +190,13 @@ function MobileCover({ c, labelled, showMetric = true, className }: CoverProps) 
       {showMetric && (
         <g className="fig-fade font-mono" style={step(nodes.length + 1)}>
           {c.result.before && (
-            <text x={M.PAD} y={M.COTA_Y - 18} className="fill-ink-500" fontSize={17} fontWeight={500}>
+            <text
+              x={M.PAD}
+              y={M.COTA_Y - 18}
+              className="fill-ink-500"
+              fontSize={17}
+              fontWeight={500}
+            >
               {c.result.before}
             </text>
           )}

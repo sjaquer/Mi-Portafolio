@@ -18,8 +18,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm format:check",
     "lhci": "lhci autorun",
     "cv": "node scripts/cv/build.ts",
-    "brand": "node scripts/brand/build-assets.mjs && scripts/brand/render-png.sh",
-    "brand:figma": "node scripts/brand/figma-kit.mjs"
+    "cv:privado": "CV_PRIVADO=1 node scripts/cv/build.ts",
+    "brand": "node scripts/brand/build-assets.mjs && scripts/brand/render-png.sh"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

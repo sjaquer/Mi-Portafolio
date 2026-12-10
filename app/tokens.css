@@ -160,30 +160,3 @@
 
   color-scheme: dark;
 }
-
-/* ── Superficie invertida para piezas tonales oscuras ─────────────────── */
-.surface-inverse {
-  --color-bg: #0a0c10;
-  --color-surface: #11141b;
-  --color-surface-muted: #181c26;
-  --color-border: #232836;
-  --color-border-strong: #374151;
-  --color-ink-900: #f8fafc;
-  --color-ink-700: #cbd5e1;
-  --color-ink-500: #94a3b8;
-  --color-brand-on-ink: #2563eb;
-  --color-accent-600: #3b82f6;
-  --color-accent-700: #60a5fa;
-  --color-accent-50: #172554;
-  --color-on-accent: #ffffff;
-  --color-violet-600: #3b82f6;
-  --color-violet-500: #60a5fa;
-  --color-cyan-600: #38bdf8;
-  --color-cyan-400: #22d3ee;
-  --color-emerald-500: #34d399;
-  --color-success-700: #34d399;
-  --color-focus: #3b82f6;
-  background: var(--color-bg);
-  color: var(--color-ink-700);
-  color-scheme: dark;
-}

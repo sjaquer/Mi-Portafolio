@@ -15,7 +15,7 @@ const dmSans = localFont({
   weight: "100 900",
   display: "swap",
 });
-// Plus Jakarta Sans para titulares (curvas geométricas abiertas, menos cuadradas que Inter).
+// Plus Jakarta Sans para titulares.
 const plusJakarta = localFont({
   src: "./fonts/plus-jakarta-sans-latin-var.woff2",
   variable: "--font-plus-jakarta",

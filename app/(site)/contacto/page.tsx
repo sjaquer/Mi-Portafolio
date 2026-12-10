@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contacto",
   description:
-    "Escríbeme por formulario, WhatsApp o email para oportunidades en desarrollo web, automatización de procesos o integraciones, o para un proyecto.",
+    "Escríbeme por formulario, WhatsApp o email sobre desarrollo web, automatización de procesos o integraciones.",
   path: "/contacto",
 });
 
@@ -64,10 +64,10 @@ export default function ContactoPage() {
           <p className="mb-3 text-label-mono text-accent-600">Contacto</p>
           <h1 className="text-h1">Hablemos</h1>
           <p className="mt-4 mb-7 max-w-prose text-lead">
-            ¿Tu equipo busca a alguien que construya y mida? ¿Tienes un proceso que se repite cada
-            semana? Cuéntamelo.
+            {profile.openToWork && "¿Tu equipo busca a alguien que construya y mida? "}
+            ¿Tienes un proceso que se repite cada semana? Cuéntamelo.
           </p>
-          <ContactForm />
+          <ContactForm jobOption={profile.openToWork} />
         </div>
 
         <aside aria-labelledby="otras-vias" className="lg:col-span-4 lg:col-start-9">

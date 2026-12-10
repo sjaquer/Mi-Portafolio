@@ -95,70 +95,70 @@ export default function CvPage() {
           <Timeline items={profile.experience} animatedRail />
         </Block>
 
-      <Block id="educacion" title="Educación">
-        <ul className="flex flex-col gap-3">
-          {profile.education.map((e) => (
-            <li key={e.org}>
-              <p className="font-semibold text-ink-900">{e.degree}</p>
-              <p>
-                {e.org} ·{" "}
-                <span className="font-mono text-small text-ink-500">
-                  {formatRange(e.from, e.to)}
+        <Block id="educacion" title="Educación">
+          <ul className="flex flex-col gap-3">
+            {profile.education.map((e) => (
+              <li key={e.org}>
+                <p className="font-semibold text-ink-900">{e.degree}</p>
+                <p>
+                  {e.org} ·{" "}
+                  <span className="font-mono text-small text-ink-500">
+                    {formatRange(e.from, e.to)}
+                  </span>
+                </p>
+                <p className="text-small text-ink-500">{e.status}</p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="certificaciones" title="Certificaciones">
+          <ul className="flex flex-col gap-2">
+            {profile.certifications.map((c) => (
+              <li key={c.name}>
+                <span className="text-ink-900">{c.name}</span>{" "}
+                <span className="text-ink-500">
+                  · {c.issuer}, {c.year}
                 </span>
-              </p>
-              <p className="text-small text-ink-500">{e.status}</p>
-            </li>
-          ))}
-        </ul>
-      </Block>
+              </li>
+            ))}
+            {profile.certificationsInProgress.map((c) => (
+              <li key={c.name}>
+                <span className="text-ink-900">{c.name}</span>{" "}
+                <span className="text-ink-500">· {c.issuer} · en curso</span>
+              </li>
+            ))}
+          </ul>
+        </Block>
 
-      <Block id="certificaciones" title="Certificaciones">
-        <ul className="flex flex-col gap-2">
-          {profile.certifications.map((c) => (
-            <li key={c.name}>
-              <span className="text-ink-900">{c.name}</span>{" "}
-              <span className="text-ink-500">
-                · {c.issuer}, {c.year}
-              </span>
-            </li>
-          ))}
-          {profile.certificationsInProgress.map((c) => (
-            <li key={c.name}>
-              <span className="text-ink-900">{c.name}</span>{" "}
-              <span className="text-ink-500">· {c.issuer} · en curso</span>
-            </li>
-          ))}
-        </ul>
-      </Block>
+        <Block id="habilidades" title="Habilidades">
+          <dl className="flex flex-col gap-3">
+            {(
+              [
+                ["Aptitudes principales", profile.skills.primary],
+                ["Producto", profile.skills.product],
+                ["Desarrollo web", profile.skills.web],
+                ["Automatización e integraciones", profile.skills.automation],
+                ["Bases de datos y herramientas", profile.skills.data],
+              ] as const
+            ).map(([term, items]) => (
+              <div key={term}>
+                <dt className="font-semibold text-ink-900">{term}</dt>
+                <dd>{items.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </Block>
 
-      <Block id="habilidades" title="Habilidades">
-        <dl className="flex flex-col gap-3">
-          {(
-            [
-              ["Aptitudes principales", profile.skills.primary],
-              ["Producto", profile.skills.product],
-              ["Desarrollo web", profile.skills.web],
-              ["Automatización e integraciones", profile.skills.automation],
-              ["Bases de datos y herramientas", profile.skills.data],
-            ] as const
-          ).map(([term, items]) => (
-            <div key={term}>
-              <dt className="font-semibold text-ink-900">{term}</dt>
-              <dd>{items.join(" · ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </Block>
-
-      <Block id="idiomas" title="Idiomas">
-        <ul className="flex flex-col gap-1">
-          {profile.languages.map((l) => (
-            <li key={l.name}>
-              <span className="text-ink-900">{l.name}:</span> {l.level}
-            </li>
-          ))}
-        </ul>
-      </Block>
+        <Block id="idiomas" title="Idiomas">
+          <ul className="flex flex-col gap-1">
+            {profile.languages.map((l) => (
+              <li key={l.name}>
+                <span className="text-ink-900">{l.name}:</span> {l.level}
+              </li>
+            ))}
+          </ul>
+        </Block>
 
         <p className="border-t border-border pt-5 text-small text-ink-500">
           Actualizado: <time dateTime={profile.updatedAt}>{formatDate(profile.updatedAt)}</time>

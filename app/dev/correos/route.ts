@@ -12,9 +12,9 @@ import { confirmationEmail, notificationEmail } from "@/lib/email/templates";
 const sample = {
   name: "Ana Torres",
   email: "ana.torres@ejemplo.com",
-  reason: "empleo" as const,
+  reason: "proyecto" as const,
   message:
-    "Hola, Sebastián. Vi tu caso de la plataforma de empleabilidad y me gustaría conversar sobre una vacante de analista de automatización en nuestro equipo.\n\n¿Tienes 20 minutos esta semana?",
+    "Hola, Sebastián. En la tienda copiamos los pedidos de WhatsApp a una hoja de cálculo y se nos pasan algunos.\n\n¿Podemos conversar 20 minutos esta semana?",
 };
 
 export async function GET(request: Request) {

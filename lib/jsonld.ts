@@ -17,11 +17,14 @@ export function personJsonLd() {
     // (la ruta /opengraph-image lleva un sufijo y devolvía 404).
     image: `${profile.siteUrl}/brand/og/inicio.jpg`,
     email: `mailto:${profile.links.email}`,
-    hasOccupation: profile.targetRoles.map((name) => ({
-      "@type": "Occupation",
-      name,
-      occupationLocation: { "@type": "City", name: "Lima" },
-    })),
+    // Sin búsqueda activa solo se declara el rol actual, no los cargos buscados.
+    hasOccupation: (profile.openToWork ? profile.targetRoles : [profile.role.split(" · ")[0]]).map(
+      (name) => ({
+        "@type": "Occupation",
+        name,
+        occupationLocation: { "@type": "City", name: "Lima" },
+      }),
+    ),
     address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
     alumniOf: profile.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.org })),
     ...(current && { worksFor: { "@type": "Organization", name: current.org } }),

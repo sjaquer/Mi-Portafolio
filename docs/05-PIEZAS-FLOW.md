@@ -2,7 +2,7 @@
 
 > **Para qué:** producir el logo, el banner y las piezas de LinkedIn con **Google Flow** o la **app de Gemini** (modelo Nano Banana 3, desde el 8 dic 2026), no dibujadas en código.
 > **Fuente de verdad:** `03-DESIGN.md` (colores, tipografía, reglas). Si un prompt contradice el manual, gana el manual.
-> **Estado (9 dic 2026):** piezas generadas en Google Flow (proyecto «dic 09 - 21:48»), descargadas e integradas (§7).
+> **Estado (9 dic 2026):** piezas generadas en el proyecto de Flow «dic 09 - 21:48» e integradas (§6).
 
 ---
 
@@ -163,49 +163,28 @@ Igual que P5, con dos cambios: «Add page number "1/{N}" top right instead of th
 
 ## 5. Revisión antes de publicar
 
-- [ ] Texto **idéntico** al del prompt, con tildes (Sebastián, Automatización, más). Nada de texto extra.
-- [ ] Colores: tinta, papel, un solo acento cobalto; esmeralda solo en cifras con contexto.
+- [ ] Texto **idéntico** al del prompt, con tildes. Nada de texto extra.
+- [ ] Tinta, papel y un solo acento cobalto; esmeralda solo en cifras con contexto.
 - [ ] Sin brillos, degradados, 3D, sombras ni logos reales.
-- [ ] Zonas seguras: la foto no tapa el texto del banner (revísalo en el celular).
-- [ ] Ícono legible a 16 y 32 px.
-- [ ] Peso: PNG/WebP ≤ 500 KB para LinkedIn y ≤ 200 KB para la web.
-- [ ] Guardar los originales en `design/flow/<pieza>/` (PNG + SVG si existe).
+- [ ] Se lee en el celular (banner: la foto no tapa el texto).
+- [ ] Peso ≤ 500 KB en redes y ≤ 200 KB en la web.
 
-## 6. Después de generar
+## 6. Dónde queda cada cosa
 
-1. El SVG del ícono (P1) reemplaza los archivos de `public/brand/logo/`, el favicon y los íconos de app. Los que hay hoy son temporales, hechos en código.
-2. El banner y la foto van a LinkedIn. Las portadas P4 van a «Destacados», cada una con el enlace del caso y `?utm_source=linkedin&utm_medium=profile&utm_campaign=featured` (`04` §4.5).
-3. Cada pieza aprobada se registra en `03-DESIGN.md` §24 (inventario).
-
----
-
-## 7. Generado el 9 dic 2026
-
-| Pieza | Formato | Nota |
-|---|---|---|
-| Ícono original, transparente, negativo y símbolo suelto | 1:1 | El original lo generó Sebastián; las variantes usan ese como referencia |
-| Banner de LinkedIn | 4:1, 4K | Se elige la versión editada: las 3 líneas terminan subrayando el titular y el texto es 20 % mayor |
-| Portadas de Destacados (portal, bot, pedidos, portafolio) | 16:9, 4K | Versiones editadas (trazos y texto pequeño más grandes) |
-| Post «Empiezo por entender…» y portada de carrusel «3 tareas…» | 4:5, 4K | El carrusel solo tiene la lámina 1 de 5 |
-
-**Lo que funcionó (repetir en piezas nuevas):**
-- Añadir al estilo «Do not add any other text, letters, numbers or dates. Never print color codes or font names». Sin eso el modelo inventa rótulos y fechas.
-- Escribir el prompt en un solo párrafo (en Flow, Enter envía).
-- 4K con razonamiento alto: 0 créditos.
-- El texto pequeño y los trazos salen finos para el celular: corregir con **Editar** («about twice as large… keep everything else unchanged»), no regenerar.
-- Para el ícono en otras piezas, adjuntarlo como referencia («+» → Añadir a petición).
-
-**Dónde quedó cada cosa:**
-
-| Carpeta | Contenido |
+| Pieza | Ubicación |
 |---|---|
-| `design/flow/marca/` | Ícono, negativo, símbolo y versión a sangre (PNG 1024) |
-| `design/flow/linkedin/` | `banner-1584x396.jpg` y `destacado-1…4.jpg` (1200 × 627) |
-| `design/flow/redes/` | `post-producto.jpg` y el carrusel (`1…5.jpg` y `.pdf` para subir como documento) |
-| `public/brand/og/` | Vista previa del portafolio y de 4 casos (1200 × 630), ya conectadas en el sitio |
-| `design/flow/originales/` | Los 19 archivos de Flow en 2K (solo en local, fuera de git) |
+| Fuentes de los íconos del sitio | `scripts/brand/fuentes/` (`pnpm brand` los regenera) |
+| Vistas previas de la home, 4 casos y el fondo del resto | `public/brand/og/` |
+| Cabeceras de los correos (sin texto) | `public/brand/email/` |
+| Banner, destacados, post, carrusel y originales | `privado/marca/` (solo en local, fuera de git) |
 
-**Reconstruir los íconos:** `node scripts/brand/trace-flow-icon.mjs && pnpm brand && pnpm brand:figma`.
-**Ojo:** las vistas previas llevan cifras dibujadas. Si cambia un resultado en `content/casos`, hay que regenerar su portada.
+**Ojo:** las vistas previas de la home y de los casos llevan cargo y cifras dibujados. Si cambian en `content/`, hay que regenerarlas.
 
-**Pendiente:** publicar las piezas en redes.
+## 7. Lo que funcionó
+
+- Terminar el estilo con «Do not add any other text, letters, numbers or dates. Never print color codes or font names».
+- Escribir el prompt en un solo párrafo (en Flow, Enter envía).
+- 4K con razonamiento alto: 0 créditos. La descarga gratuita es en 2K.
+- El texto pequeño sale fino para el celular: se corrige con **Editar**, sin regenerar.
+- Para repetir el ícono, adjuntarlo como referencia («+» → Añadir a petición).
+- Imágenes de correo y fondos: sin texto dentro; el texto va en HTML.

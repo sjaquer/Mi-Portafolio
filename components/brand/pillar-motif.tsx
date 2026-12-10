@@ -15,7 +15,7 @@ const H = 240;
 /**
  * Motivo gráfico de cada pilar de contenido (03-DESIGN.md §12.2): la misma figura identifica
  * al pilar en la web, la imagen OG y las piezas de LinkedIn. Abstracto, sin texto; solo
- * neutros + marino, el destacado con el sello de 3 marcas. Decorativo.
+ * neutros + cobalto, el destacado con el sello de 3 marcas. Decorativo.
  */
 export function PillarMotif({ pillar, className = "" }: { pillar: Pillar; className?: string }) {
   return (
@@ -82,7 +82,7 @@ const pymes = (
   </>
 );
 
-/** Medición: barras en gris + una en marino (estrategia "gris + un acento", §9.1) sobre una regla. */
+/** Medición: barras en gris + una en cobalto (estrategia "gris + un acento", §9.1) sobre una regla. */
 const bars = [56, 88, 72, 120, 104, 148, 132];
 const medicion = (
   <>

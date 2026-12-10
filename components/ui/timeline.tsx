@@ -38,9 +38,7 @@ export function Timeline({
                 {current && <span className="absolute -inset-1 rounded-full bg-accent-600/20" />}
                 <span
                   className={`absolute inset-0 rounded-full border-2 ${
-                    current
-                      ? "border-accent-600 bg-accent-600"
-                      : "border-border-strong bg-bg"
+                    current ? "border-accent-600 bg-accent-600" : "border-border-strong bg-bg"
                   }`}
                 />
               </span>

@@ -8,6 +8,6 @@ export default function Image() {
   return renderOg({
     label: "Contacto",
     title: "Hablemos",
-    description: "Oportunidades en desarrollo web, automatización de procesos o integraciones.",
+    description: "Desarrollo web, automatización de procesos e integraciones.",
   });
 }

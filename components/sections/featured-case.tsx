@@ -30,7 +30,9 @@ export function FeaturedCase({ c }: { c: Featured }) {
             className="object-cover object-top"
           />
         }
-        architecture={<CaseCover c={c} labelled showMetric={false} embedded className="h-full w-full" />}
+        architecture={
+          <CaseCover c={c} labelled showMetric={false} embedded className="h-full w-full" />
+        }
       />
 
       <div className="flex flex-1 flex-col px-2 pt-5 pb-1">

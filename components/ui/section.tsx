@@ -19,7 +19,7 @@ export function Section({
 }
 
 /** Color del nodo de sección (03-DESIGN §15.3): wayfinding por tipo de contenido
- *  — métricas/casos (índigo acento), notas (cian luminoso), apoyo (neutro). */
+ *  — métricas/casos (cobalto), notas (cian), apoyo (neutro). */
 export type SectionTone = "neutral" | "accent" | "cyan" | "teal" | "amber";
 
 const toneClass: Record<SectionTone, string> = {

@@ -1,7 +1,6 @@
 # sjaquer-web
 
-Portafolio de **Sebastián Jaque** — Product Engineer · Automatización de procesos · Experiencia de usuario.
-Sitio en `sjaquer.is-a.dev`. Next.js 16.4 (App Router) + React 19.3 + TypeScript + Tailwind CSS 4 + MDX, desplegado en Vercel.
+Portafolio de **Sebastián Jaque**, en `sjaquer.is-a.dev`. Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + MDX, desplegado en Vercel.
 
 ## Empezar
 
@@ -12,46 +11,43 @@ pnpm dev          # http://localhost:3000
 
 | Comando | Qué hace |
 |---|---|
-| `pnpm build` · `pnpm start` | Build de producción (todo estático) y servidor |
-| `pnpm check` | Lint + TypeScript + formato (antes de cada commit) |
-| `pnpm lint` · `pnpm typecheck` · `pnpm format` | Por separado |
-| `pnpm lhci` | Lighthouse CI con los umbrales de `docs/04-TECH-SEO-MEDICION.md` §3.1 |
-| `pnpm cv` | Genera el CV (PDF con diseño y Word) desde `content/profile.ts` (Chrome + LibreOffice) |
-| `pnpm brand` | Logo, monograma, favicon e íconos |
-| `pnpm brand:figma` | Kit de marca para Figma en `design/figma/` |
+| `pnpm build` · `pnpm start` | Build de producción y servidor |
+| `pnpm check` | Lint + TypeScript + formato |
+| `pnpm lhci` | Lighthouse CI con los umbrales de `docs/04` |
+| `pnpm cv` | CV público (PDF y Word) desde `content/profile.ts` |
+| `pnpm cv:privado` | Copia con objetivo laboral en `privado/cv/` (fuera de git) |
+| `pnpm brand` | Favicon e íconos desde `scripts/brand/fuentes/` |
 
 ## Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
 | Datos del perfil (fuente única) | `content/profile.ts` → web, `/cv`, `/llms.txt`, `/resume.txt`, JSON-LD |
-| Casos de estudio | Ficha en `content/casos/index.ts` + artículo en `content/casos/<slug>.mdx` (formato: `docs/06-CONTENIDO.md` §4) |
-| Notas (blog) | Ficha en `content/notas/index.ts` + texto en `content/notas/<slug>.mdx` (formato: `docs/06-CONTENIDO.md` §5) · RSS en `/rss.xml` |
-| GTM | `docs/gtm/eventos-sitio.json` (contenedor importable con los 9 eventos) |
-| Imágenes | `public/img/notas/*.webp` (portadas e imágenes inline vía Markdown o `<Figure />`) · `public/img/proyectos/` · portadas SVG de casos (`CaseCover`) |
-| CV | `content/cv/CV-Sebastian-Jaque.docx` → `public/cv/CV-Sebastian-Jaque.pdf` |
-| Diseño | `app/tokens.css` (v7.0 Índigo Eléctrico + Cian, Plus Jakarta Sans + DM Sans + IBM Plex Mono) · `components/` (`ui`, `layout`, `sections`, `brand`, `analytics`, `devtools`) |
-| Textos para Google y redes | `lib/seo.ts` (metadatos) · `docs/06-CONTENIDO.md` §2b (LinkedIn, GitHub) · `/llms.txt` y `/ai.txt` generados |
-| Consola del navegador | `components/devtools/console-greeting.tsx` — escribe `sj.ayuda()` en DevTools |
-| Medición | `lib/analytics.ts` (`track()` tipado) · `components/analytics/` (consentimiento, clics, casos) |
-| Páginas legales | `content/legal/privacidad.mdx` · `content/legal/terminos.mdx` (plantilla `components/sections/legal-page.tsx`) |
-| Correos del formulario | `lib/email/templates.ts` · vista previa en `pnpm dev` → `/dev/correos?tipo=notificacion` o `?tipo=confirmacion` · copias en `design/emails/` |
-| Variables de entorno | `.env.example` (GTM, GA4, Resend) |
+| ¿Mostrar que busco empleo? | `openToWork` en `content/profile.ts` |
+| Casos y notas | `content/casos/` · `content/notas/` (formato: `docs/06`) |
+| Diseño | `app/tokens.css` · `docs/03-DESIGN.md` · `components/` |
+| Correos del formulario | `lib/email/templates.ts` · vista previa: `/dev/correos?tipo=confirmacion` o `notificacion` |
+| Imágenes de marca | `public/brand/` (íconos, vistas previas, cabeceras de correo) |
+| Medición | `lib/analytics.ts` · `components/analytics/` · `docs/gtm/` |
+| Legales | `content/legal/` |
+| Variables de entorno | `.env.example` |
 
 ## Documentación
 
-| # | Archivo | Responde a |
-|---|---|---|
-| — | `CLAUDE.md` | Reglas del repo para personas y agentes |
-| 1 | `docs/01-AUDITORIA.md` | Punto de partida (10 oct 2026) |
-| 2 | `docs/02-PRD.md` | Qué se construye, para quién y cómo se mide el éxito |
-| 3 | `docs/03-DESIGN.md` | Manual de marca y sistema de diseño (fuente de verdad visual) |
-| 4 | `docs/04-TECH-SEO-MEDICION.md` | Stack, SEO, rendimiento y plan de medición |
-| 5 | `docs/05-PLAN-IMPLEMENTACION.md` | Fases, estado y pendientes |
-| 6 | `docs/06-CONTENIDO.md` | Voz, textos, formato de casos y Notas |
-| 7 | `docs/07-PROYECTOS.md` | Qué proyectos se publican y con qué reglas |
-| — | `docs/decisiones.md` | Registro de decisiones con dato y fecha de revisión |
-| — | `design/figma/README.md` | Cómo usar el kit de marca en Figma |
+| Archivo | Responde a |
+|---|---|
+| `CLAUDE.md` | Reglas del repo |
+| `docs/02-PRD.md` | Qué se construye y para quién |
+| `docs/03-DESIGN.md` | Marca y sistema de diseño |
+| `docs/04-TECH-SEO-MEDICION.md` | Stack, SEO, rendimiento y medición |
+| `docs/05-PIEZAS-FLOW.md` | Cómo se producen las piezas en Google Flow |
+| `docs/06-CONTENIDO.md` | Formato de casos y notas |
+| `docs/07-PROYECTOS.md` | Qué proyectos se publican y con qué reglas |
+| `docs/08-CIFRAS.md` | Origen de cada cifra publicada |
+| `docs/decisiones.md` | Decisiones con dato y fecha de revisión |
 
-## Estado
-Todas las fases ejecutadas en código. Lo abierto (cuentas de Google, Resend, LinkedIn, datos) está en `docs/05-PLAN-IMPLEMENTACION.md` → "Estado al 12 oct 2026".
+## Pendiente
+
+- Verificar `RESEND_API_KEY` y `CONTACT_FROM_EMAIL` en producción y enviar un correo de prueba (`/dev/correos?enviar=1`).
+- Pedir indexación en Search Console de `/`, `/sobre-mi`, `/cv` y `/contacto` tras desplegar.
+- Probar en un celular real (Android o iOS).

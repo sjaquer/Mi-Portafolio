@@ -160,8 +160,7 @@
     0 2px 6px rgb(11 13 18 / 0.05),
     0 14px 30px -14px rgb(11 13 18 / 0.11);
 }
-:root[data-theme="dark"] .glass-panel-hover:hover,
-.surface-inverse .glass-panel-hover:hover {
+:root[data-theme="dark"] .glass-panel-hover:hover {
   border-color: color-mix(in oklab, var(--color-accent-600) 45%, var(--color-border));
   box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.45);
 }
@@ -245,8 +244,7 @@
 }
 
 /* ── v10.0 · Lienzo arquitectónico limpio, sin blobs ni degradados clichés ── */
-.hero-ambient,
-.aurora-hero {
+.hero-ambient {
   background-color: var(--color-bg);
   background-image: radial-gradient(
     ellipse 70% 42% at 50% 0%,
@@ -254,19 +252,12 @@
     transparent 72%
   );
 }
-:root[data-theme="dark"] .hero-ambient,
-:root[data-theme="dark"] .aurora-hero {
+:root[data-theme="dark"] .hero-ambient {
   background-image: radial-gradient(
     ellipse 70% 42% at 50% 0%,
     rgb(59 130 246 / 0.08) 0%,
     transparent 72%
   );
-}
-
-.aurora-section,
-.band-ambient {
-  background-color: var(--color-bg);
-  background-image: none;
 }
 
 /* Segunda línea del H1: cobalto sólido vivo de alta legibilidad, sin degradado. */
@@ -489,89 +480,6 @@ li {
    Extiende el lenguaje "plano": señales que recorren el flujo, barras que
    crecen desde la base y cotas que respiran. Todo decorativo (aria-hidden),
    nunca sobre texto, y silenciado con prefers-reduced-motion. */
-
-/* La figura del hero no entra por scroll (está arriba del pliegue): se traza
-   al cargar. El contenedor sube y aparece; dentro, cada pieza se escalona. */
-@media (prefers-reduced-motion: no-preference) {
-  .fig-load {
-    animation: fig-load 640ms var(--ease-standard) 240ms both;
-  }
-  @keyframes fig-load {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
-  /* Barras de impacto: crecen desde la base, al final de la secuencia. */
-  .bar-grow {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    animation: bar-grow 560ms var(--ease-standard) both;
-    animation-delay: calc(980ms + var(--i, 0) * 90ms);
-  }
-  @keyframes bar-grow {
-    from {
-      transform: scaleY(0.04);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-}
-
-/* Señal continua: un punto recorre el conducto del flujo una y otra vez, como
-   datos pasando por el proceso. Visible solo en los tramos entre nodos. */
-.fig-signal {
-  stroke-dasharray: 0.05 0.95;
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fig-signal {
-    opacity: 1;
-    animation: fig-signal 3.4s linear 1.4s infinite;
-  }
-  @keyframes fig-signal {
-    from {
-      stroke-dashoffset: 0.05;
-    }
-    to {
-      stroke-dashoffset: -0.95;
-    }
-  }
-}
-
-/* Anillo que late bajo el marcador del puesto actual (timeline). */
-@media (prefers-reduced-motion: no-preference) {
-  .pulse-ring {
-    animation: pulse-ring 2.6s var(--ease-standard) infinite;
-  }
-  @keyframes pulse-ring {
-    0% {
-      transform: scale(0.7);
-      opacity: 0.7;
-    }
-    70%,
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
-  }
-}
-
-/* Regla del hero: se traza una vez al cargar. Es decorativa, no participa del LCP. */
-@media (prefers-reduced-motion: no-preference) {
-  .rule-draw {
-    animation: rule-draw 900ms var(--ease-standard) 250ms both;
-  }
-  @keyframes rule-draw {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
-}
 
 /* ── v5.0 · Scroll dinámico y composición editorial ─────────────────────
    Coreografía ligada al scroll con CSS nativo: compresión del hero al salir,
@@ -901,8 +809,7 @@ li {
 }
 
 @media (forced-colors: active) {
-  .hero-ambient,
-  .band-ambient {
+  .hero-ambient {
     background-image: none;
   }
   .hero-gradient-text {

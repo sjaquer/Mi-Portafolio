@@ -8,7 +8,7 @@
   - `index.js`: ~95 kB (~33 kB gzip)
   - `index.css`: ~51 kB (~9 kB gzip)
   - **Total JS inicial:** > 1.2 MB sin comprimir
-- **Problemas diagnosticados en auditoría (01-AUDITORIA.md):**
+- **Problemas diagnosticados en auditoría (auditoría del 10 oct 2026, en el historial de git):**
   - Contenido HTML inicial vacío (SPA sin SSR / Server Components).
   - Tres identidades profesionales contradictorias (Full-Stack AI vs BI vs MarTech).
   - Certificaciones y métricas no fundamentadas ("99% éxito", "SQL Server Certified Developer").

@@ -1,5 +1,5 @@
 /**
- * Navegación principal (11-AUDITORIA §4): páginas reales, no anclas de la home, para que
+ * Navegación principal: páginas reales, no anclas de la home, para que
  * funcione igual desde cualquier ruta. Las secciones de la home las recorre el riel de capítulos.
  * `cta` alimenta data-cta.
  */

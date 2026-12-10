@@ -76,12 +76,14 @@ export default function Home() {
             <div className="hero-in mt-6 grid gap-5 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-6">
               <div className="lg:col-span-7">
                 <p className="max-w-prose text-lead text-ink-700">{profile.tagline}</p>
-                {/* Quién y en qué etapa (11-AUDITORIA §3.1): el reclutador lo decide en la primera pantalla. */}
+                {/* Quién y en qué etapa: se entiende en la primera pantalla. */}
                 <div className="mt-5 flex max-w-prose flex-col gap-1 text-small text-ink-500">
-                  <p className="inline-flex items-center gap-2 font-semibold text-ink-900">
-                    <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent-600" />
-                    {profile.availability}
-                  </p>
+                  {profile.openToWork && (
+                    <p className="inline-flex items-center gap-2 font-semibold text-ink-900">
+                      <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent-600" />
+                      {profile.availability}
+                    </p>
+                  )}
                   <p>{profile.summaryShort}</p>
                 </div>
               </div>
@@ -109,7 +111,11 @@ export default function Home() {
 
       {/* Resultados: cada cifra con su fuente y método (estimado, piloto o verificable). */}
       {impactItems.length > 0 && (
-        <Section id="resultados" aria-labelledby="resultados-title" className="border-t border-border">
+        <Section
+          id="resultados"
+          aria-labelledby="resultados-title"
+          className="border-t border-border"
+        >
           <SectionHeader
             id="resultados-title"
             label="Impacto"
@@ -165,7 +171,11 @@ export default function Home() {
       )}
 
       {/* Trayectoria: rol, empresa, fechas, alcance y responsabilidades. Sin cifras duplicadas. */}
-      <Section id="experiencia" aria-labelledby="experiencia-title" className="border-t border-border">
+      <Section
+        id="experiencia"
+        aria-labelledby="experiencia-title"
+        className="border-t border-border"
+      >
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:mb-8">
           <SectionHeader
             id="experiencia-title"
@@ -224,7 +234,9 @@ export default function Home() {
                 )}
               </div>
               <p className="text-label font-medium text-ink-500 tabular-nums">
-                <span className="font-semibold text-accent-600">{pillarLabel[leadNote.pillar]}</span>
+                <span className="font-semibold text-accent-600">
+                  {pillarLabel[leadNote.pillar]}
+                </span>
                 {" · "}
                 <time dateTime={leadNote.date}>{formatDate(leadNote.date)}</time>
                 {" · "}

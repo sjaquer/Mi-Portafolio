@@ -10,7 +10,7 @@ const fieldBase =
   "w-full rounded-sm border bg-surface px-3 text-body text-ink-900 placeholder:text-ink-500 aria-invalid:border-danger-700";
 
 /** Formulario de 4 campos (§19.2, §19.3): label siempre visible, errores en línea, aria-live. */
-export function ContactForm() {
+export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, {
     status: "idle",
   });
@@ -126,7 +126,7 @@ export function ContactForm() {
           <option value="" disabled>
             Elige una opción
           </option>
-          <option value="empleo">Empleo</option>
+          {jobOption && <option value="empleo">Empleo</option>}
           <option value="proyecto">Proyecto</option>
           <option value="otro">Otro</option>
         </select>
@@ -151,9 +151,8 @@ export function ContactForm() {
       </div>
 
       <p className="text-small text-ink-500">
-        Uso tus datos solo para responder este mensaje. Te llegará un correo de confirmación de
-        envío (si en caso no lo encuentras en tu bandeja principal, revisa tu carpeta de correo no
-        deseado). Más detalles en el{" "}
+        Uso tus datos solo para responder este mensaje. Te llegará una copia por correo; si no la
+        ves, revisa la carpeta de spam. Más detalles en el{" "}
         <Link href="/privacidad" className="underline underline-offset-4 hover:text-ink-900">
           aviso de privacidad
         </Link>

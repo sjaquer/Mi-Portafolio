@@ -17,7 +17,7 @@ Que la web sea **la prueba de trabajo** de Sebastián: un producto digital rápi
 
 **Quién:** Sebastián Jaque, estudiante de 10.º ciclo de Administración y Negocios Internacionales que construye herramientas web y automatizaciones para resolver problemas reales de negocio.
 
-**Qué hace hoy (demostrable):** análisis de requerimientos y diseño de producto (flujos de usuario, wireframes en Figma), desarrollo web con Next.js y TypeScript, automatización de flujos operativos con Python (Playwright, bots 24/7) e integración de plataformas vía APIs (Shopify, CRM, email transaccional y bases de datos relacionales).
+**Qué hace hoy (demostrable):** análisis de requerimientos y diseño de producto (entender el dolor, mapear el flujo, ajustar con quien lo usa), desarrollo web con Next.js y TypeScript, automatización de flujos operativos con Python (Playwright, bots 24/7) e integración de plataformas vía APIs (Shopify, CRM, email transaccional y bases de datos relacionales).
 
 **Hacia dónde va:** Analista de Producto / Product Engineer. Une formación en administración y negocio con destreza técnica de construcción e instrumentación analítica (GA4). A largo plazo: liderar producto o crear productos digitales propios.
 
@@ -93,7 +93,7 @@ Redirecciones 301 desde los fragmentos antiguos no son necesarias (los `#` no ll
 
 Orden de secciones y propósito de cada una:
 
-1. **Hero** — En una pantalla de móvil: nombre, rol ("Analista de Producto · Desarrollo Web · Automatización de Procesos"), frase de posicionamiento, foto, disponibilidad ("Disponible para roles junior desde enero 2027 · Lima / remoto"), CTA primario **Descargar CV**, CTA secundario **Ver proyectos**.
+1. **Hero** — En una pantalla de móvil: rol y frase (`profile.role`, `profile.tagline`), quién soy y en qué etapa, CTA primario **Ver proyectos** y secundario **Descargar CV**. La disponibilidad solo se muestra con `openToWork`.
 2. **Prueba rápida** — 3 resultados verificables con su contexto (−35 % tiempo de procesamiento en Big Jack Burgers; −30 % tareas manuales en integración e-commerce/retail; campañas de 8 000 correos de horas a 5–10 min en Norbert Wiener). Sin números inflados ni promesas vacías.
 3. **Casos destacados** — Tarjetas representativas (Empleabilidad Wiener, Big Jack Burgers, Difusión UWiener o LogINV / Integración Retail), cada una con problema de usuario, solución y stack. Enlace a cada caso.
 4. **Qué hago** — 3 bloques concretos: Análisis y desarrollo web de producto (Next.js) · Automatización de procesos e integraciones (Python, APIs) · Herramientas operativas y tableros de datos. Cada uno respaldado con un producto real.

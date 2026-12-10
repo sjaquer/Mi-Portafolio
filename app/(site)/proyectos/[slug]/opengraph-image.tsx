@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const c = getCase((await params).slug)!;
-  // Portada generada en Google Flow (docs/14-PIEZAS-FLOW.md), si el caso la tiene. Lleva la cifra
+  // Portada generada en Google Flow (docs/05-PIEZAS-FLOW.md), si el caso la tiene. Lleva la cifra
   // dibujada: si cambia el resultado en content/casos, hay que regenerarla.
   const cover = join(process.cwd(), "public/brand/og", `caso-${c.slug}.png`);
   if (existsSync(cover)) {

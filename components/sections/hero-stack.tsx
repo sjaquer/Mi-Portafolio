@@ -160,7 +160,7 @@ export function HeroStack() {
             <span>{selectedItem.usedIn}</span>
           </p>
         ) : (
-          <p className="text-label font-medium text-ink-500">
+          <p className="text-label font-medium text-ink-700">
             Toca un ícono para ver dónde lo usé en producción.
           </p>
         )}

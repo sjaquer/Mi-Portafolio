@@ -50,29 +50,7 @@ CLAUDE.md
 
 ### Fuente única (`content/profile.ts`)
 
-```ts
-export const profile = {
-  name: "Sebastián Jaque",
-  fullName: "Sebastián Emiliano Jaque Reátegui",
-  role: "Desarrollo web · Automatización de procesos · Integraciones",
-  tagline: "Construyo herramientas web y automatizaciones que reducen tareas manuales y conectan sistemas con APIs.",
-  location: "Lima, Perú",
-  availability: "Disponible para roles junior desde enero 2027",
-  languages: [{ name: "Español", level: "Nativo" }, { name: "Inglés", level: "Intermedio (acreditación B1 en curso)" }],
-  experience: [
-    { org: "Universidad Privada Norbert Wiener", title: "Practicante Pre Profesional", from: "2026-06", to: null, /* … */ },
-    // títulos REALES, idénticos al CV
-  ],
-  certifications: [
-    { name: "Artificial Intelligence Professional Certification (CAIPC)", issuer: "CertiProf", year: 2025 },
-    { name: "Curso oficial SQL Server: Bases de Datos Relacionales", issuer: "Idat (Microsoft Learning Partner)", year: 2025 },
-    { name: "Power BI", issuer: "Intercorp / Zegel", year: 2025 },
-    { name: "Generative AI for Executives", issuer: "Amazon Web Services", year: 2025 },
-  ],
-  links: { linkedin: "https://www.linkedin.com/in/sjaquer", github: "https://github.com/sjaquer", email: "sjaquer@outlook.es" },
-  updatedAt: "2026-10-10",
-} as const;
-```
+La forma real de los datos es la de `content/profile.ts` (tipada). El interruptor `openToWork` decide si el sitio, los textos para buscadores, el CV público y el formulario hablan de búsqueda de empleo.
 
 Regla: **ningún texto sobre tu experiencia se escribe fuera de este archivo o de los MDX.**
 
@@ -82,9 +60,9 @@ Regla: **ningún texto sobre tu experiencia se escribe fuera de este archivo o d
 
 ### 2.1 Por página
 - `metadata` de Next.js con `title`, `description`, `alternates.canonical`, `openGraph`, `twitter`.
-- Plantilla de título: `%s — Sebastián Jaque`. Home: `Sebastián Jaque — Analista de Producto, desarrollo web y automatización | Lima`.
+- Títulos ≤ 62 caracteres (`lib/seo.ts`): home con el nombre primero; cada caso con `seo.title` y `seo.description` propios.
 - Descripciones de 140–160 caracteres, únicas, orientadas al descubrimiento de producto y resolución operativa.
-- **Imagen Open Graph (OG) por página** generada dinámicamente con `next/og` (`lib/og.tsx`, 1200×630): título de la página + nombre + rol + paleta del sistema (`#FAFAF8` papel, `#1F3A5F` marino, regla de medición visual y monograma SVG). Genera tarjetas profesionales instantáneas al compartir en LinkedIn, Twitter y WhatsApp.
+- **Imagen Open Graph por página** (1200 × 630): la home y cuatro casos usan imágenes de Flow; el resto, el fondo de Flow con título en vivo (`lib/og.tsx`, `03-DESIGN.md` §13.2).
 - Un `h1` por página; encabezados en estricto orden semántico.
 - URLs en español, cortas y descriptivas: `/proyectos/bolsa-de-trabajo-wiener`, `/proyectos/inventario-loginv`, `/notas/validacion-juicio-expertos-v-de-aiken`.
 
@@ -110,8 +88,8 @@ Validar con la [Prueba de resultados enriquecidos](https://search.google.com/tes
 | Intención | Ejemplos | Página |
 |---|---|---|
 | Marca | "Sebastián Jaque", "sjaquer", "sjaquer portafolio" | Home |
-| Rol objetivo | "analista de producto Lima", "product analyst junior Peru", "product engineer junior Lima", "desarrollador de soluciones de negocio" | Home, Sobre mí, CV |
-| Soluciones de negocio | "sistema de inventario multialmacén", "integración Shopify CRM Kommo", "plataforma de empleabilidad universitaria", "automatización de procesos Python" | Casos, proyectos |
+| Rol objetivo | "product engineer Lima", "analista de automatización de procesos", "desarrollador de soluciones de negocio" | Home, Sobre mí, CV |
+| Soluciones de negocio | "inventario con escaneo desde el celular", "integración Shopify CRM Kommo", "plataforma de empleabilidad universitaria", "automatización de procesos Python" | Casos, proyectos |
 | Aprendizaje técnico y producto | "coeficiente V de Aiken con Python", "eventos GA4 con GTM Next.js", "arquitectura de software para logística" | Notas |
 
 No se persigue volumen vacío: se busca que quien revise el CV encuentre máxima coherencia profesional, y que búsquedas de talento técnico y de producto encuentren la prueba de trabajo real.
@@ -155,7 +133,7 @@ El formulario de contacto (`/contacto`) implementa comunicación transaccional c
 - `next/font` con `display: swap` y subconjunto latino.
 - `next/image` con `sizes` correctos; foto del hero con `priority`; el resto diferido.
 - GTM: se carga **solo si el visitante acepta** la medición (opt-in, v4.3): al pulsar "Aceptar" o, si ya aceptó en una visita anterior, en tiempo ocioso tras cargar (`TagLoader`, `app/layout.tsx` le pasa el ID). Nunca en `<head>`. Antes se cargaba tras la primera interacción o 5 s después de `load`, y Lighthouse lo capturaba (≈ 290 KB de terceros).
-- `next/font`: solo se precarga Inter (texto del LCP); JetBrains Mono carga sin precarga.
+- `next/font`: se precargan DM Sans y Plus Jakarta Sans; IBM Plex Mono carga sin precarga.
 - Animaciones: solo CSS (`animation-timeline: view()`, `@keyframes`) sobre `opacity`, `transform`, `stroke-dashoffset` y `clip-path`; nunca sobre el elemento LCP; ninguna librería de animación (`03-DESIGN.md` §11).
 - Animaciones solo con CSS y solo `transform` (sin animar opacidad del contenido): no retrasan el LCP ni bajan el contraste.
 - Nada de WebGL, ni librerías de animación pesadas (CSS basta).
@@ -166,8 +144,6 @@ Antes de tocar nada, medir la web actual en [PageSpeed Insights](https://pagespe
 ---
 
 ## 4. Plan de medición
-
-> Esto es lo que te diferencia de otros juniors: la web está instrumentada como un producto real.
 
 ### 4.1 Arquitectura
 `dataLayer` en el sitio → **GTM** (contenedor web) → **GA4**. Clarity también vía GTM. Search Console verificado por DNS o etiqueta HTML.
