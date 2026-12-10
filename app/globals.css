@@ -590,11 +590,13 @@ li {
   }
 }
 
-/* El margen interior evita que la máscara recorte las colas de «y», «p» o «g». */
+/* La máscara recorta en su borde: el espacio para las colas de «y», «p» o «g» va en el
+   propio texto, para que el `em` sea el de su tamaño y no el del contenedor. */
 .reveal-mask {
   overflow: hidden;
+}
+.reveal-mask-inner > * {
   padding-block-end: 0.18em;
-  margin-block-end: -0.18em;
 }
 
 /* Hero en móvil: la segunda línea manda sin desbordar. */
