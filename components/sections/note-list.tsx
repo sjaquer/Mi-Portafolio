@@ -27,7 +27,7 @@ export function NoteList({ items }: { items: NoteItem[] }) {
         className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-4 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-ink-900 aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-bg"
       >
         {label}
-        <span className="font-mono font-medium opacity-70">{count}</span>
+        <span className="font-medium opacity-70">{count}</span>
       </button>
     </li>
   );

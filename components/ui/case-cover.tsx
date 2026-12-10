@@ -1,11 +1,5 @@
 import { Dimension, FigConnector, FigNode, FigureFrame, step } from "@/components/brand/figure";
-import {
-  caseTypeTone,
-  toneSvg,
-  type CaseStudy,
-  type CaseTone,
-  type CaseType,
-} from "@/content/casos";
+import { caseTypeTone, toneSvg, type CaseStudy, type CaseTone } from "@/content/casos";
 import { isMeasured } from "@/content/profile";
 
 const frameBorder: Record<CaseTone, string> = {
@@ -20,35 +14,6 @@ const NH = 64;
 const GAP = 28;
 const ROW = [104, 168];
 const COTA_Y = 300;
-
-/** Ícono simple por tipo de caso (v4.2), en el color del caso. Decorativo. */
-function TypeIcon({ type, className }: { type: CaseType; className: string }) {
-  const g = {
-    fill: "none",
-    strokeWidth: 2,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  if (type === "web")
-    return (
-      <g className={className} {...g}>
-        <rect x={560} y={28} width={48} height={36} rx={6} />
-        <path d="M560 40h48M568 34h.5M574 34h.5M580 34h.5" />
-      </g>
-    );
-  if (type === "automatizacion")
-    return (
-      <g className={className} {...g}>
-        <path d="M588 26l-16 22h14l-2 16 16-22h-14z" />
-      </g>
-    );
-  // datos: tres barras ascendentes
-  return (
-    <g className={className} {...g}>
-      <path d="M566 62V50M582 62V40M598 62V30" strokeWidth={4} />
-    </g>
-  );
-}
 
 interface CoverProps {
   c: CaseStudy;
@@ -130,7 +95,7 @@ function MobileCover({ c, labelled, showMetric = true, className }: CoverProps) 
 
   return (
     <FigureFrame
-      viewBox={`0 0 ${M.W} ${M.W}`}
+      viewBox={`0 ${showMetric ? 0 : -36} ${M.W} ${M.W}`}
       label={labelled ? ariaLabel(c) : undefined}
       borderClass={frameBorder[caseTypeTone[c.type]]}
       className={className}
@@ -138,16 +103,14 @@ function MobileCover({ c, labelled, showMetric = true, className }: CoverProps) 
       <text
         x={M.PAD}
         y={36}
-        className="fill-ink-500 font-mono uppercase"
+        className="fill-ink-500"
         fontSize={11}
         fontWeight={500}
         letterSpacing="0.06em"
       >
         {label}
       </text>
-      <g transform="translate(-264 -6)">
-        <TypeIcon type={c.type} className={sv.stroke} />
-      </g>
+      <g transform="translate(-264 -6)"></g>
 
       {connectors.map((k, i) => (
         <FigConnector key={i} d={k.d} head={k.head} i={i + 1} pulseClass={sv.stroke} />
@@ -167,7 +130,7 @@ function MobileCover({ c, labelled, showMetric = true, className }: CoverProps) 
           <text
             x={col(i) + 14}
             y={row(i) + 24}
-            className="fill-ink-500 font-mono uppercase"
+            className="fill-ink-500"
             fontSize={10.5}
             fontWeight={500}
             letterSpacing="0.06em"
@@ -186,9 +149,9 @@ function MobileCover({ c, labelled, showMetric = true, className }: CoverProps) 
         </FigNode>
       ))}
 
-      <Dimension x1={M.PAD} x2={xEnd} y={M.COTA_Y} i={nodes.length} />
+      {showMetric && <Dimension x1={M.PAD} x2={xEnd} y={M.COTA_Y} i={nodes.length} />}
       {showMetric && (
-        <g className="fig-fade font-mono" style={step(nodes.length + 1)}>
+        <g className="fig-fade" style={step(nodes.length + 1)}>
           {c.result.before && (
             <text
               x={M.PAD}
@@ -227,11 +190,10 @@ function WideCover({ c, labelled, showMetric = true, className = "" }: CoverProp
   const xEnd = x(n - 1) + NW;
   const measured = isMeasured(c.result);
   const sv = toneSvg[caseTypeTone[c.type]];
-  const bars = [26, 40, 32, 52];
 
   return (
     <FigureFrame
-      viewBox={`0 0 ${W} 360`}
+      viewBox={`0 ${showMetric ? 0 : -32} ${W} 360`}
       label={labelled ? ariaLabel(c) : undefined}
       borderClass={frameBorder[caseTypeTone[c.type]]}
       className={className}
@@ -239,14 +201,13 @@ function WideCover({ c, labelled, showMetric = true, className = "" }: CoverProp
       <text
         x={x0}
         y={52}
-        className="fill-ink-500 font-mono uppercase"
+        className="fill-ink-500"
         fontSize={13}
         fontWeight={500}
         letterSpacing="0.06em"
       >
         {label}
       </text>
-      <TypeIcon type={c.type} className={sv.stroke} />
 
       {nodes.slice(0, -1).map((_, i) => {
         const x1 = x(i) + NW;
@@ -279,7 +240,7 @@ function WideCover({ c, labelled, showMetric = true, className = "" }: CoverProp
           <text
             x={x(i) + 12}
             y={y(i) + 24}
-            className="fill-ink-500 font-mono uppercase"
+            className="fill-ink-500"
             fontSize={11}
             fontWeight={500}
             letterSpacing="0.06em"
@@ -298,25 +259,9 @@ function WideCover({ c, labelled, showMetric = true, className = "" }: CoverProp
         </FigNode>
       ))}
 
-      {/* Mini gráfico de barras del resultado (v4.2), en el color del caso. */}
-      <g aria-hidden>
-        {bars.map((h, i) => (
-          <rect
-            key={i}
-            x={x0 + i * 26}
-            y={COTA_Y - 44 - h}
-            width={18}
-            height={h}
-            rx={3}
-            className={`fig-fade ${i === bars.length - 1 ? sv.fill : sv.soft}`}
-            style={step(n + 0.5 + i * 0.5)}
-          />
-        ))}
-      </g>
-
-      <Dimension x1={x0} x2={xEnd} y={COTA_Y} i={n} />
+      {showMetric && <Dimension x1={x0} x2={xEnd} y={COTA_Y} i={n} />}
       {showMetric && (
-        <g className="fig-fade font-mono" style={step(n + 1)}>
+        <g className="fig-fade" style={step(n + 1)}>
           {c.result.before && (
             <text x={x0} y={COTA_Y - 18} className="fill-ink-500" fontSize={18} fontWeight={500}>
               {c.result.before}

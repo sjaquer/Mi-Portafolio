@@ -17,6 +17,7 @@
 
   body {
     @apply bg-bg font-sans text-body text-ink-700 antialiased;
+    overflow-x: clip;
   }
 
   h1,
@@ -27,17 +28,20 @@
 
   /* Corte Display solo en los tamaños grandes (v9.0): Plus Jakarta Sans con peso fuerte
      para máxima jerarquía frente a subtítulos humanos en DM Sans. */
-  .text-hero {
+  .text-hero,
+  .text-hero-display {
     font-family: var(--font-display);
     font-weight: 800;
   }
   .text-display,
   .text-h1,
-  .text-h2 {
+  .text-h2,
+  .text-chapter,
+  .text-monument,
+  .text-year {
     font-family: var(--font-display);
     font-weight: 700;
   }
-
   /* Foco visible siempre: anillo de 2 px con 2 px de separación (§19.1) */
   :focus-visible {
     outline: 2px solid var(--color-focus);
@@ -74,11 +78,6 @@
   @apply font-sans text-label font-semibold;
 }
 
-/* Cero rasgado en toda la tipografía mono cuando se usa para cifras, fechas y código. */
-.font-mono {
-  font-variant-numeric: slashed-zero;
-}
-
 /* Vidrio esmerilado reservado exclusivamente para capas flotantes (v10.0): header,
    menú móvil, tooltips y chips sobre capturas. Alta opacidad para legibilidad limpia. */
 .glass-surface {
@@ -90,7 +89,6 @@
   .glass-surface {
     background: rgb(255 255 255 / 0.86);
     backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
     border-color: var(--color-border);
     box-shadow: var(--shadow-md);
   }
@@ -104,7 +102,6 @@
   .glass-surface {
     background: var(--color-surface);
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     border-color: var(--color-border-strong);
   }
 }
@@ -126,29 +123,6 @@
     0 1px 2px rgb(11 13 18 / 0.04),
     0 8px 24px -14px rgb(11 13 18 / 0.07);
 }
-.glass-well {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-}
-.glass-chip {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  box-shadow: var(--shadow-sm);
-}
-@supports (backdrop-filter: blur(1px)) {
-  .glass-chip {
-    background: rgb(255 255 255 / 0.9);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    border-color: var(--color-border);
-    box-shadow: var(--shadow-sm);
-  }
-  :root[data-theme="dark"] .glass-chip {
-    background: rgb(17 20 27 / 0.88);
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-md);
-  }
-}
 .glass-panel-hover {
   transition:
     border-color 200ms var(--ease-standard),
@@ -164,17 +138,8 @@
   border-color: color-mix(in oklab, var(--color-accent-600) 45%, var(--color-border));
   box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.45);
 }
-@media (prefers-reduced-transparency: reduce) {
-  .glass-chip {
-    background: var(--color-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
 @media (forced-colors: active) {
-  .glass-panel,
-  .glass-well,
-  .glass-chip {
+  .glass-panel {
     background: Canvas;
     border: 1px solid CanvasText;
     backdrop-filter: none;
@@ -183,20 +148,6 @@
 }
 
 /* Header flotante al hacer scroll: realza levemente borde y elevación sin alterar dimensiones. */
-@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .header-float {
-      animation: header-float linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 48px;
-    }
-    @keyframes header-float {
-      to {
-        box-shadow: var(--shadow-lg);
-      }
-    }
-  }
-}
 
 /* Hoja móvil top-layer (<dialog>) con transición de entrada/salida discreta (v6.0). */
 .mobile-sheet {
@@ -258,11 +209,6 @@
     rgb(59 130 246 / 0.08) 0%,
     transparent 72%
   );
-}
-
-/* Segunda línea del H1: cobalto sólido vivo de alta legibilidad, sin degradado. */
-.hero-gradient-text {
-  color: var(--color-accent-600);
 }
 
 /* Separación de elevación y borde en tarjetas oscuras/claras (§6.7 v7.0). */
@@ -349,28 +295,7 @@
     }
   }
 }
-
-/* Foto del hero (v4.1): recorte diagonal que rompe el cuadrado y apunta al texto.
-   El borde izquierdo baja en ángulo; la cara queda en la mitad derecha, intacta. */
-.clip-hero {
-  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
-}
 /* La imagen del hero entra con un fade propio, más lento que el texto. */
-@media (prefers-reduced-motion: no-preference) {
-  .clip-hero {
-    animation: hero-media 720ms var(--ease-standard) 160ms both;
-  }
-  @keyframes hero-media {
-    from {
-      opacity: 0;
-      transform: scale(1.02);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .group:hover .media-zoom {
@@ -481,61 +406,8 @@ li {
    crecen desde la base y cotas que respiran. Todo decorativo (aria-hidden),
    nunca sobre texto, y silenciado con prefers-reduced-motion. */
 
-/* ── v5.0 · Scroll dinámico y composición editorial ─────────────────────
-   Coreografía ligada al scroll con CSS nativo: compresión del hero al salir,
-   apilado de casos, revelado geométrico de medios, eje vivo en trayectoria y
-   progreso del riel lateral. Siempre protegido con @supports y reduced-motion. */
-.hero-stage {
-  view-timeline: --hero-stage block;
-}
-
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-compress {
-      transform-origin: center top;
-      animation: hero-compress auto linear both;
-      animation-timeline: --hero-stage;
-      animation-range: exit 0% exit 75%;
-    }
-    @keyframes hero-compress {
-      from {
-        transform: none;
-      }
-      to {
-        transform: scale(0.95) translateY(-24px);
-      }
-    }
-
-    .case-stack-card {
-      animation: card-enter auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
-    @keyframes card-enter {
-      from {
-        transform: translateY(28px) scale(0.985);
-      }
-      to {
-        transform: none;
-      }
-    }
-
-    .media-reveal {
-      animation: media-reveal auto linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 40%;
-    }
-    @keyframes media-reveal {
-      from {
-        clip-path: inset(0 0 12% 0 round 16px);
-        transform: scale(1.03);
-      }
-      to {
-        clip-path: inset(0 0 0 0 round 16px);
-        transform: none;
-      }
-    }
-
     .timeline-spine-fill {
       transform-origin: top;
       animation: spine-grow auto linear both;
@@ -549,196 +421,6 @@ li {
       to {
         transform: scaleY(1);
       }
-    }
-  }
-}
-
-@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rail-progress {
-      transform-origin: top;
-      animation: rail-grow auto linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0% 100%;
-    }
-    @keyframes rail-grow {
-      from {
-        transform: scaleY(0);
-      }
-      to {
-        transform: scaleY(1);
-      }
-    }
-  }
-}
-
-/* ── v8.1 · Tarjeta de proyecto: interfaz → arquitectura ────────────────
-   En reposo, la captura real; al pasar el mouse por la tarjeta (puntero fino) o pulsar
-   el control de vista, se revela el plano de arquitectura con transición de 250 ms. */
-.case-visual-ui,
-.case-visual-arch {
-  transition:
-    opacity 250ms var(--ease-standard),
-    transform 250ms var(--ease-standard);
-}
-.case-visual-arch {
-  opacity: 0;
-  transform: scale(0.985);
-  pointer-events: none;
-}
-.case-visual[data-view="architecture"] .case-visual-arch {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-.case-visual[data-view="architecture"] .case-visual-ui {
-  opacity: 0;
-  transform: scale(1.015);
-}
-.hover-only {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hover-only {
-    display: inline;
-  }
-  .case-visual-tap {
-    display: none;
-  }
-  .case-card:hover .case-visual[data-pinned="false"] .case-visual-arch {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .case-card:hover .case-visual[data-pinned="false"] .case-visual-ui {
-    opacity: 0;
-    transform: scale(1.015);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .case-visual-ui,
-  .case-visual-arch {
-    transition: none;
-    transform: none !important;
-  }
-}
-
-/* ── v8.0 · Micro-animaciones de impacto (antes / después) ──────────────
-   Un solo ciclo compartido (7 s) para las tres tarjetas: un tipo de bucle por pantalla.
-   El estado natural de cada pieza es el FINAL: sin animación (movimiento reducido o
-   sin soporte) la figura ya cuenta el resultado. Todo es decorativo (aria-hidden). */
-.im-trail {
-  transform-box: fill-box;
-  transform-origin: left center;
-}
-.im-merge,
-.im-hub-ring {
-  opacity: 0;
-}
-.im-hub-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .im-trail.im-lane-slow,
-  .im-batch-slow {
-    animation: im-grow-slow 7s linear infinite;
-  }
-  .im-trail.im-lane-fast {
-    animation: im-grow-fast 7s linear infinite;
-  }
-  .im-dot.im-lane-slow {
-    animation: im-move-slow 7s linear infinite;
-  }
-  .im-dot.im-lane-fast {
-    animation: im-move-fast 7s linear infinite;
-  }
-  .im-batch {
-    animation: im-grow-batch 7s var(--ease-standard) infinite;
-    animation-delay: calc(var(--i, 0) * 90ms);
-  }
-  .im-merge {
-    animation: im-merge 7s var(--ease-standard) infinite;
-    animation-delay: calc(var(--i, 0) * 140ms);
-  }
-  .im-hub-ring {
-    animation: im-hub-ring 7s var(--ease-standard) infinite;
-  }
-  /* Carril de antes: 0 → 100 % en el 70 % del ciclo. El de después avanza al mismo
-     ritmo y se detiene en su 65 %: llega en el 45,5 % del ciclo. */
-  @keyframes im-grow-slow {
-    0% {
-      transform: scaleX(0);
-    }
-    70%,
-    100% {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes im-grow-fast {
-    0% {
-      transform: scaleX(0);
-    }
-    45.5%,
-    100% {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes im-move-slow {
-    0% {
-      transform: translateX(var(--len));
-    }
-    70%,
-    100% {
-      transform: none;
-    }
-  }
-  @keyframes im-move-fast {
-    0% {
-      transform: translateX(var(--len));
-    }
-    45.5%,
-    100% {
-      transform: none;
-    }
-  }
-  @keyframes im-grow-batch {
-    0% {
-      transform: scaleX(0);
-    }
-    38%,
-    100% {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes im-merge {
-    0% {
-      opacity: 1;
-      transform: translate(var(--dx), var(--dy));
-    }
-    40% {
-      opacity: 1;
-      transform: none;
-    }
-    48%,
-    100% {
-      opacity: 0;
-      transform: none;
-    }
-  }
-  @keyframes im-hub-ring {
-    0%,
-    42% {
-      opacity: 0;
-      transform: scale(1);
-    }
-    46% {
-      opacity: 0.65;
-    }
-    72%,
-    100% {
-      opacity: 0;
-      transform: scale(1.18);
     }
   }
 }
@@ -790,7 +472,6 @@ li {
   body > header,
   body > footer,
   a[download],
-  main [data-cta]:is(a, button):not(.prose-link),
   body > a[href="#contenido"],
   [aria-labelledby="consent-title"],
   .reading-progress {
@@ -803,7 +484,99 @@ li {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reading-progress {
+  .reading-progress,
+  .scroll-progress-bar {
+    display: none;
+  }
+  .reveal-mask-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* ── Dirección de arte & coreografía editorial (v12.0) ──────────────── */
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .reveal-mask-inner[data-reveal="hidden"] {
+    transform: translateY(105%);
+  }
+  .reveal-mask-inner[data-reveal="visible"] {
+    transform: none;
+    transition: transform 680ms var(--ease-editorial);
+  }
+  .reveal-mask-immediate {
+    animation: reveal-mask-enter 680ms var(--ease-editorial) both;
+  }
+  @keyframes reveal-mask-enter {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .hero-scroll-line {
+    transform-origin: top center;
+    animation: hero-scroll-pulse 2.4s var(--ease-standard) infinite;
+  }
+  @keyframes hero-scroll-pulse {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+      opacity: 0.45;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .year-swap-enter {
+    animation: year-swap 360ms var(--ease-editorial) both;
+  }
+  @keyframes year-swap {
+    from {
+      transform: translateY(36%);
+      opacity: 0.25;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-focus-list:has(.editorial-focus-row:hover) .editorial-focus-row:not(:hover) {
+    opacity: 0.55;
+  }
+  .editorial-focus-row {
+    transition: opacity 280ms var(--ease-standard);
+  }
+}
+
+@media (max-height: 700px) {
+  .hero-scroll-cue {
     display: none;
   }
 }
@@ -812,13 +585,91 @@ li {
   .hero-ambient {
     background-image: none;
   }
-  .hero-gradient-text {
-    background: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-    animation: none;
-  }
   .reading-progress {
     background: Highlight;
+  }
+}
+
+/* El margen interior evita que la máscara recorte las colas de «y», «p» o «g». */
+.reveal-mask {
+  overflow: hidden;
+  padding-block-end: 0.18em;
+  margin-block-end: -0.18em;
+}
+
+/* Hero en móvil: la segunda línea manda sin desbordar. */
+@media (max-width: 1023px) {
+  .text-hero-display {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+}
+
+/* Cabecera de vidrio, con respaldo opaco. */
+.header-glass {
+  background: var(--color-bg);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .header-glass {
+    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header-glass {
+    background: var(--color-bg);
+    backdrop-filter: none;
+  }
+}
+
+/* Plano de arquitectura: cada paso se ilumina en orden. Sin soporte, queda encendido. */
+.flow-step {
+  position: relative;
+}
+.flow-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--color-border-strong);
+  transform-origin: top left;
+}
+.flow-step-key::before {
+  background: var(--color-accent-600);
+}
+@media (min-width: 1024px) {
+  .flow-step::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .flow-step::before {
+      animation: flow-light linear both;
+      animation-timeline: view();
+      animation-range: cover calc(12% + var(--i) * 6%) cover calc(24% + var(--i) * 6%);
+    }
+    @keyframes flow-light {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+    .capture-in {
+      animation: capture-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes capture-in {
+      from {
+        transform: translateY(32px) scale(0.97);
+      }
+      to {
+        transform: none;
+      }
+    }
   }
 }

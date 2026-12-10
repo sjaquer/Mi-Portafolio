@@ -27,7 +27,7 @@ export function LegalPage({
           <div className="max-w-prose">
             <p className="mb-3 text-label-mono text-accent-600">{label}</p>
             <h1 className="text-h1">{title}</h1>
-            <p className="mt-4 font-mono text-small text-ink-500 tabular-nums">
+            <p className="mt-4 text-small text-ink-500 tabular-nums">
               Última actualización: <time dateTime={updated}>{formatDate(updated)}</time>
             </p>
           </div>

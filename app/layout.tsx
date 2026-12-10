@@ -22,16 +22,6 @@ const plusJakarta = localFont({
   weight: "200 800",
   display: "swap",
 });
-const ibmPlexMono = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-mono-500-latin.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-mono-600-latin.woff2", weight: "600", style: "normal" },
-  ],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-  // Solo etiquetas y cifras: sin precarga, para no competir con DM Sans (texto del LCP).
-  preload: false,
-});
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -51,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es-PE"
       data-theme="light"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
+      className={`${dmSans.variable} ${plusJakarta.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light dark" />

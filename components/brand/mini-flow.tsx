@@ -33,7 +33,7 @@ export function MiniFlow({ steps }: { steps: readonly [string, string, string] }
             x={x(i) + NW / 2}
             y={Y + NH / 2 + 4}
             textAnchor="middle"
-            className="fill-ink-900 font-mono uppercase"
+            className="fill-ink-900"
             fontSize={11}
             fontWeight={500}
             letterSpacing="0.06em"

@@ -102,9 +102,7 @@ export default function CvPage() {
                 <p className="font-semibold text-ink-900">{e.degree}</p>
                 <p>
                   {e.org} ·{" "}
-                  <span className="font-mono text-small text-ink-500">
-                    {formatRange(e.from, e.to)}
-                  </span>
+                  <span className="text-small text-ink-500">{formatRange(e.from, e.to)}</span>
                 </p>
                 <p className="text-small text-ink-500">{e.status}</p>
               </li>

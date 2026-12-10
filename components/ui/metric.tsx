@@ -28,7 +28,7 @@ export function Metric({
           Sin la etiqueta visible, la cota se leía como un trazo suelto. */}
       {(before || reserveBefore) && (
         <p
-          className={`${before ? "flex" : "hidden md:flex"} items-center gap-2 font-mono text-small font-medium text-ink-500 ${
+          className={`${before ? "flex" : "hidden md:flex"} items-center gap-2 text-small font-medium text-ink-500 ${
             reserveBefore ? "min-h-6" : ""
           }`}
         >
@@ -62,7 +62,7 @@ export function Metric({
       <p
         className={
           isNumeric
-            ? "font-mono text-metric font-semibold text-success-700 tabular-nums"
+            ? "text-metric font-semibold text-success-700 tabular-nums"
             : "text-h2 font-semibold text-ink-900 tabular-nums"
         }
       >

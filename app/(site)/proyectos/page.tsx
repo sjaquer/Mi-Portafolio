@@ -6,7 +6,6 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { DraftNotice } from "@/components/ui/draft-notice";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { cases, gallery, lab } from "@/content/casos";
-import { readingTime } from "@/lib/reading-time";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,25 +27,6 @@ export default function ProyectosPage() {
             ? "Cada caso cuenta el problema, las decisiones que tomé — incluidas las que descarté — y lo que cambió, con su base y su periodo."
             : "Los casos de estudio completos se publican a fines de octubre de 2026. Mientras tanto, aquí están los sitios, herramientas y proyectos de práctica."}
         </p>
-        <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small">
-          {(
-            [
-              [cases.length, "casos de estudio"],
-              [gallery.length, "sitios y herramientas"],
-              [lab.length, "proyectos de práctica"],
-            ] as const
-          )
-            .filter(([n]) => n > 0)
-            .map(([n, label]) => (
-              <div key={label} className="flex items-baseline gap-2">
-                <dt className="sr-only">{label}</dt>
-                <dd className="font-mono text-h3 font-semibold text-ink-900">{n}</dd>
-                <span aria-hidden className="text-ink-500">
-                  {label}
-                </span>
-              </div>
-            ))}
-        </dl>
       </Section>
 
       {cases.length > 0 && (
@@ -54,12 +34,7 @@ export default function ProyectosPage() {
           <h2 id="casos-title" className="sr-only">
             Casos de estudio
           </h2>
-          <CaseGrid
-            items={cases.map((c) => ({
-              c,
-              minutes: readingTime(c.slug),
-            }))}
-          />
+          <CaseGrid items={cases.map((c) => ({ c }))} />
         </Section>
       )}
 
@@ -86,13 +61,13 @@ export default function ProyectosPage() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 )}
-                <MiniFlow steps={g.flow} />
+                <div className="hidden sm:block">
+                  <MiniFlow steps={g.flow} />
+                </div>
                 <h3 className="text-h3">{g.name}</h3>
                 <p className="text-small text-ink-700">{g.angle}</p>
                 {g.isPrivate && (
-                  <p className="font-mono text-label text-ink-500">
-                    Proyecto privado · se muestra a pedido
-                  </p>
+                  <p className="text-label text-ink-500">Proyecto privado · se muestra a pedido</p>
                 )}
                 {g.href && (
                   <a
@@ -163,10 +138,10 @@ export default function ProyectosPage() {
                   </a>
                   <p className="max-w-prose text-small text-ink-700">{p.description}</p>
                 </th>
-                <td className="hidden py-4 pr-4 font-mono text-small text-ink-500 md:table-cell">
+                <td className="hidden py-4 pr-4 text-small text-ink-500 md:table-cell">
                   {p.stack.join(" · ")}
                 </td>
-                <td className="py-4 text-right font-mono text-small text-ink-500">{p.year}</td>
+                <td className="py-4 text-right text-small text-ink-500">{p.year}</td>
               </tr>
             ))}
           </tbody>

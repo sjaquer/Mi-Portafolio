@@ -24,7 +24,7 @@ export function Timeline({
             key={`${e.org}-${e.from}`}
             className={`group grid gap-2 md:grid-cols-12 md:gap-5 ${animatedRail ? "reveal" : ""}`}
           >
-            <p className="pt-px font-mono text-small text-ink-500 tabular-nums md:col-span-3 md:text-right">
+            <p className="pt-px text-small text-ink-500 tabular-nums md:col-span-3 md:text-right">
               {formatRange(e.from, e.to)}
             </p>
             <div className="relative flex flex-col gap-3 border-l border-border pb-7 pl-6 group-last:pb-0 md:col-span-9 md:pb-8">
@@ -63,7 +63,7 @@ export function Timeline({
               {!compact && e.metric && (
                 <p className="text-small text-ink-700">
                   <span
-                    className={`font-mono font-semibold ${isMeasured(e.metric) ? "text-success-700" : "text-ink-900"}`}
+                    className={`font-semibold ${isMeasured(e.metric) ? "text-success-700" : "text-ink-900"}`}
                   >
                     {e.metric.before && `${e.metric.before} → `}
                     {e.metric.value}

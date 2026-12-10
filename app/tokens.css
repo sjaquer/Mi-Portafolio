@@ -43,7 +43,7 @@
   --color-chart-2: #0284c7;
   --color-chart-3: #059669;
   --color-chart-other: #9ca3af;
-  --color-chart-2-text: #0284c7;
+  --color-chart-2-text: #0369a1;
   --color-chart-3-text: #047857;
 
   /* ── Tipografía (v10.0: sans humana en títulos, cuerpo y etiquetas) ── */
@@ -51,8 +51,8 @@
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display:
     var(--font-plus-jakarta), var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-mono:
-    var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Solo para fragmentos de código; la interfaz no usa monoespaciada. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Fluida entre 360 px y 1280 px de viewport */
   --text-*: initial;
@@ -79,6 +79,21 @@
   --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0em;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.5;
+  --text-micro--letter-spacing: 0.01em;
+  --text-hero-display: clamp(2.6rem, 7.5vw, 6.75rem);
+  --text-hero-display--line-height: 0.98;
+  --text-hero-display--letter-spacing: -0.035em;
+  --text-monument: clamp(3rem, 4.8vw, 4.5rem);
+  --text-monument--line-height: 1;
+  --text-monument--letter-spacing: -0.03em;
+  --text-year: clamp(4.5rem, 8vw, 7.5rem);
+  --text-year--line-height: 0.92;
+  --text-year--letter-spacing: -0.04em;
+  --text-chapter: clamp(1.75rem, 3.2vw, 3rem);
+  --text-chapter--line-height: 1.06;
+  --text-chapter--letter-spacing: -0.025em;
   --text-metric: clamp(2.5rem, 2.1087rem + 1.7391vw, 3.5rem);
   --text-metric--line-height: 1;
   --text-metric--letter-spacing: -0.04em;
@@ -104,6 +119,7 @@
 
   /* ── Layout ────────────────────────────────────────────────────────── */
   --container-content: 1120px;
+  --container-editorial: 1360px;
   --container-prose: 68ch;
   --container-chip: 16rem;
 
@@ -122,6 +138,7 @@
   /* ── Movimiento ────────────────────────────────────────────────────── */
   --ease-*: initial;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── Tema oscuro secundario: carbón arquitectónico limpio ──────────────── */

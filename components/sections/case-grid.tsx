@@ -10,7 +10,6 @@ import { caseTypeLabel, type CaseStudy, type CaseType } from "@/content/casos";
  */
 export interface CaseItem {
   c: CaseStudy;
-  minutes: number;
 }
 
 export function CaseGrid({ items }: { items: CaseItem[] }) {
@@ -21,7 +20,7 @@ export function CaseGrid({ items }: { items: CaseItem[] }) {
   );
   const shown = filter === "all" ? items : items.filter((i) => i.c.type === filter);
 
-  const chip = (value: CaseType | "all", label: string, count: number) => (
+  const chip = (value: CaseType | "all", label: string) => (
     <li key={value}>
       <button
         type="button"
@@ -31,32 +30,29 @@ export function CaseGrid({ items }: { items: CaseItem[] }) {
         className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-4 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-ink-900 aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-bg"
       >
         {label}
-        <span className="font-mono font-medium opacity-70">{count}</span>
       </button>
     </li>
   );
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-6">
         <ul aria-label="Filtrar casos por tipo" className="flex flex-wrap gap-2">
-          {chip("all", "Todos", cases.length)}
-          {types.map((t) => chip(t, caseTypeLabel[t], cases.filter((c) => c.type === t).length))}
+          {chip("all", "Todos")}
+          {types.map((t) => chip(t, caseTypeLabel[t]))}
         </ul>
-        <p aria-live="polite" className="text-small text-ink-500">
+        <p aria-live="polite" className="sr-only">
           {shown.length} {shown.length === 1 ? "caso" : "casos"}
         </p>
       </div>
       {/* Índice de artículos: el primero destacado, el resto en filas (§19.2). */}
       <ol className="flex flex-col">
-        {shown.map(({ c, minutes }, idx) => (
-          <li key={c.slug} className={`reveal py-7 ${idx > 0 ? "border-t border-border" : "pt-0"}`}>
-            <CaseArticle
-              c={c}
-              minutes={minutes}
-              variant={idx === 0 ? "featured" : "row"}
-              headingLevel="h3"
-            />
+        {shown.map(({ c }, idx) => (
+          <li
+            key={c.slug}
+            className={`reveal py-5 sm:py-7 ${idx > 0 ? "border-t border-border" : "pt-0"}`}
+          >
+            <CaseArticle c={c} variant={idx === 0 ? "featured" : "row"} headingLevel="h3" />
           </li>
         ))}
       </ol>

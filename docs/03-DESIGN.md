@@ -3,7 +3,7 @@
 > Fuente de verdad visual y verbal de la marca Sebastián Jaque. Si una decisión no está aquí, se agrega antes de implementarla o publicarla.
 > Los valores de color, tipografía y espaciado viven en `app/tokens.css`; las piezas gráficas se hacen en Google Flow (`05-PIEZAS-FLOW.md`).
 >
-> **Versión 10.0 · 9 dic 2026**
+> **Versión 11.0 · 10 dic 2026**
 
 **Orden de precedencia:** `CLAUDE.md` → este documento → `06-CONTENIDO.md`.
 **Regla de oro:** todo lo que publico debo poder defenderlo en una entrevista.
@@ -147,7 +147,9 @@ El cobalto es para lo clicable y para la salida del ícono. El esmeralda, solo p
 |---|---|---|
 | Plus Jakarta Sans | Titulares y nombre | 600 · 700 |
 | DM Sans | Texto, interfaz, etiquetas | 400 · 600 |
-| IBM Plex Mono | Cifras, código, etiquetas de piezas | 500 · 600 |
+| IBM Plex Mono | **Fuera de la web:** CV y piezas | 500 · 600 |
+
+**En la web no hay monoespaciada ni etiquetas en mayúsculas:** cifras en Plus Jakarta, etiquetas en DM Sans con tipo oración. Solo los fragmentos de código usan la monoespaciada del sistema.
 
 Autoalojadas (`app/fonts/`). En Word sin fuentes: Calibri + Consolas. En correo: §13.4.
 
@@ -165,13 +167,13 @@ Dos pesos visibles por pieza. Tipo oración. Alineado a la izquierda. Línea de 
 ## 6. Elementos gráficos
 
 ### 6.1 Cota
-Línea con topes que muestra «de X a Y». En la web, toda métrica con `before` en `profile.ts` se dibuja así.
+Línea con topes que muestra «de X a Y». En la web, toda métrica con `before` muestra de dónde partió (cota en el diagrama del caso o «antes, X» en texto).
 
 ### 6.2 Retícula de puntos
 Puntos tenues cada 24 u en portadas, banners y vistas previas. Nunca detrás de párrafos.
 
 ### 6.3 Etiquetas y ficha de métrica
-Cifra en mono (esmeralda si es medida) + línea de contexto en gris. Etiquetas de stack sin color de acento.
+Cifra en Plus Jakarta (esmeralda si es medida) + línea de contexto en gris. El stack es texto separado por «·», nunca píldoras (el selector «Stack en uso» del hero es texto con subrayado). Los diagramas no llevan adornos que parezcan datos.
 
 ### 6.4 Flecha
 `→` es el único signo direccional.
@@ -183,7 +185,7 @@ Fondo `surface-muted`, radio 16, padding 24, borde 1 px. Sin mockups fotorrealis
 Todo lo de §1.3, además de partículas, mallas 3D, renders isométricos y texturas de ruido.
 
 ### 6.7 Profundidad
-Borde de 1 px antes que sombra. `.hero-ambient`: un halo cobalto muy tenue arriba del hero. `.glass-surface` solo en lo que flota (header, menú móvil, banner de consentimiento), con respaldo opaco. La segunda línea del H1 va en cobalto sólido, sin degradado.
+Borde de 1 px antes que sombra. La cabecera es una barra fija de vidrio (`.header-glass`) con la línea de progreso. Escribir solo `backdrop-filter`: con el prefijo `-webkit-` a mano, el compilador borra la propiedad estándar y Chrome no desenfoca. `.hero-ambient`: un halo cobalto muy tenue arriba del hero. `.glass-surface` solo en lo que flota (header, menú móvil, banner de consentimiento), con respaldo opaco. La segunda línea del H1 va en cobalto sólido, sin degradado.
 
 ### 6.8 Portadas e imágenes
 | Espacio | Qué lleva |
@@ -225,18 +227,20 @@ Persona real en un lugar real, luz natural. En Flow o Gemini solo se cambia el f
 ## 11. Movimiento
 
 ### 11.1 Reglas
-El movimiento explica, no decora. Solo CSS (`transform`, `opacity` en gráficos, `stroke-dashoffset`, `clip-path`); curva `--ease-standard`; el texto nunca se desvanece. Con `prefers-reduced-motion` no hay animación y no falta nada.
+El movimiento explica, no decora. Solo CSS (`transform`, `opacity` en gráficos, `stroke-dashoffset`, `clip-path`); curva `--ease-standard`; el texto nunca se desvanece (única excepción: el foco por atenuación de las listas, solo con cursor real). Con `prefers-reduced-motion` no hay animación y no falta nada.
 
 ### 11.2 Catálogo
 | Movimiento | Dónde | Implementación |
 |---|---|---|
-| Entrada del hero | Hero | `.hero-in` |
-| Revelado | Bloques bajo el pliegue | `.reveal` |
-| Trazado, aparición y pulso | Planos y flujos | `.fig-draw` · `.fig-fade` · `.fig-pulse` |
-| Microinteracciones | Tarjetas y botones | flecha 4 px, `.media-zoom` |
-| Barras de impacto | Resultados de la home | `sections/impact-cards.tsx` |
-| Conteo de una cifra, una vez | Resultados de la home | `ui/count-up.tsx` |
-| Progreso de lectura e índice activo | Casos y notas | `ReadingProgress` · `:target-current` |
+| Entrada escalonada | Hero | `.hero-in` |
+| Revelado por máscara, una vez | Titular, cifras y títulos de proyecto | `editorial/reveal-mask.tsx` |
+| Captura que sube | Proyectos de la home | `.capture-in` |
+| Plano que se ilumina en orden | Arquitectura de cada proyecto | `.flow-step` |
+| Año sincronizado | Trayectoria (escritorio) | `editorial/sticky-trajectory.tsx` |
+| Foco por atenuación | Índice de proyectos y notas | `.editorial-focus-list` |
+| Progreso de lectura | Cabecera | `.scroll-progress-bar` |
+| Trazado, aparición y pulso | Planos de los casos | `.fig-draw` · `.fig-fade` · `.fig-pulse` |
+| Conteo de una cifra, una vez | Cifras dentro de un caso | `ui/count-up.tsx` |
 
 ---
 
@@ -308,6 +312,11 @@ Avatar: el retrato. README: rol, frase, tres proyectos con resultado y enlaces. 
 3. Evidencia antes que adjetivos.
 4. Rápido y accesible por defecto.
 5. Densidad: un dato una vez por pantalla, sin píldoras de información, y ante la duda, quitar.
+6. Lectura de reclutador: en la portada, rol → resultados → proyectos → experiencia → contacto.
+
+### 14.1 Portada editorial (v11)
+Estas piezas son la dirección de arte: se pulen, **no se quitan** sin pedirlo.
+Hero con fractura de escala y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · contacto con formulario · contraportada con la firma «sjaquer».
 
 ## 15. Color en código
 
@@ -329,7 +338,7 @@ Escala fluida en `tokens.css`: `text-hero`, `display`, `h1`–`h3`, `lead`, `bod
 Base 4: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`p-1`…`p-10`). Dentro de un grupo, menos espacio que entre grupos. Secciones: 64 px en móvil, 96 en escritorio.
 
 ### 17.2 Retícula
-Contenedor de 1120 px, margen 16 / 24 / 32, texto largo a 68 caracteres. Diseño desde 360 px.
+Contenedor de 1120 px (portada, cabecera y pie: 1360 px), margen 16 / 24 / 32, texto largo a 68 caracteres. Diseño desde 360 px.
 
 ### 17.3 Radios y sombras
 Radio 8 / 12 / 16. Sombra solo en lo que flota o responde al cursor.
@@ -343,7 +352,7 @@ Título → resultado o entradilla → acción → detalle. Con los ojos entrece
 `primary` (uno por pantalla), `secondary`, `ghost`, `link`. Alturas 36 / 44 / 52; área táctil ≥ 44. Texto verbo + objeto. Foco visible, `data-cta` siempre.
 
 ### 19.2 Inventario
-`components/`: `layout` (header, footer, menú, tema) · `sections` (casos, notas, contacto, impacto) · `ui` (botón, métrica, figura, línea de tiempo, artículo) · `brand` (ícono, diagramas) · `analytics` · `devtools`. El código es el inventario.
+`components/`: `layout` (header, footer, menú, tema) · `editorial` (secciones de la portada) · `sections` (casos, notas, contacto, impacto) · `ui` (botón, métrica, figura, línea de tiempo, artículo) · `brand` (ícono, diagramas) · `analytics` · `devtools`. El código es el inventario.
 
 ### 19.3 Formularios
 Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y `aria-live`.
@@ -372,6 +381,7 @@ Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y 
 ## 25. Historial
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 11.0 | 10 dic 2026 | Portada editorial: capítulos de proyecto, año sticky, índice y contraportada. Sin monoespaciada ni píldoras; vidrio corregido en Chrome. |
 | 10.0 | 9 dic 2026 | Manual reescrito y corto, alineado con el código: paleta cobalto, logo «Convergencia», piezas en Flow, correos nuevos. Se retiran Figma, la banda índigo y los efectos sin uso. |
 | 9.0 | 9 dic 2026 | Logo «Convergencia» y piezas generadas en Flow. |
 | 1.0–8.0 | oct – dic 2026 | Historial completo en git. |

@@ -9,12 +9,11 @@ import {
   IconMasksTheater,
   type Icon,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { profile } from "@/content/profile";
 
 type StackName = (typeof profile.heroStack)[number]["name"];
 
-/** Íconos monocromáticos (Tabler no trae logo de PostgreSQL ni Playwright: se usan sus metáforas). */
 const icons: Record<StackName, Icon> = {
   "Next.js": IconBrandNextjs,
   TypeScript: IconBrandTypescript,
@@ -24,147 +23,57 @@ const icons: Record<StackName, Icon> = {
   Playwright: IconMasksTheater,
 };
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
 /**
- * Stack del hero (v8.1): fila discreta de íconos monocromáticos que indica en qué
- * proyecto real se usó cada tecnología.
- * - Escritorio (md+): tooltip flotante `.glass-surface` al pasar el mouse o enfocar,
- *   descartable con Escape (WCAG 1.4.13) y alineado a derecha en los extremos para no recortar.
- * - Móvil (< md): panel inline `.glass-panel` debajo de la fila al tocar un ícono.
+ * Pie interactivo de portada: fila sobria de tecnologías donde la línea editorial de
+ * uso real en producción permanece siempre visible (actualizada al pasar el cursor,
+ * enfocar o tocar), sin depender de tooltips flotantes ni recortes en móvil.
  */
 export function HeroStack() {
-  const [hovered, setHovered] = useState<StackName | null>(null);
-  const [focused, setFocused] = useState<StackName | null>(null);
-  const [selected, setSelected] = useState<StackName | null>(null);
-  const [dismissed, setDismissed] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  const selectedItem = profile.heroStack.find((item) => item.name === selected) ?? null;
-  const anyOpen = !dismissed && (hovered !== null || focused !== null || selected !== null);
-
-  useEffect(() => {
-    if (!anyOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setDismissed(true);
-        setHovered(null);
-        setSelected(null);
-      }
-    };
-    const onPointerDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setSelected(null);
-        setHovered(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [anyOpen]);
+  const [activeName, setActiveName] = useState<StackName>(profile.heroStack[0].name);
+  const activeItem =
+    profile.heroStack.find((item) => item.name === activeName) ?? profile.heroStack[0];
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <p id="hero-stack-label" className="text-small font-semibold text-ink-700">
+    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
+        <p id="hero-stack-label" className="shrink-0 text-micro text-ink-500">
           Stack en uso
         </p>
-        <ul
-          aria-labelledby="hero-stack-label"
-          className="flex flex-wrap items-start gap-x-4 gap-y-3"
-        >
-          {profile.heroStack.map(({ name, usedIn }, idx) => {
+        <ul aria-labelledby="hero-stack-label" className="flex flex-wrap gap-x-5">
+          {profile.heroStack.map(({ name }) => {
             const Glyph = icons[name];
-            const tipId = `stack-tip-${slug(name)}`;
-            const isSelected = selected === name;
-            const isOpen =
-              !dismissed && (hovered === name || focused === name || selected === name);
-            const alignRight = idx >= profile.heroStack.length - 2;
+            const isActive = activeName === name;
 
             return (
-              <li
-                key={name}
-                className="relative flex flex-col items-center gap-2"
-                onMouseEnter={() => {
-                  setDismissed(false);
-                  setHovered(name);
-                }}
-                onMouseLeave={() => {
-                  setHovered((cur) => (cur === name ? null : cur));
-                }}
-              >
+              <li key={name}>
                 <button
                   type="button"
-                  aria-label={name}
-                  aria-pressed={isSelected}
-                  aria-describedby={tipId}
-                  onFocus={() => {
-                    setDismissed(false);
-                    setFocused(name);
-                  }}
-                  onBlur={() => {
-                    setFocused((cur) => (cur === name ? null : cur));
-                  }}
-                  onClick={() => {
-                    setDismissed(false);
-                    setSelected((cur) => (cur === name ? null : name));
-                  }}
-                  className={`inline-flex size-control-lg items-center justify-center rounded-md border transition-colors duration-150 ease-standard ${
-                    isSelected
-                      ? "border-accent-600 bg-accent-50 text-accent-600"
-                      : "border-border bg-surface text-ink-700 hover:border-ink-900 hover:text-ink-900"
+                  aria-pressed={isActive}
+                  onMouseEnter={() => setActiveName(name)}
+                  onFocus={() => setActiveName(name)}
+                  onClick={() => setActiveName(name)}
+                  className={`inline-flex min-h-control-md items-center gap-2 border-b-2 text-small font-medium transition-colors duration-150 ease-standard ${
+                    isActive
+                      ? "border-accent-600 text-accent-600"
+                      : "border-transparent text-ink-700 hover:text-ink-900"
                   }`}
                 >
-                  <Glyph size={26} stroke={1.5} aria-hidden />
+                  <Glyph size={18} stroke={1.6} aria-hidden />
+                  <span>{name}</span>
                 </button>
-                <span aria-hidden className="text-label font-medium text-ink-700">
-                  {name}
-                </span>
-
-                {/* Tooltip flotante hacia arriba en escritorio (md+): no tapa ni colisiona con el borde inferior. */}
-                <span
-                  role="tooltip"
-                  id={tipId}
-                  aria-hidden={!isOpen}
-                  className={`absolute bottom-full z-20 hidden w-max max-w-chip pb-2 md:block ${
-                    alignRight ? "right-0" : "left-0"
-                  } ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"} transition-opacity duration-150 ease-standard`}
-                >
-                  <span className="glass-surface block rounded-md px-3 py-2 text-small text-ink-700">
-                    <span className="block font-sans text-small font-bold text-ink-900">
-                      {name}
-                    </span>
-                    {usedIn}
-                  </span>
-                </span>
               </li>
             );
           })}
         </ul>
       </div>
 
-      {/* Lectura táctil en móvil (< md): evita cualquier recorte lateral de tooltips */}
-      <div
-        aria-live="polite"
-        className="glass-well rounded-md px-4 py-3 text-small text-ink-700 md:hidden"
-      >
-        {selectedItem ? (
-          <p>
-            <span className="font-sans font-bold text-ink-900">{selectedItem.name}</span>
-            <span className="mx-2 text-border-strong" aria-hidden>
-              ·
-            </span>
-            <span>{selectedItem.usedIn}</span>
-          </p>
-        ) : (
-          <p className="text-label font-medium text-ink-700">
-            Toca un ícono para ver dónde lo usé en producción.
-          </p>
-        )}
-      </div>
+      <p aria-live="polite" className="text-small text-ink-700 lg:text-right">
+        <span className="font-semibold text-ink-900">{activeItem.name}</span>
+        <span aria-hidden className="mx-2 text-accent-600">
+          →
+        </span>
+        <span>{activeItem.usedIn}</span>
+      </p>
     </div>
   );
 }

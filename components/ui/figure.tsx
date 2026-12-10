@@ -42,9 +42,7 @@ export function Figure({
         <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1 text-small text-ink-500">
           {caption ? <span>{caption}</span> : <span />}
           {simulated && (
-            <span className="font-mono text-label text-ink-500 uppercase">
-              Datos de referencia, no reales
-            </span>
+            <span className="text-label text-ink-500">Datos de referencia, no reales</span>
           )}
         </figcaption>
       )}

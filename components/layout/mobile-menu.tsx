@@ -4,17 +4,20 @@ import {
   IconArrowRight,
   IconBrandGithub,
   IconBrandLinkedin,
+  IconDownload,
   IconMenu2,
   IconX,
 } from "@tabler/icons-react";
 import { useRef } from "react";
 import { NavLink } from "@/components/layout/nav-link";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/content/profile";
+import { cvPdfPath } from "@/lib/cv-path";
 import { mainNav } from "@/lib/nav";
 
 const iconButton =
-  "inline-flex size-control-md items-center justify-center rounded-full text-ink-900 transition-colors duration-150 ease-standard hover:bg-surface-muted";
+  "inline-flex min-h-control-md min-w-control-md items-center justify-center rounded-md border border-border bg-surface text-ink-900 transition-colors duration-150 ease-standard hover:border-border-strong hover:bg-surface-muted";
 
 let supportsDisplayTransition: boolean | undefined;
 function canTransitionDisplay() {
@@ -36,13 +39,17 @@ function supportsTopLayerExit() {
   return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
 }
 
-const mobileLinks = [{ href: "/", label: "Inicio", cta: "inicio" }, ...mainNav] as const;
+const mobileLinks = [
+  { href: "/", label: "Inicio", cta: "inicio" },
+  ...mainNav,
+  { href: "/contacto", label: "Contacto", cta: "contacto" },
+] as const;
 
 /**
- * Menú móvil con <dialog> modal flotante en vidrio técnico (v8.1): trampa de foco, Escape
- * y fondo inerte nativos, enlaces amplios de 52 px y acciones duales al pie.
+ * Menú móvil editorial (< 1024 px) con <dialog> nativo: foco accesible, cierre con Escape,
+ * enlaces grandes y acciones directas de CV y redes.
  */
-export function MobileMenu() {
+export function MobileMenu({ hasCvPdf }: { hasCvPdf: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   const closeMenu = async () => {
@@ -64,7 +71,7 @@ export function MobileMenu() {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         className={iconButton}
@@ -73,7 +80,7 @@ export function MobileMenu() {
         data-cta="nav_menu_open"
         onClick={() => dialog.current?.showModal()}
       >
-        <IconMenu2 size={24} stroke={1.5} aria-hidden />
+        <IconMenu2 size={22} stroke={1.6} aria-hidden />
       </button>
 
       <dialog
@@ -87,7 +94,7 @@ export function MobileMenu() {
         onClick={(e) => e.target === e.currentTarget && void closeMenu()}
       >
         <div className="flex h-header items-center justify-between border-b border-border px-5">
-          <span className="font-sans text-small font-semibold text-ink-700">Navegación</span>
+          <ThemeToggle />
           <button
             type="button"
             className={iconButton}
@@ -96,21 +103,21 @@ export function MobileMenu() {
             onClick={() => void closeMenu()}
             autoFocus
           >
-            <IconX size={24} stroke={1.5} aria-hidden />
+            <IconX size={22} stroke={1.6} aria-hidden />
           </button>
         </div>
         <nav aria-label="Principal" className="p-4">
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col divide-y divide-border">
             {mobileLinks.map((item) => (
               <li key={item.href}>
                 <NavLink
                   href={item.href}
                   cta={`nav_${item.cta}`}
-                  className="flex min-h-control-lg items-center justify-between rounded-md px-4 text-h3 font-semibold text-ink-900 transition-colors duration-150 ease-standard hover:bg-surface-muted aria-[current=page]:bg-accent-50 aria-[current=page]:text-accent-600"
+                  className="flex min-h-[52px] items-center justify-between px-2 font-display text-h3 font-bold text-ink-900 transition-colors duration-150 ease-standard hover:text-accent-600 aria-[current=page]:text-accent-600"
                   onClick={() => void closeMenu()}
                 >
                   <span>{item.label}</span>
-                  <IconArrowRight size={18} stroke={1.5} className="text-ink-500" aria-hidden />
+                  <IconArrowRight size={20} stroke={1.5} className="text-ink-500" aria-hidden />
                 </NavLink>
               </li>
             ))}
@@ -123,7 +130,7 @@ export function MobileMenu() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             data-cta="mobile_menu_linkedin"
-            className="inline-flex size-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+            className="inline-flex min-h-control-md min-w-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
             onClick={() => void closeMenu()}
           >
             <IconBrandLinkedin size={20} stroke={1.6} aria-hidden />
@@ -134,21 +141,36 @@ export function MobileMenu() {
             rel="noopener noreferrer"
             aria-label="GitHub"
             data-cta="mobile_menu_github"
-            className="inline-flex size-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+            className="inline-flex min-h-control-md min-w-control-md shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
             onClick={() => void closeMenu()}
           >
             <IconBrandGithub size={20} stroke={1.6} aria-hidden />
           </a>
-          <Button
-            href="/contacto"
-            variant="primary"
-            size="md"
-            cta="mobile_menu_contact"
-            className="flex-1"
-            onClick={() => void closeMenu()}
-          >
-            Escribirme
-          </Button>
+          {hasCvPdf ? (
+            <Button
+              href={cvPdfPath}
+              download
+              variant="primary"
+              size="md"
+              cta="mobile_menu_cv_pdf"
+              className="min-h-control-md flex-1"
+              icon={<IconDownload size={18} stroke={1.5} aria-hidden />}
+              onClick={() => void closeMenu()}
+            >
+              Descargar CV
+            </Button>
+          ) : (
+            <Button
+              href="/cv"
+              variant="primary"
+              size="md"
+              cta="mobile_menu_cv"
+              className="min-h-control-md flex-1"
+              onClick={() => void closeMenu()}
+            >
+              Ver CV
+            </Button>
+          )}
         </div>
       </dialog>
     </div>
