@@ -109,6 +109,15 @@ function pdfHtml() {
     )
     .join("");
 
+  const publications = profile.publications
+    .map(
+      (p) => `<article>
+  <div class="row"><h3>${esc(p.title)}</h3><span class="aside">${ym(p.date.slice(0, 7))}</span></div>
+  <p>${esc(p.role)} · ${esc(p.journal)} · indexado en ${esc(p.indexedIn)} · <a href="${p.url}">doi.org/${esc(p.doi)}</a></p>
+</article>`,
+    )
+    .join("");
+
   const skills = profile.cv.skills
     .map((s) => `<p><strong>${esc(s.group)}:</strong> ${esc(s.items)}</p>`)
     .concat(`<p><strong>Idiomas:</strong> ${esc(languages)}</p>`)
@@ -168,6 +177,7 @@ ${section("Proyectos destacados", projects)}
 ${section("Experiencia", experience)}
 ${section("Habilidades", `<div class="skills">${skills}</div>`)}
 ${section("Educación", education)}
+${section("Publicaciones", publications)}
 ${section(
   "Certificaciones",
   `<div class="certs"><p>${esc(certs.join(" · "))}</p><p><strong>En curso:</strong> ${esc(certsDoing.join(" · "))}</p></div>`,
@@ -211,6 +221,13 @@ function docxHtml() {
       `<h3 style="${H3}">${esc(e.org)} <span style="font-weight:normal;color:${C.muted}">· ${range(e.from, e.to)}</span></h3>`,
       p(`<b>${esc(e.degree)}</b>`),
       e.status !== "Completado" ? p(esc(e.status)) : "",
+    ]),
+    h2("Publicaciones"),
+    ...profile.publications.flatMap((pub) => [
+      `<h3 style="${H3}">${esc(pub.title)}</h3>`,
+      p(
+        `${esc(pub.role)} · ${esc(pub.journal)} · indexado en ${esc(pub.indexedIn)} · ${ym(pub.date.slice(0, 7))} · doi.org/${esc(pub.doi)}`,
+      ),
     ]),
     h2("Certificaciones"),
     p(esc(certs.join(" · "))),

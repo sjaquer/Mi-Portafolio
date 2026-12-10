@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IconBrandGithub, IconBrandLinkedin, IconDownload, IconMail } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { PublicationList } from "@/components/ui/publication-list";
 import { Timeline } from "@/components/ui/timeline";
 import { profile } from "@/content/profile";
 import { cvPdfPath, hasCvPdf } from "@/lib/cv";
@@ -108,6 +109,10 @@ export default function CvPage() {
               </li>
             ))}
           </ul>
+        </Block>
+
+        <Block id="publicaciones" title="Publicaciones">
+          <PublicationList cta="cv_publication" />
         </Block>
 
         <Block id="certificaciones" title="Certificaciones">

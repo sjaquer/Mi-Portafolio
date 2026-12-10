@@ -45,6 +45,19 @@ export interface Certification {
   year: number;
 }
 
+export interface Publication {
+  title: string;
+  journal: string;
+  /** Fecha de publicación (AAAA-MM-DD). */
+  date: string;
+  doi: string;
+  url: string;
+  role: string;
+  indexedIn: string;
+  summary: string;
+  contribution: string;
+}
+
 export const profile = {
   name: "Sebastián Jaque",
   fullName: "Sebastián Emiliano Jaque Reátegui",
@@ -209,6 +222,22 @@ export const profile = {
     },
   ],
 
+  publications: [
+    {
+      title: "Adoption of generative artificial intelligence by university marketing students",
+      journal: "Frontiers in Education",
+      date: "2026-10-28",
+      doi: "10.3389/feduc.2026.1892057",
+      url: "https://doi.org/10.3389/feduc.2026.1892057",
+      role: "Coautor",
+      indexedIn: "Scopus",
+      summary:
+        "Encuesta a 310 estudiantes de marketing de Perú y Costa Rica sobre qué los lleva a usar IA generativa: el hábito es el factor principal.",
+      contribution:
+        "conceptualización, datos, análisis formal, investigación, validación y redacción.",
+    },
+  ] satisfies Publication[],
+
   certifications: [
     { name: "AI Professional Certification (CAIPC)", issuer: "CertiProf", year: 2025 },
     { name: "SQL Server", issuer: "Idat / Microsoft", year: 2025 },
@@ -318,6 +347,7 @@ export const profile = {
     email: "sjaquer@outlook.es",
     /** Número publicado en el CV. */
     whatsapp: "51946978919",
+    scopus: "https://www.scopus.com/authid/detail.uri?authorId=61057519000",
   },
 
   /**
@@ -407,7 +437,7 @@ export const profile = {
     ],
   },
 
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-10",
 } as const;
 
 export type Profile = typeof profile;

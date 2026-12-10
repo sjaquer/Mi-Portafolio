@@ -179,3 +179,12 @@ for (const [k, a] of Object.entries(mins)) console.log(k, a.length, "pedidos · 
 5. Escribir el caso o nota del +15 % de margen.
 
 Cuando tengas los números, pásamelos con su periodo y fuente y los cargo en `content/casos/index.ts` y en los MDX con el nivel de evidencia correcto.
+
+## Publicación (10 dic 2026)
+
+| Dato | Fuente |
+|---|---|
+| «Adoption of generative artificial intelligence by university marketing students», *Frontiers in Education*, 28 oct 2026, coautor entre seis | [doi.org/10.3389/feduc.2026.1892057](https://doi.org/10.3389/feduc.2026.1892057) |
+| 310 estudiantes de Perú y Costa Rica; el hábito es el factor principal | Resumen del artículo |
+| Aporte: conceptualización, datos, análisis formal, investigación, validación y redacción | Sección *Author contributions* (SJ-R) |
+| Indexado en Scopus (autor 61057519000) | Ficha de autor en Scopus |

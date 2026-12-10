@@ -4,8 +4,8 @@ import { IconArrowUpRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
-import type { Experience } from "@/content/profile";
-import { formatRange } from "@/lib/format";
+import { profile, type Experience } from "@/content/profile";
+import { formatDate, formatRange } from "@/lib/format";
 
 /**
  * Trayectoria editorial (v12.0):
@@ -124,6 +124,32 @@ export function StickyTrajectory({ items }: { items: readonly Experience[] }) {
                 );
               })}
             </ol>
+
+            {profile.publications.map((p) => (
+              <a
+                key={p.doi}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="home_publication"
+                className="group mt-7 flex items-start justify-between gap-4 border-t border-border pt-5 lg:mt-0 lg:pl-6"
+              >
+                <span className="flex flex-col gap-1">
+                  <span className="text-micro text-ink-500">
+                    Publicación indexada en {p.indexedIn} · {formatDate(p.date)}
+                  </span>
+                  <span className="text-body font-semibold text-ink-900 group-hover:text-accent-600">
+                    {p.role} en {p.journal}: IA generativa en estudiantes de marketing
+                  </span>
+                </span>
+                <IconArrowUpRight
+                  size={18}
+                  stroke={1.5}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0 text-ink-500"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </Container>

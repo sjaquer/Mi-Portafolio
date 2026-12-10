@@ -23,6 +23,15 @@ function educationBlock() {
     .join("\n");
 }
 
+function publicationsBlock() {
+  return profile.publications
+    .map(
+      (p) =>
+        `- ${p.role}: «${p.title}», ${p.journal}, ${p.date.slice(0, 4)} (indexado en ${p.indexedIn}). ${p.url}`,
+    )
+    .join("\n");
+}
+
 function certificationsBlock() {
   return [
     ...profile.certifications.map((c) => `- ${c.name} — ${c.issuer}, ${c.year}`),
@@ -90,6 +99,10 @@ ${experienceBlock()}
 
 ${educationBlock()}
 
+## Publicaciones
+
+${publicationsBlock()}
+
 ## Certificaciones
 
 ${certificationsBlock()}
@@ -133,6 +146,7 @@ export function resumeTxt() {
     section("Especialidad", skillsBlock()),
     section("Experiencia", experienceBlock()),
     section("Educación", educationBlock()),
+    section("Publicaciones", publicationsBlock()),
     section("Certificaciones", certificationsBlock()),
     section("Idiomas", languagesBlock()),
     section("Contacto", linksBlock()),

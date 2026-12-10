@@ -4,6 +4,7 @@ import { CvButton } from "@/components/sections/cv-button";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { MediaFrame } from "@/components/ui/media-frame";
+import { PublicationList } from "@/components/ui/publication-list";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { jsonLdGraph, profilePageJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -109,6 +110,11 @@ export default function SobreMiPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section aria-labelledby="publicacion" className="border-t border-border">
+        <SectionHeader id="publicacion" label="Investigación" title="Publicación" tone="accent" />
+        <PublicationList cta="about_publication" />
       </Section>
 
       <Section aria-labelledby="aprendiendo" className="border-t border-border">

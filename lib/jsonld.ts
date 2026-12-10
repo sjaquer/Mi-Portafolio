@@ -30,7 +30,7 @@ export function personJsonLd() {
     ...(current && { worksFor: { "@type": "Organization", name: current.org } }),
     knowsAbout: [...new Set([...Object.values(profile.skills).flat(), ...profile.keywords])],
     knowsLanguage: ["es", "en"],
-    sameAs: [profile.links.linkedin, profile.links.github],
+    sameAs: [profile.links.linkedin, profile.links.github, profile.links.scopus],
   };
 }
 
