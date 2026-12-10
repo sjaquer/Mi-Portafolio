@@ -28,7 +28,11 @@ export async function generateMetadata({
   params,
 }: PageProps<"/proyectos/[slug]">): Promise<Metadata> {
   const c = getCase((await params).slug)!;
-  return pageMetadata({ title: c.title, description: c.subtitle, path: `/proyectos/${c.slug}` });
+  return pageMetadata({
+    title: c.seo.title,
+    description: c.seo.description,
+    path: `/proyectos/${c.slug}`,
+  });
 }
 
 // Plantilla obligatoria de caso (02-PRD.md §8.3).

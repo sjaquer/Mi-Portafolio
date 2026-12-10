@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 
-export const homeTitle = `${profile.name} — Product Engineer junior: automatización y experiencia de usuario | Lima`;
+// Títulos ≤ 60 caracteres y descripciones ≤ 155 para que Google no los corte (auditoría SEO, 9 dic 2026).
+// El nombre va primero: la consulta que más impresiones trae es "sebastian jaque".
+export const homeTitle = `${profile.name} — Product Engineer en Lima · Automatización`;
 export const homeDescription =
-  "Product Engineer junior en Lima: apps internas, automatización de procesos con Python e integraciones con APIs, pensadas para quien las usa. Proyectos en producción con base de negocio. Abierto a roles junior en Lima o remoto.";
+  "Product Engineer en Lima: apps internas, automatización de procesos con Python e integraciones con APIs, en producción y pensadas para quien las usa.";
+
+const TITLE_SUFFIX = ` — ${profile.name}`;
+/** Por encima de esto Google corta el título en el buscador (≈ 600 px). */
+const TITLE_MAX = 62;
 
 /** Metadata por defecto del layout raíz (04-TECH-SEO-MEDICION.md §2.1). */
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: homeTitle, template: `%s — ${profile.name}` },
+  title: { default: homeTitle, template: `%s${TITLE_SUFFIX}` },
   description: homeDescription,
   applicationName: profile.name,
   keywords: [...profile.keywords],
@@ -38,11 +44,9 @@ export const defaultMetadata: Metadata = {
   verification: {
     google: "n-nxcJgV-8Tv7w3WN4ScGFuxE18Iq_QgsqHQncg6b6U",
   },
+  // app/favicon.ico ya genera su <link>: aquí solo el SVG, para no duplicarlo.
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.png",
   },
 };
@@ -56,8 +60,11 @@ interface PageMetaInput {
 
 /** Metadata de una página interna: título, descripción y canonical únicos. */
 export function pageMetadata({ title, description, path, noindex }: PageMetaInput): Metadata {
+  // Si el sufijo con el nombre empujaría el título más allá del corte, se omite: Google ya
+  // muestra el nombre del sitio aparte (datos estructurados WebSite).
+  const fits = title.length + TITLE_SUFFIX.length <= TITLE_MAX;
   return {
-    title,
+    title: fits ? title : { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path },

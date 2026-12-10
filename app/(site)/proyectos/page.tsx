@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Proyectos",
   description:
-    "Casos de estudio con resultado medido, sitios y herramientas, y proyectos de práctica de Sebastián Jaque: desarrollo web, automatización de procesos e integraciones.",
+    "Casos de estudio con resultado medido, sitios y proyectos de práctica de Sebastián Jaque: desarrollo web, automatización de procesos e integraciones.",
   path: "/proyectos",
 });
 

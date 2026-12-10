@@ -247,8 +247,8 @@ Así sabrás qué canal trae reclutadores que descargan el CV.
 | Consentimiento **rechazado**: sin cookies `_ga`, Clarity no carga, GA4 solo envía señales sin identificadores (`gcs=G100`) | ✅ |
 | Consentimiento **aceptado**: cookies `_ga`/`_ga_GDPBN9G1M5`, Clarity (`ywauop086w`) carga, `gcs=G101` | ✅ |
 | Llegan a GA4: `cta_click`, `theme_change`, `cv_download`, `outbound_click`, `case_study_view`, `case_study_read`, `generate_lead` (email) | ✅ |
-| `form_error` se registra en el `dataLayer` (4 campos) pero no llegó a GA4 | ⚠️ falta en el activador de GTM |
-| `case_study_view` llega sin `case_type` | ⚠️ falta el parámetro en la etiqueta de GTM |
+| `form_error` en el activador de GTM | ✅ resuelto en la versión 5 del contenedor (12 oct): el activador `CE - Eventos del sitio` incluye los 9 eventos |
+| `case_study_view` con `case_type` | ✅ resuelto: verificado en producción el 9 dic (`ep.case_type=web`) |
 | Parámetros arrastrados entre eventos (p. ej. `theme` dentro de `cv_download`) | ✅ corregido en `lib/analytics.ts`: cada evento limpia los parámetros que no usa |
 | `sitemap.xml` (18 URLs con notas y "Este portafolio") y `robots.txt` lo declara | ✅ |
 | `post_read` (75 % de una nota) y clics de LinkedIn al final de la nota | ✅ verificado en local |
@@ -267,6 +267,21 @@ Así sabrás qué canal trae reclutadores que descargan el CV.
 6. **Search Console:** Sitemaps → enviar `https://sjaquer.is-a.dev/sitemap.xml`.
 7. **UTM en LinkedIn:** usar los enlaces de §4.5 (Destacados: `?utm_source=linkedin&utm_medium=profile&utm_campaign=featured`; mensajes: `?utm_source=linkedin&utm_medium=dm&utm_campaign=postulacion`). El PDF del CV ya lleva `utm_source=cv`.
 8. **GA4 — exploración de embudo** (Explorar → Exploración de embudo, "embudo abierto"): pasos `session_start` → `case_study_view` → `case_study_read` → `cv_download` o `generate_lead`; desglose por `session_source` . Guardar como "Embudo portafolio". Se lee con datos a partir de 2–4 semanas.
+
+**Revisión del 9 dic 2026 (navegador, cuentas de Google):**
+
+| Comprobación | Resultado |
+|---|---|
+| GTM: versión 5 publicada (12 oct) con la etiqueta de eventos importada y la antigua `GA4 - Eventos Personalizados` **pausada** (sin duplicados) | ✅ |
+| Prueba en vivo: `page_view`, `case_study_view` (con `case_type`), `case_study_read` (marcado como evento clave) llegan a GA4 con `gcs=G101` | ✅ |
+| GA4: 12 dimensiones personalizadas y eventos clave `cv_download`, `generate_lead`, `case_study_read` | ✅ |
+| GA4 ↔ Search Console vinculados (flujo "Mi SiteWeb") | ✅ hecho el 9 dic |
+| GA4: retención de datos de eventos de 2 a **14 meses** (las exploraciones de más de 2 meses no tenían datos) | ✅ hecho el 9 dic |
+| GA4: exploración **"Embudo portafolio"** (abierto): `session_start` → `case_study_view` → `case_study_read` → `cv_download` o `generate_lead` | ✅ creada el 9 dic |
+| Search Console: propiedad de prefijo de URL verificada; sitemap leído el 8 dic (30 URLs, correcto) | ✅ |
+| Search Console: 22 páginas indexadas; 10 "descubiertas, sin indexar" (entre ellas `/sobre-mi`, `/cv`, `/contacto`) | ⚠️ pedir indexación tras el próximo despliegue |
+| Diagnóstico de GTM "tasa de consentimiento 0 %": son las señales de publicidad, siempre denegadas a propósito (sin remarketing) | ✅ esperado |
+| Tráfico propio: el filtro "Internal Traffic" está en modo Prueba y sin regla; las visitas de Sebastián se cuentan | ⚠️ pendiente (ver `decisiones.md`) |
 
 **Terminado cuando:** los 9 eventos aparecen en DebugView con sus parámetros, rechazar el consentimiento no deja cookies `_ga` (✅ ya verificado) y el embudo existe en GA4.
 

@@ -134,6 +134,12 @@ export interface CaseStudy extends Publication {
   cover: CaseCover;
   /** Enlaces oficiales del proyecto en producción (se abren en pestaña nueva). */
   links?: { label: string; href: string }[];
+  /**
+   * Título y descripción para el buscador (auditoría SEO, 9 dic 2026). El título de la página
+   * (resultado) suele pasar de 70 caracteres y el subtítulo de 200: Google los corta.
+   * `title` ≤ 44 caracteres (más " — Sebastián Jaque" ≤ 62); `description` 115–155.
+   */
+  seo: { title: string; description: string };
 }
 
 /** Motivo por el que algo no se publica todavía, o `null` si se publica. */
@@ -153,6 +159,11 @@ const allCases: CaseStudy[] = [
     title: "Una plataforma de empleabilidad propia para reemplazar tres de terceros",
     subtitle:
       "Bolsa laboral, creador de CV con lectura por IA, feria virtual, asesorías 1 a 1 y panel de métricas en una plataforma propia: identidad desacoplada, 5 roles, acceso con Microsoft Entra ID y endurecimiento completo para TI.",
+    seo: {
+      title: "Plataforma de empleabilidad universitaria",
+      description:
+        "Bolsa laboral, CV con lectura por IA, feria virtual y asesorías en una plataforma propia: más de 600 estudiantes registrados en sus primeras 8 semanas.",
+    },
     problem:
       "La bolsa laboral, el creador de CV y los formularios de feria vivían en plataformas de terceros, cada una con su usuario, credenciales separadas y datos imposibles de cruzar.",
     result: {
@@ -207,6 +218,11 @@ const allCases: CaseStudy[] = [
     title: "Motor de difusión interna y campañas de 8 000 correos rumbo a 2027",
     subtitle:
       "Plataforma interna del área en desarrollo (salida prevista inicios de 2027): base de alumnos sincronizada desde Azure Synapse DWH, campañas por lotes con exclusión automática, cartas de presentación, eventos y tableros de indicadores.",
+    seo: {
+      title: "Motor de difusión de correo por lotes",
+      description:
+        "Campañas de 8 000 destinatarios en 5–10 minutos, con base de alumnos sincronizada, exclusión automática de bajas y tableros. Piloto interno hasta 2027.",
+    },
     problem:
       "Las campañas a egresados se mandaban a mano desde Outlook en tandas pequeñas, consultar a un alumno tomaba 7–9 pasos y no existía una compuerta única de exclusión legal ni datos maestros confiables.",
     result: {
@@ -253,6 +269,11 @@ const allCases: CaseStudy[] = [
     title: "Encuestas, asistencia con QR rotativo y cartas validadas sin exceder el plan",
     subtitle:
       "Micrositio público del área en Vercel + Neon: encuestas NPS por evento, asistencia con QR rotativo, inscripciones con lista de espera, solicitud y verificación pública de cartas de presentación, DNI validado contra padrón mínimo y tablero de egresados.",
+    seo: {
+      title: "Encuestas NPS y asistencia con QR rotativo",
+      description:
+        "Micrositio en Vercel + Neon: encuestas NPS por evento, asistencia con QR rotativo, inscripciones con lista de espera y verificación pública de cartas.",
+    },
     problem:
       "Cada encuesta o evento nacía en formularios sueltos sin verificar identidad, con códigos mal escritos, sin control de aforo y obligando a limpiar respuestas a mano en Excel.",
     result: {
@@ -288,6 +309,11 @@ const allCases: CaseStudy[] = [
     title: "De micrositio aislado a módulo integrado de feria dentro del Portal de Empleabilidad",
     subtitle:
       "Primera versión independiente de la Feria Virtual 2026 con páginas por empresa generadas desde datos e inscripciones normalizadas; luego se decidió integrarla como módulo complementario del Portal de Empleabilidad para facilitar accesibilidad y futuros eventos.",
+    seo: {
+      title: "Feria virtual de empleabilidad integrada",
+      description:
+        "De micrositio aislado a módulo del Portal de Empleabilidad: páginas por empresa generadas desde datos e inscripciones que ya no se limpian a mano.",
+    },
     problem:
       "Las empresas mandaban piezas sueltas difíciles de navegar, las inscripciones llegaban con códigos y correos sucios, y mantener un sitio aparte obligaba a repetir accesos y registro de usuarios.",
     result: {
@@ -326,6 +352,11 @@ const allCases: CaseStudy[] = [
     title: "Un bot con IA local que extrae convocatorias y alimenta la bolsa por API",
     subtitle:
       "Empezó publicando con Playwright en la bolsa anterior (Reqlut) y evolucionó a un pipeline de IA en capas: lee correos y una extensión de Chrome vía Google Sheets, estructura con Ollama/Gemini y publica directo por API en la plataforma propia con respaldo a convocatorias externas.",
+    seo: {
+      title: "Bot con IA local que publica convocatorias",
+      description:
+        "Lee correos y una extensión de Chrome, estructura las ofertas con Ollama o Gemini y las publica por API: más de 70 ofertas verificadas sin digitarlas.",
+    },
     problem:
       "Cada convocatoria recibida por correo o capturada de bolsas externas se copiaba campo por campo a mano, con riesgo de enlaces rotos, sueldos inventados o duplicados.",
     result: {
@@ -360,6 +391,11 @@ const allCases: CaseStudy[] = [
     title: "Un portafolio que carga menos de la mitad de JavaScript y se puede medir",
     subtitle:
       "Auditoría inicial y evolución hasta Editorial Craft: contenido en HTML, una sola fuente de datos, diseño sin píldoras ni ruido visual, portadas híbridas reales, Open Graph limpio y medición con consentimiento.",
+    seo: {
+      title: "Portafolio en Next.js: −59 % de JavaScript",
+      description:
+        "Auditoría y rediseño con una sola fuente de datos, accesibilidad AA y medición GA4 con consentimiento. JavaScript inicial de ~344 KB a ~140 KB comprimidos.",
+    },
     problem:
       "La web anterior pintaba todo en JavaScript, contaba otra historia que mi CV, acumulaba elementos decorativos que competían entre sí y no tenía forma de medirse.",
     result: {
@@ -392,6 +428,11 @@ const allCases: CaseStudy[] = [
     title: "Pedidos y clientes sin digitar dos veces en una tienda retail",
     subtitle:
       "Integración de Shopify, el CRM y Google Sheets mediante APIs REST, con tableros de ventas e inventario y flujos logísticos conectados al CRM.",
+    seo: {
+      title: "Integración de Shopify, CRM y Google Sheets",
+      description:
+        "APIs REST entre Shopify, el CRM y Google Sheets para que pedidos y clientes no se digiten dos veces, con tableros de ventas e inventario conectados.",
+    },
     problem:
       "Los pedidos y los datos de clientes se copiaban a mano entre la tienda online, el CRM y las hojas de cálculo.",
     result: {
@@ -425,6 +466,11 @@ const allCases: CaseStudy[] = [
     title: "Pedidos 35 % más rápidos en una hamburguesería",
     subtitle:
       "Carta digital con checkout, ERP propio de caja e inventario y bot de WhatsApp con IA: todos los canales envían el mismo pedido por SKU y el precio lo calcula un solo sistema.",
+    seo: {
+      title: "Pedidos más rápidos en una hamburguesería",
+      description:
+        "Carta digital, ERP de caja e inventario y bot de WhatsApp con IA: todos los canales envían el mismo pedido por SKU y un solo sistema calcula el precio.",
+    },
     problem:
       "Salón, cocina y canal online trabajaban desconectados: cada pedido se transcribía a mano y el inventario se desfasaba.",
     result: {
@@ -470,6 +516,11 @@ const allCases: CaseStudy[] = [
     title: "Cobranzas y alquileres sin digitar: interés atrasado, respaldos y OCR",
     subtitle:
       "Sistema privado para administrar préstamos, alquileres y cobranzas: cronograma sin recargos sobre el interés atrasado, congelamientos por rango, lectura por OCR local de vouchers Yape/Plin y respaldo automático en Drive, Excel y Calendar. Documentado con datos de referencia.",
+    seo: {
+      title: "Préstamos y cobranzas con OCR de vouchers",
+      description:
+        "Sistema privado de préstamos y cobranzas: cronograma sin recargo sobre el interés atrasado, OCR local de vouchers Yape/Plin y respaldo automático.",
+    },
     problem:
       "Las cobranzas y alquileres vivían en una hoja de cálculo: montos digitados a mano desde Yape, atrasos que se mezclaban con cobros del día y comprobantes sin conciliar.",
     result: {
@@ -502,6 +553,11 @@ const allCases: CaseStudy[] = [
     title: "El inventario de una iglesia, contado desde el celular y con rastro de cada cambio",
     subtitle:
       "Sistema de inventario para la Iglesia Alianza CNC: escaneo de códigos con la cámara, conteos físicos por ubicación, préstamos, mantenimiento, tres roles y auditoría de cada cambio. Documentado con el modo demo, sin enlace.",
+    seo: {
+      title: "Inventario con escaneo desde el celular",
+      description:
+        "Inventario de una iglesia contado desde el celular: escaneo con la cámara, conteos por ubicación, préstamos, tres roles y auditoría de cada cambio.",
+    },
     problem:
       "Lo que tenía la iglesia vivía en un Excel: no se sabía dónde estaba cada cosa, los préstamos se acordaban de palabra y los cambios no tenían autor.",
     result: {
