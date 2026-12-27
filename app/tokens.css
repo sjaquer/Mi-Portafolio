@@ -144,8 +144,10 @@
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── Tema oscuro secundario: carbón arquitectónico limpio ──────────────── */
-:root[data-theme="dark"] {
+/* ── Tema oscuro secundario: carbón arquitectónico limpio ────────────────
+   `.on-ink` lo aplica a un bloque suelto: el cierre de la portada y el pie. */
+:root[data-theme="dark"],
+.on-ink {
   --color-bg: #0a0c10;
   --color-surface: #11141b;
   --color-surface-muted: #181c26;

@@ -46,14 +46,14 @@ export const portada: Record<string, ChapterContent> = {
         highlight: true,
       },
       {
-        role: "Datos",
-        title: "PostgreSQL y Auth",
-        detail: "Identidad propia, copias del CV y auditoría.",
-      },
-      {
         role: "Terceros",
         title: "Microsoft Entra ID",
         detail: "Ingreso institucional con un solo inicio de sesión.",
+      },
+      {
+        role: "Datos",
+        title: "PostgreSQL y Auth",
+        detail: "Identidad propia, copias del CV y auditoría.",
       },
     ],
   },

@@ -1,22 +1,19 @@
-import type { CSSProperties } from "react";
 import type { FlowStep } from "@/content/casos/portada";
 
 /**
- * Plano de arquitectura siempre visible, sin cajas: una línea por paso que se ilumina
- * en orden al hacer scroll (solo CSS). Vertical en móvil, 2 × 2 en escritorio.
+ * Plano de arquitectura como la «Ruta» del logo: una sola línea recorre los cuatro pasos,
+ * se dibuja al hacer scroll (solo CSS, `.route`) y termina en cobalto. En escritorio forma
+ * una S sobre la retícula de 2 × 2; en móvil baja en vertical. Requiere cuatro pasos.
  */
 export function ArchitectureFlow({ steps, label }: { steps: readonly FlowStep[]; label: string }) {
   return (
     <div className="border-t border-border pt-5">
       <p className="mb-5 text-micro text-ink-500">{label}</p>
-      <ol className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-7">
+      <ol className="route flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-7">
         {steps.map((step, i) => (
           <li
             key={step.title}
-            style={{ "--i": i } as CSSProperties}
-            className={`flow-step flex flex-col gap-1 pb-4 pl-5 last:pb-0 lg:pt-4 lg:pb-0 lg:pl-0 ${
-              step.highlight ? "flow-step-key" : ""
-            }`}
+            className="relative flex flex-col gap-1 pb-5 pl-5 last:pb-0 lg:pt-5 lg:pb-0 lg:pl-0 lg:even:pr-5"
           >
             <p className="text-micro">
               <span

@@ -31,7 +31,7 @@ const social = [
   },
   {
     href: `mailto:${profile.links.email}`,
-    label: "Email",
+    label: "Correo",
     cta: "footer_email",
     Icon: IconMail,
   },
@@ -43,7 +43,7 @@ export function Footer() {
   const year = new Date(buildDate).getFullYear();
 
   return (
-    <footer className="cv-auto overflow-x-clip border-t border-border bg-bg pt-8 pb-6">
+    <footer className="on-ink overflow-x-clip border-t border-border bg-bg pt-8 pb-6 text-ink-700">
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-3">

@@ -15,7 +15,7 @@ type Field = "name" | "email" | "reason" | "message";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Escribe tu nombre.").max(100),
-  email: z.email("Revisa el email: parece incompleto.").max(200),
+  email: z.email("Revisa el correo: parece incompleto.").max(200),
   reason: z.enum(["empleo", "proyecto", "otro"], { error: "Elige un motivo." }),
   message: z.string().trim().min(10, "Cuéntame un poco más (mínimo 10 caracteres).").max(4000),
 });

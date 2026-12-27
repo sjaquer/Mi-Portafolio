@@ -3,7 +3,7 @@
 > Fuente de verdad visual y verbal de la marca Sebastián Jaque. Si una decisión no está aquí, se agrega antes de implementarla o publicarla.
 > Los valores de color, tipografía y espaciado viven en `app/tokens.css`; las piezas gráficas se hacen en Google Flow (`05-PIEZAS-FLOW.md`).
 >
-> **Versión 12.1 · 27 dic 2026**
+> **Versión 12.2 · 27 dic 2026**
 
 **Orden de precedencia:** `CLAUDE.md` → este documento → `06-CONTENIDO.md`.
 **Regla de oro:** todo lo que publico debo poder defenderlo en una entrevista.
@@ -239,7 +239,7 @@ El movimiento explica, no decora. Solo CSS (`transform`, `opacity` en gráficos,
 | Entrada escalonada | Hero | `.hero-in` |
 | Revelado por máscara, una vez | Titular, cifras y títulos de proyecto | `editorial/reveal-mask.tsx` |
 | Captura que sube | Proyectos de la home | `.capture-in` |
-| Plano que se ilumina en orden | Arquitectura de cada proyecto | `.flow-step` |
+| Ruta que se dibuja y termina en cobalto | Arquitectura de cada proyecto | `.route` |
 | Año sincronizado | Trayectoria (escritorio) | `editorial/sticky-trajectory.tsx` |
 | Foco por atenuación | Índice de proyectos y notas | `.editorial-focus-list` |
 | Progreso de lectura | Cabecera | `.scroll-progress-bar` |
@@ -320,7 +320,7 @@ Avatar: el retrato. README: rol, frase, tres proyectos con resultado y enlaces. 
 
 ### 14.1 Portada editorial (v11)
 Estas piezas son la dirección de arte: se pulen, **no se quitan** sin pedirlo.
-Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · contacto con formulario · contraportada con la firma «sjaquer».
+Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · cierre sobre tinta (`.on-ink`): contacto con formulario y contraportada con la firma «sjaquer».
 
 ## 15. Color en código
 
@@ -359,7 +359,7 @@ Título → resultado o entradilla → acción → detalle. Con los ojos entrece
 `components/`: `layout` (header, footer, menú, tema) · `editorial` (secciones de la portada) · `sections` (casos, notas, contacto, impacto) · `ui` (botón, métrica, figura, línea de tiempo, artículo) · `brand` (ícono, diagramas) · `analytics` · `devtools`. El código es el inventario.
 
 ### 19.3 Formularios
-Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y `aria-live`.
+Un solo componente (`ContactForm`) en la portada y en `/contacto`. Se dice «Correo», no «Email». Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y `aria-live`.
 
 ## 20. Imágenes en la web
 `next/image` con `alt`; `priority` solo arriba del pliegue; WebP ≤ 200 KB cuando se pueda. Capturas con datos simulados.
@@ -385,6 +385,7 @@ Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y 
 ## 25. Historial
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 12.2 | 27 dic 2026 | Cierre sobre tinta, «Ruta» del logo en los planos de arquitectura y un solo formulario de contacto. |
 | 12.1 | 27 dic 2026 | Retrato en el hero, capturas en el listado de proyectos, un solo ancho de página, botón AA en oscuro, menos etiquetas y aviso de medición compacto. |
 | 12.0 | 27 dic 2026 | Logo «Ruta»: una S construida en SVG reemplaza al ícono «Convergencia», que queda como motivo gráfico. |
 | 11.0 | 10 dic 2026 | Portada editorial: capítulos de proyecto, año sticky, índice y contraportada. Sin monoespaciada ni píldoras; vidrio corregido en Chrome. |

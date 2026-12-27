@@ -32,7 +32,7 @@ const channels = [
   {
     href: `mailto:${profile.links.email}`,
     label: profile.links.email,
-    detail: "Email",
+    detail: "Correo",
     cta: "contact_email",
     Icon: IconMail,
     external: false,

@@ -52,7 +52,7 @@ export function HeaderNav() {
                 data-cta={`nav_${item.cta}`}
                 aria-current={active ? "page" : undefined}
                 className={`relative inline-flex min-h-control-md items-center px-3 text-small font-semibold transition-colors duration-150 ease-standard ${
-                  active ? "text-ink-900" : "text-ink-500 hover:text-ink-900"
+                  active ? "text-ink-900" : "text-ink-700 hover:text-ink-900"
                 }`}
               >
                 <span>{item.label}</span>

@@ -16,11 +16,12 @@ const socialButton =
 /** Cabecera fija editorial a ancho completo con barra de progreso de lectura de 2 px. */
 export function Header() {
   return (
-    <header
-      className="site-header-sticky sticky top-0 z-40"
-      style={{ viewTransitionName: "site-header" }}
-    >
-      <div className="header-bar header-glass relative">
+    <header className="site-header-sticky sticky top-0 z-40">
+      {/* El nombre de transición va en la barra: en un ancestro aislaría el vidrio y no desenfocaría. */}
+      <div
+        className="header-bar header-glass relative"
+        style={{ viewTransitionName: "site-header" }}
+      >
         <Container className="flex h-header items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
@@ -33,7 +34,7 @@ export function Header() {
                 {profile.handle}
               </span>
             </Link>
-            <span aria-hidden className="hidden text-micro text-ink-500 xl:inline">
+            <span aria-hidden className="hidden text-micro text-ink-700 xl:inline">
               · Lima · Remoto
             </span>
           </div>

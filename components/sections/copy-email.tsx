@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
       className="inline-flex min-h-control-md items-center gap-2 text-small font-semibold text-ink-700 underline-offset-4 hover:text-ink-900 hover:underline"
     >
       <Icon size={16} stroke={1.5} aria-hidden />
-      <span aria-live="polite">{copied ? "Email copiado" : "Copiar email"}</span>
+      <span aria-live="polite">{copied ? "Correo copiado" : "Copiar correo"}</span>
     </button>
   );
 }

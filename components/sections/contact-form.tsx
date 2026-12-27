@@ -9,8 +9,17 @@ import { track } from "@/lib/analytics";
 const fieldBase =
   "w-full rounded-sm border bg-surface px-3 text-body text-ink-900 placeholder:text-ink-500 aria-invalid:border-danger-700";
 
-/** Formulario de 4 campos (§19.2, §19.3): label siempre visible, errores en línea, aria-live. */
-export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
+/** Formulario único de contacto (§19.2, §19.3): label siempre visible, errores en línea, aria-live. */
+export function ContactForm({
+  jobOption = false,
+  reason,
+  cta = "contact_submit",
+}: {
+  jobOption?: boolean;
+  /** Motivo fijo: oculta el selector (portada). */
+  reason?: "proyecto";
+  cta?: string;
+}) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, {
     status: "idle",
   });
@@ -98,40 +107,44 @@ export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
             type="text"
             autoComplete="name"
             required
-            className={`${fieldBase} h-control-md border-border-strong`}
+            className={`${fieldBase} h-control-md border-ink-500`}
           />
           {errorText("name")}
         </div>
         <div>
-          {label("email", "Email")}
+          {label("email", "Correo")}
           <input
             {...field("email")}
             type="email"
             autoComplete="email"
             required
-            className={`${fieldBase} h-control-md border-border-strong`}
+            className={`${fieldBase} h-control-md border-ink-500`}
           />
           {errorText("email")}
         </div>
       </div>
 
-      <div>
-        {label("reason", "Motivo")}
-        <select
-          {...field("reason")}
-          defaultValue=""
-          required
-          className={`${fieldBase} h-control-md border-border-strong`}
-        >
-          <option value="" disabled>
-            Elige una opción
-          </option>
-          {jobOption && <option value="empleo">Empleo</option>}
-          <option value="proyecto">Proyecto</option>
-          <option value="otro">Otro</option>
-        </select>
-        {errorText("reason")}
-      </div>
+      {reason ? (
+        <input type="hidden" name="reason" value={reason} />
+      ) : (
+        <div>
+          {label("reason", "Motivo")}
+          <select
+            {...field("reason")}
+            defaultValue=""
+            required
+            className={`${fieldBase} h-control-md border-ink-500`}
+          >
+            <option value="" disabled>
+              Elige una opción
+            </option>
+            {jobOption && <option value="empleo">Empleo</option>}
+            <option value="proyecto">Proyecto</option>
+            <option value="otro">Otro</option>
+          </select>
+          {errorText("reason")}
+        </div>
+      )}
 
       <div>
         {label("message", "Mensaje")}
@@ -139,7 +152,7 @@ export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
           {...field("message")}
           rows={6}
           required
-          className={`${fieldBase} border-border-strong py-3`}
+          className={`${fieldBase} border-ink-500 py-3`}
         />
         {errorText("message")}
       </div>
@@ -162,7 +175,7 @@ export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
       <button
         type="submit"
         disabled={pending}
-        data-cta="contact_submit"
+        data-cta={cta}
         className="inline-flex h-control-lg w-full items-center justify-center gap-2 rounded-md bg-action-600 px-5 font-semibold text-on-accent transition-colors duration-150 ease-standard hover:bg-action-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:self-start"
       >
         {pending ? (
