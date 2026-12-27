@@ -43,6 +43,7 @@ export function MediaFrame({
           fill
           sizes={sizes}
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           className="media-zoom object-cover object-top"
         />
       ) : (

@@ -45,6 +45,7 @@ export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) 
           src={image}
           alt=""
           ratio="video"
+          priority={featured}
           sizes={
             featured
               ? "(min-width: 768px) 50vw, 100vw"
