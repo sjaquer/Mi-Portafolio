@@ -6,7 +6,8 @@ export interface ProjectIndexEntry {
   anchorId: string;
   title: string;
   orgAndYear: string;
-  shortMetric: string;
+  /** Qué cambió, sin repetir la cifra de la tira de impacto. */
+  change: string;
 }
 
 /**
@@ -17,14 +18,11 @@ export function ProjectIndex({ items }: { items: readonly ProjectIndexEntry[] })
   if (items.length === 0) return null;
 
   return (
-    <Container editorial className="pt-8 pb-7 lg:pt-9 lg:pb-8">
+    <Container className="pt-8 pb-7 lg:pt-9 lg:pb-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-micro text-accent-600">Casos de estudio</p>
-          <h2 className="mt-2 text-chapter text-ink-900">Proyectos con resultado</h2>
-        </div>
+        <h2 className="text-chapter text-ink-900">Proyectos con resultado</h2>
         <p className="max-w-prose text-body text-ink-700">
-          El problema real, las decisiones que tomé y la arquitectura en producción.
+          El problema real, las decisiones que tomé y la arquitectura de cada uno.
         </p>
       </div>
 
@@ -57,11 +55,11 @@ export function ProjectIndex({ items }: { items: readonly ProjectIndexEntry[] })
               </div>
 
               <div className="flex flex-wrap items-center gap-x-2 text-micro text-ink-500 lg:contents">
-                <span className="lg:col-span-3">{item.orgAndYear}</span>
+                <span className="lg:col-span-2">{item.orgAndYear}</span>
                 <span aria-hidden="true" className="lg:hidden">
                   ·
                 </span>
-                <span className="font-semibold text-ink-700 lg:col-span-2">{item.shortMetric}</span>
+                <span className="font-semibold text-ink-700 lg:col-span-3">{item.change}</span>
               </div>
             </a>
           </li>

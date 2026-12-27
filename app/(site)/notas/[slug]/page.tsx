@@ -4,7 +4,6 @@ import { IconArrowLeft, IconBrandLinkedin, IconMessageCircle } from "@tabler/ico
 import { PostTracker } from "@/components/analytics/post-tracker";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { ReadingProgress } from "@/components/ui/reading-progress";
 import { PillarMotif } from "@/components/brand/pillar-motif";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { ArticleToc } from "@/components/ui/article-toc";
@@ -70,7 +69,6 @@ export default async function NotePage({ params }: PageProps<"/notas/[slug]">) {
   return (
     <article>
       <PostTracker slug={n.slug} pillar={n.pillar} />
-      <ReadingProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

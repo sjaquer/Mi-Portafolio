@@ -4,11 +4,11 @@ export const mainNav = [
   { href: "/proyectos", label: "Proyectos", cta: "proyectos", sectionId: "proyectos" },
   { href: "/cv", label: "Trayectoria", cta: "trayectoria", sectionId: "trayectoria" },
   { href: "/notas", label: "Notas", cta: "notas", sectionId: "notas" },
+  { href: "/sobre-mi", label: "Sobre mí", cta: "sobre-mi", sectionId: "sobre-mi" },
 ] as const;
 
 /** Pie de página: el mapa completo del sitio. */
 export const footerNav = [
   ...mainNav,
-  { href: "/sobre-mi", label: "Sobre mí", cta: "sobre-mi" },
   { href: "/contacto", label: "Contacto", cta: "contacto" },
 ] as const;

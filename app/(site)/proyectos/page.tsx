@@ -20,7 +20,6 @@ export default function ProyectosPage() {
   return (
     <>
       <Section tight className="hero-ambient">
-        <p className="mb-3 text-label-mono text-accent-600">Proyectos</p>
         <h1 className="text-h1">{cases.length > 0 ? "Proyectos con resultado" : "Proyectos"}</h1>
         <p className="mt-4 max-w-prose text-lead">
           {cases.length > 0
@@ -42,7 +41,6 @@ export default function ProyectosPage() {
         <Section aria-labelledby="galeria" className="border-t border-border">
           <SectionHeader
             id="galeria"
-            label="Galería"
             title="Sitios y herramientas"
             lead="Proyectos más pequeños, en una tarjeta: qué son, qué resuelven y dónde encaja lo que construí."
           />
@@ -102,7 +100,6 @@ export default function ProyectosPage() {
       <Section aria-labelledby="laboratorio" className="border-t border-border">
         <SectionHeader
           id="laboratorio"
-          label="Laboratorio"
           title="Laboratorio y repositorios adicionales"
           lead="Lo que construyo para aprender una herramienta o probar una idea. Sin clientes ni métricas."
         />

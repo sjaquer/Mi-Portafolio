@@ -131,7 +131,7 @@ export const profile = {
       to: "2026-09",
       location: "Lima",
       highlights: [
-        "Diseñé e implementé el ecosistema de pedidos en tiempo real (carta digital interactiva, bot de WhatsApp con IA y panel ERP de cocina y despacho en Next.js y Firebase), con una reducción estimada del 35 % en el tiempo de procesamiento por orden.",
+        "Diseñé e implementé el sistema de pedidos en tiempo real (carta digital interactiva, bot de WhatsApp con IA y panel ERP de cocina y despacho en Next.js y Firebase), con una reducción estimada del 35 % en el tiempo de procesamiento por orden.",
         "Lancé la carta digital para mostrar y compartir el menú en redes y WhatsApp sin fricción: las ventas registradas del mes posterior superaron en cerca de 25 % a las del mes previo (estimado, sin aislar temporada ni promociones).",
         "Reestructuré la política de precios a partir de análisis de costos unitarios y datos de venta, elevando el margen mensual en 15 %.",
         "Gestioné indicadores de satisfacción y experiencia de comensales para optimizar los flujos operativos del producto digital.",
@@ -323,7 +323,7 @@ export const profile = {
     },
     {
       q: "¿Qué productos en producción ha construido?",
-      a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV con IA, asesorías 1 a 1 y feria virtual; además del ecosistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
+      a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV con IA, asesorías 1 a 1 y feria virtual; además del sistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
     },
     {
       q: "¿Qué resultados tiene?",

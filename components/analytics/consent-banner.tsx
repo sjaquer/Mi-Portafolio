@@ -25,14 +25,13 @@ export function ConsentBanner() {
       aria-labelledby="consent-title"
       className="glass-surface fixed inset-x-3 bottom-3 z-30 mx-auto max-w-content rounded-lg sm:inset-x-5 sm:bottom-4"
     >
-      <div className="flex flex-col gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+      <div className="flex flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:px-5">
         <div className="max-w-prose">
-          <h2 id="consent-title" className="text-small font-semibold text-ink-900">
+          <h2 id="consent-title" className="sr-only">
             Medición del sitio
           </h2>
           <p className="text-small text-ink-700">
-            Uso Google Analytics para saber qué páginas sirven y desde dónde llegan las visitas. Sin
-            publicidad y sin datos personales.{" "}
+            Uso Google Analytics para saber qué páginas sirven. Sin publicidad ni datos personales.{" "}
             <Link href="/privacidad" className="underline underline-offset-4 hover:text-ink-900">
               Más detalles
             </Link>

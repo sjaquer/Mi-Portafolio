@@ -20,7 +20,7 @@ export function ArchitectureFlow({ steps, label }: { steps: readonly FlowStep[];
           >
             <p className="text-micro">
               <span className={step.highlight ? "text-accent-600" : "text-ink-500"}>
-                {String(i + 1).padStart(2, "0")} · {step.role}
+                {step.role}
               </span>
             </p>
             <p className="font-display text-body font-bold text-ink-900">{step.title}</p>

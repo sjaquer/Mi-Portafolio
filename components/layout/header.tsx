@@ -17,7 +17,7 @@ const socialButton =
 export function Header() {
   return (
     <header className="header-glass sticky top-0 z-40 border-b border-border">
-      <Container editorial className="flex h-header items-center justify-between gap-4">
+      <Container className="flex h-header items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link
             href="/"

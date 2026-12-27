@@ -72,6 +72,12 @@
 :root[data-consent="ask"] [data-consent-banner] {
   display: block;
 }
+/* En escritorio, el hero reserva el alto del aviso para que no tape «Stack en uso». */
+@media (min-width: 1024px) {
+  :root[data-consent="ask"] #inicio {
+    padding-bottom: var(--spacing-9);
+  }
+}
 
 /* Subtítulo / kicker limpio en sans humana (v9.0: reemplaza el antiguo estilo robótico). */
 @utility text-label-mono {
@@ -316,36 +322,6 @@ li {
   text-wrap: pretty;
 }
 
-/* Barra de progreso de lectura (casos y notas): solo CSS. */
-.reading-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .reading-progress {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 40;
-    height: 2px;
-    background: linear-gradient(
-      to right var(--in-oklch),
-      var(--color-accent-600),
-      var(--color-cyan-400)
-    );
-    transform-origin: 0 50%;
-    animation: reading-progress linear both;
-    animation-timeline: scroll(root);
-  }
-  @keyframes reading-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
 /* ── v4.0: figuras SVG animadas (§11.2) ─────────────────────────────── */
 /* Una figura (`.fig`) define su línea de tiempo de vista; sus piezas la usan:
    `.fig-fade` aparece (solo gráficos: el texto de la página nunca se desvanece),
@@ -444,8 +420,8 @@ li {
     scroll-target-group: auto;
   }
   .toc-chip:target-current {
-    border-color: var(--color-accent-600);
-    background: var(--color-accent-600);
+    border-color: var(--color-action-600);
+    background: var(--color-action-600);
     color: var(--color-on-accent);
   }
   .toc-chip:target-current span {
@@ -473,8 +449,7 @@ li {
   body > footer,
   a[download],
   body > a[href="#contenido"],
-  [aria-labelledby="consent-title"],
-  .reading-progress {
+  [aria-labelledby="consent-title"] {
     display: none !important;
   }
   a[href^="http"]::after {
@@ -484,7 +459,6 @@ li {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reading-progress,
   .scroll-progress-bar {
     display: none;
   }
@@ -535,22 +509,6 @@ li {
     }
   }
 
-  .hero-scroll-line {
-    transform-origin: top center;
-    animation: hero-scroll-pulse 2.4s var(--ease-standard) infinite;
-  }
-  @keyframes hero-scroll-pulse {
-    0%,
-    100% {
-      transform: scaleY(0.55);
-      opacity: 0.45;
-    }
-    50% {
-      transform: scaleY(1);
-      opacity: 1;
-    }
-  }
-
   .year-swap-enter {
     animation: year-swap 360ms var(--ease-editorial) both;
   }
@@ -575,18 +533,9 @@ li {
   }
 }
 
-@media (max-height: 700px) {
-  .hero-scroll-cue {
-    display: none;
-  }
-}
-
 @media (forced-colors: active) {
   .hero-ambient {
     background-image: none;
-  }
-  .reading-progress {
-    background: Highlight;
   }
 }
 

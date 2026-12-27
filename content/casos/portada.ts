@@ -11,8 +11,8 @@ export interface ChapterContent {
   org: string;
   /** Contraste en una línea, para la tira de impacto. */
   comparison: string;
-  /** Resultado resumido, para el índice. */
-  shortMetric: string;
+  /** Qué cambió, en pocas palabras, para el índice. */
+  change: string;
   before: string;
   after: string;
   caption: string;
@@ -26,7 +26,7 @@ export const portada: Record<string, ChapterContent> = {
   "bolsa-de-trabajo-wiener": {
     org: "U. Norbert Wiener · Empleabilidad",
     comparison: "3 plataformas externas → 1 propia",
-    shortMetric: "+600 registros · 3 → 1",
+    change: "De 3 plataformas a 1",
     before: "3 herramientas desconectadas",
     after: "1 plataforma institucional propia",
     caption:
@@ -60,7 +60,7 @@ export const portada: Record<string, ChapterContent> = {
   "pedidos-big-jack": {
     org: "Big Jack Burgers · Pedidos",
     comparison: "Pedido copiado del chat → orden directa",
-    shortMetric: "−35 % tiempo por orden",
+    change: "Del chat a cocina, sin digitar",
     before: "Leer y digitar cada pedido desde WhatsApp",
     after: "La orden entra directo, por código de producto",
     caption: "Carta móvil pensada para el pulgar: versión, bebida sugerida y resumen en 3 toques.",
@@ -93,11 +93,11 @@ export const portada: Record<string, ChapterContent> = {
   "difusion-correo-wiener": {
     org: "U. Norbert Wiener · Difusión",
     comparison: "Tandas manuales en Outlook → envío por lotes",
-    shortMetric: "5–10 min · piloto",
+    change: "De tandas a mano a lotes (piloto)",
     before: "1–2 h de tandas manuales en Outlook",
     after: "Lotes automáticos con bajas aplicadas (piloto)",
     caption:
-      "Directorio de estudiantes: los filtros visibles definen la audiencia de cada campaña.",
+      "Directorio de estudiantes: los filtros visibles definen la audiencia de cada campaña. Datos simulados.",
     figure: { width: 1084, height: 718 },
     flowLabel: "Arquitectura y flujo en piloto (salida 2027)",
     steps: [

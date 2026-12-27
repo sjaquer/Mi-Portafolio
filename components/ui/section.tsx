@@ -18,42 +18,17 @@ export function Section({
   );
 }
 
-/** Color del nodo de sección (03-DESIGN §15.3): wayfinding por tipo de contenido
- *  — métricas/casos (cobalto), notas (cian), apoyo (neutro). */
-export type SectionTone = "neutral" | "accent" | "cyan" | "teal" | "amber";
-
-const toneClass: Record<SectionTone, string> = {
-  neutral: "text-ink-500",
-  accent: "text-accent-600",
-  cyan: "text-accent-600",
-  teal: "text-success-700",
-  amber: "text-ink-500",
-};
-
 interface SectionHeaderProps {
-  label: string;
   title: string;
   lead?: ReactNode;
   /** id del h2, para `aria-labelledby` de la sección. */
   id?: string;
-  /** Sin margen inferior (cuando va en una fila con una acción al lado). */
-  flush?: boolean;
-  /** Color del kicker editorial. */
-  tone?: SectionTone;
 }
 
-/** Kicker limpio sin píldora + h2 bold + lead opcional (v10.0). */
-export function SectionHeader({
-  label,
-  title,
-  lead,
-  id,
-  flush,
-  tone = "neutral",
-}: SectionHeaderProps) {
+/** h2 + lead opcional. Sin antetítulo: el título ya dice qué es la sección. */
+export function SectionHeader({ title, lead, id }: SectionHeaderProps) {
   return (
-    <header className={`max-w-prose ${flush ? "" : "mb-7"}`}>
-      <p className={`mb-2 text-small font-semibold ${toneClass[tone]}`}>{label}</p>
+    <header className="mb-7 max-w-prose">
       <h2 id={id} className="text-h2 font-bold text-ink-900">
         {title}
       </h2>

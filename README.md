@@ -16,7 +16,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm lhci` | Lighthouse CI con los umbrales de `docs/04` |
 | `pnpm cv` | CV público (PDF y Word) desde `content/profile.ts` |
 | `pnpm cv:privado` | Copia con objetivo laboral en `privado/cv/` (fuera de git) |
-| `pnpm brand` | Favicon e íconos desde `scripts/brand/fuentes/` |
+| `pnpm brand` | Logo, favicon e íconos (`scripts/brand/`) |
 
 ## Dónde está cada cosa
 

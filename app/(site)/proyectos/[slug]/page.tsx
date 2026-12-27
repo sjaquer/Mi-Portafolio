@@ -11,7 +11,6 @@ import { Metric } from "@/components/ui/metric";
 import { ArticleToc } from "@/components/ui/article-toc";
 import { DraftNotice } from "@/components/ui/draft-notice";
 import { Container } from "@/components/ui/container";
-import { ReadingProgress } from "@/components/ui/reading-progress";
 import { caseTypeLabel, caseTypeTone, cases, getCase, toneBorder, toneText } from "@/content/casos";
 import { profile } from "@/content/profile";
 import { headingsOf } from "@/lib/headings";
@@ -78,7 +77,6 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
   return (
     <article>
       <CaseTracker slug={c.slug} type={c.type} />
-      <ReadingProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -130,7 +128,7 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
               alt={c.showcase.image.alt}
               ratio="video"
               priority
-              sizes="(min-width: 1024px) 1040px, 100vw"
+              sizes="(min-width: 1360px) 1264px, 100vw"
               className="mt-7"
             />
           ) : (

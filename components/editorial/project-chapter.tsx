@@ -36,7 +36,7 @@ export function ProjectChapter({
       aria-labelledby={`${anchorId}-title`}
       className="scroll-mt-8 border-t border-border py-8 lg:py-10"
     >
-      <Container editorial>
+      <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-7">
           <div className="contents lg:sticky lg:top-9 lg:col-span-5 lg:flex lg:flex-col lg:gap-6 lg:self-start">
             <header className="order-1 flex flex-col gap-4 lg:order-none">
@@ -108,13 +108,11 @@ export function ProjectChapter({
                   className="h-auto w-full"
                 />
               </div>
-              <figcaption className="text-micro text-ink-500">
-                Fig. {num}.A — {meta.caption}
-              </figcaption>
+              <figcaption className="text-micro text-ink-500">{meta.caption}</figcaption>
             </figure>
 
             <div className="order-4 lg:order-none">
-              <ArchitectureFlow label={`Fig. ${num}.B — ${meta.flowLabel}`} steps={meta.steps} />
+              <ArchitectureFlow label={meta.flowLabel} steps={meta.steps} />
             </div>
           </div>
         </div>

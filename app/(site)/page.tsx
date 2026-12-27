@@ -1,4 +1,5 @@
 import { IconArrowRight } from "@tabler/icons-react";
+import Link from "next/link";
 import { HomeContact } from "@/components/editorial/home-contact";
 import { ImpactStrip, type EditorialImpactItem } from "@/components/editorial/impact-strip";
 import {
@@ -13,6 +14,7 @@ import { CvButton } from "@/components/sections/cv-button";
 import { HeroStack } from "@/components/sections/hero-stack";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { featuredCases, getCase } from "@/content/casos";
 import { impactOrder, portada } from "@/content/casos/portada";
 import { notes } from "@/content/notas";
@@ -36,7 +38,7 @@ const projectIndexItems: ProjectIndexEntry[] = featuredCases.map((c, idx) => {
     anchorId: `proyecto-${num}`,
     title: c.showcase.name,
     orgAndYear: `${org} · ${c.status === "desarrollo" ? "2026–2027" : c.year}`,
-    shortMetric: portada[c.slug]?.shortMetric ?? c.result.value,
+    change: portada[c.slug]?.change ?? c.result.value,
   };
 });
 
@@ -61,7 +63,7 @@ export default function Home() {
         aria-labelledby="hero-title"
         className="hero-ambient relative flex min-h-[85svh] flex-col pt-6 pb-5 lg:min-h-[calc(100svh-var(--spacing-header))] lg:pt-7"
       >
-        <Container editorial className="flex flex-1 flex-col justify-between gap-7">
+        <Container className="flex flex-1 flex-col justify-between gap-7">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border pb-4 text-micro text-ink-500">
             <p className="font-semibold text-accent-600">{profile.role}</p>
             <p>{profile.openToWork ? profile.availability : `${profile.location} · Remoto`}</p>
@@ -79,13 +81,6 @@ export default function Home() {
           </h1>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-6">
-            <div className="hero-scroll-cue hidden lg:col-span-5 lg:flex lg:items-end">
-              <div aria-hidden="true" className="flex items-center gap-3 text-micro text-ink-500">
-                <span className="hero-scroll-line block h-6 w-px bg-border-strong" />
-                <span>Scroll ↓</span>
-              </div>
-            </div>
-
             <div className="hero-in flex flex-col gap-5 lg:col-span-7">
               <p className="max-w-prose text-lead text-ink-700">{profile.tagline}</p>
               <p className="hidden max-w-prose text-small text-ink-500 sm:block">
@@ -104,6 +99,27 @@ export default function Home() {
                 <CvButton location="hero" variant="secondary" className="w-full sm:w-auto" />
               </div>
             </div>
+
+            <Link
+              href="/sobre-mi"
+              data-cta="hero_about"
+              className="group flex items-center gap-4 lg:order-first lg:col-span-5 lg:items-end lg:gap-5"
+            >
+              <MediaFrame
+                src="/img/retrato.webp"
+                alt=""
+                ratio="portrait"
+                sizes="(min-width: 1024px) 192px, 80px"
+                className="w-[80px] shrink-0 lg:w-[192px]"
+              />
+              <span className="flex flex-col gap-1">
+                <span className="font-display text-h3 font-bold text-ink-900">{profile.name}</span>
+                <span className="inline-flex items-center gap-2 text-small font-semibold text-accent-600 underline-offset-4 group-hover:underline">
+                  De Administración al código
+                  <IconArrowRight size={16} stroke={1.6} aria-hidden />
+                </span>
+              </span>
+            </Link>
           </div>
 
           <div className="border-t border-border pt-4">
@@ -134,7 +150,7 @@ export default function Home() {
         })}
 
         <div className="border-t border-border py-7">
-          <Container editorial className="flex justify-end">
+          <Container className="flex justify-end">
             <Button
               href="/proyectos"
               variant="secondary"

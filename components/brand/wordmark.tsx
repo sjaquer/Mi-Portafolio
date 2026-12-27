@@ -21,8 +21,8 @@ export function Wordmark({ className, labelled = true }: Props) {
 }
 
 /**
- * Ícono de marca: símbolo «Convergencia» sobre su placa (§3.2, v9.0). Tres entradas que
- * se juntan en una salida cobalto. La placa usa tinta y en tema oscuro se invierte sola
+ * Ícono de marca: símbolo «Ruta» sobre su placa (§3.2). Una S que recorre los pasos y
+ * termina en el resultado, en cobalto. La placa usa tinta y en tema oscuro se invierte sola
  * (versión negativa), porque `ink-900` y `bg` intercambian valores.
  */
 export function Monogram({
@@ -30,7 +30,7 @@ export function Monogram({
   labelled = true,
   small = false,
 }: Props & {
-  /** Trazo grueso para 32 px o menos (§3.3): header, favicon. */
+  /** Huecos más abiertos para 32 px o menos (§3.3): header, favicon. */
   small?: boolean;
 }) {
   const v = small ? symbolPath.small : symbolPath.normal;
@@ -41,8 +41,8 @@ export function Monogram({
       {...(labelled ? { role: "img", "aria-label": "Sebastián Jaque" } : { "aria-hidden": true })}
     >
       <rect width="64" height="64" rx={symbolPath.radius} className="fill-ink-900" />
-      <path d={v.inputs.d} transform={v.inputs.transform} className="fill-bg" />
-      <path d={v.output.d} transform={v.output.transform} className="fill-brand-on-ink" />
+      <path d={v.route} className="fill-bg" />
+      <path d={v.result} className="fill-brand-on-ink" />
     </svg>
   );
 }

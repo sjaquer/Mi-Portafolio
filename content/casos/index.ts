@@ -131,6 +131,8 @@ export interface CaseStudy extends Publication {
     teaser: string;
     image: { src: string; alt: string };
   };
+  /** Captura para el listado, si no hay `showcase` (datos simulados). */
+  listImage?: string;
   cover: CaseCover;
   /** Enlaces oficiales del proyecto en producción (se abren en pestaña nueva). */
   links?: { label: string; href: string }[];
@@ -537,6 +539,7 @@ const allCases: CaseStudy[] = [
     stack: ["React 19", "Express", "Supabase/PostgreSQL", "Tesseract.js · Drive"],
     status: "produccion",
     updatedAt: "2026-12-02",
+    listImage: "/img/proyectos/prestafacilito/01-panel-cobranzas.jpg",
     cover: {
       label: "Del voucher a la cuota",
       nodes: [
@@ -574,6 +577,7 @@ const allCases: CaseStudy[] = [
     stack: ["Next.js", "Firebase", "PWA", "ExcelJS"],
     status: "produccion",
     updatedAt: "2026-11-24",
+    listImage: "/img/proyectos/inventario-loginv/02-conteo-fisico.webp",
     cover: {
       label: "Del estante al registro",
       nodes: [

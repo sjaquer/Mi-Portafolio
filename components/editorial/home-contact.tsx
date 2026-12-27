@@ -41,7 +41,7 @@ export function HomeContact({ cvButton }: { cvButton: ReactNode }) {
       aria-labelledby="contacto-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
-      <Container editorial>
+      <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">
           <div className="flex flex-col gap-5 lg:col-span-6">
             <p className="text-micro text-accent-600">
@@ -223,7 +223,7 @@ export function HomeContact({ cvButton }: { cvButton: ReactNode }) {
                     type="submit"
                     disabled={pending}
                     data-cta="home_contact_submit"
-                    className="inline-flex min-h-control-md w-full items-center justify-center gap-2 rounded-md bg-accent-600 px-5 text-small font-semibold text-on-accent transition-colors duration-150 ease-standard hover:bg-accent-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    className="inline-flex min-h-control-md w-full items-center justify-center gap-2 rounded-md bg-action-600 px-5 text-small font-semibold text-on-accent transition-colors duration-150 ease-standard hover:bg-action-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     {pending ? (
                       <>

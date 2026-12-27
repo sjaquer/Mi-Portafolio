@@ -19,6 +19,9 @@
   --color-accent-600: #2563eb;
   --color-accent-700: #1d4ed8;
   --color-accent-50: #eff6ff;
+  /* Relleno de botones: igual en ambos temas, blanco encima ≥ 5,2:1 (AA). */
+  --color-action-600: #2563eb;
+  --color-action-700: #1d4ed8;
   --color-on-accent: #ffffff;
   --color-violet-600: #2563eb;
   --color-violet-500: #3b82f6;

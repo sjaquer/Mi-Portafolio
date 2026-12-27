@@ -22,7 +22,7 @@ export function NotesEditorialList({ items }: { items: readonly EditorialNoteRow
       aria-labelledby="notas-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
-      <Container editorial>
+      <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-micro text-accent-600">Notas técnicas</p>

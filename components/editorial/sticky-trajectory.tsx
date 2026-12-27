@@ -49,14 +49,13 @@ export function StickyTrajectory({ items }: { items: readonly Experience[] }) {
       aria-labelledby="trayectoria-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
-      <Container editorial>
+      <Container>
         <h2 id="trayectoria-title" className="sr-only">
           Trayectoria y experiencia profesional
         </h2>
         <div className="lg:grid lg:grid-cols-12 lg:gap-7">
           {/* Columna izquierda sticky desktop */}
           <div className="hidden lg:sticky lg:top-9 lg:col-span-4 lg:flex lg:flex-col lg:gap-4 lg:self-start">
-            <p className="text-micro text-accent-600">Trayectoria</p>
             <p className="font-display text-chapter font-bold text-ink-900">
               Experiencia en producción
             </p>
@@ -80,10 +79,7 @@ export function StickyTrajectory({ items }: { items: readonly Experience[] }) {
 
           {/* Encabezado móvil */}
           <div className="mb-6 flex items-end justify-between gap-4 lg:hidden">
-            <div>
-              <p className="text-micro text-accent-600">Trayectoria</p>
-              <p className="mt-1 font-display text-chapter font-bold text-ink-900">Experiencia</p>
-            </div>
+            <p className="font-display text-chapter font-bold text-ink-900">Experiencia</p>
             <Link
               href="/cv"
               data-cta="home_cv_html_mobile"

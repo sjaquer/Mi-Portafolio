@@ -2,6 +2,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { CaseCover } from "@/components/ui/case-cover";
 import { DraftNotice } from "@/components/ui/draft-notice";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { caseTypeLabel, caseTypeTone, toneText, type CaseStudy } from "@/content/casos";
 import { isMeasured } from "@/content/profile";
 
@@ -13,7 +14,7 @@ interface Props {
 }
 
 /**
- * Caso en formato de artículo (03-DESIGN.md §19.2): portada (plano del flujo), antetítulo
+ * Caso en formato de artículo (03-DESIGN.md §19.2): portada (captura o plano del flujo), antetítulo
  * (tipo · año · lectura), titular, bajada y resultado. Toda la pieza es clicable con un solo enlace.
  */
 export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) {
@@ -32,16 +33,32 @@ export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) 
     },
     card: { root: "grid-rows-[auto_1fr]", media: "", body: "h-full" },
   }[variant];
+  const image = c.showcase?.image.src ?? c.listImage;
   const measured = isMeasured(c.result);
   const tone = toneText[caseTypeTone[c.type]];
 
   return (
     <article className={`group relative grid h-full gap-5 ${layout.root}`}>
-      <CaseCover
-        c={c}
-        showMetric={false}
-        className={variant === "row" ? `hidden sm:block ${layout.media}` : layout.media}
-      />
+      {/* Captura real si existe (decorativa: el titular ya la nombra); si no, el plano del flujo. */}
+      {image ? (
+        <MediaFrame
+          src={image}
+          alt=""
+          ratio="video"
+          sizes={
+            featured
+              ? "(min-width: 768px) 50vw, 100vw"
+              : "(min-width: 1024px) 410px, (min-width: 640px) 40vw, 100vw"
+          }
+          className={`self-start ${layout.media}`}
+        />
+      ) : (
+        <CaseCover
+          c={c}
+          showMetric={false}
+          className={variant === "row" ? `hidden sm:block ${layout.media}` : layout.media}
+        />
+      )}
       <div className={`flex flex-col gap-3 ${layout.body}`}>
         <DraftNotice item={c} />
         <p className="text-label-mono text-ink-500">

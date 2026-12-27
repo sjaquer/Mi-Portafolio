@@ -53,7 +53,6 @@ export default function SobreMiPage() {
       <Section tight className="hero-ambient">
         <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
           <div className="max-w-prose lg:col-span-7">
-            <p className="mb-3 text-label-mono text-accent-600">Sobre mí</p>
             <h1 className="text-h1">De Administración al código</h1>
             <div className="mt-6 flex flex-col gap-4">
               <p className="text-lead text-ink-900">
@@ -93,37 +92,27 @@ export default function SobreMiPage() {
       </Section>
 
       <Section aria-labelledby="como-trabajo" className="border-t border-border">
-        <SectionHeader
-          id="como-trabajo"
-          label="Cómo trabajo"
-          title="Cuatro principios"
-          tone="accent"
-        />
-        <ol className="grid gap-6 md:grid-cols-2">
+        <SectionHeader id="como-trabajo" title="Cómo trabajo" />
+        <ul className="divide-y divide-border border-y border-border">
           {principles.map((p) => (
             <li
               key={p.title}
-              className="reveal glass-panel flex flex-col gap-2 rounded-lg p-5 sm:p-6"
+              className="grid gap-2 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-6 lg:py-6"
             >
-              <h3 className="text-h3">{p.title}</h3>
-              <p className="text-ink-700">{p.body}</p>
+              <h3 className="text-h3 lg:col-span-5">{p.title}</h3>
+              <p className="max-w-prose text-ink-700 lg:col-span-7">{p.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
       <Section aria-labelledby="publicacion" className="border-t border-border">
-        <SectionHeader id="publicacion" label="Investigación" title="Publicación" tone="accent" />
+        <SectionHeader id="publicacion" title="Publicación" />
         <PublicationList cta="about_publication" />
       </Section>
 
       <Section aria-labelledby="aprendiendo" className="border-t border-border">
-        <SectionHeader
-          id="aprendiendo"
-          label="Formación continua"
-          title="Qué estoy profundizando"
-          tone="accent"
-        />
+        <SectionHeader id="aprendiendo" title="Qué estoy profundizando" />
         <ul className="flex max-w-prose list-disc flex-col gap-2 pl-5">
           {learning.map((l) => (
             <li key={l}>{l}</li>

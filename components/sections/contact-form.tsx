@@ -163,7 +163,7 @@ export function ContactForm({ jobOption = false }: { jobOption?: boolean }) {
         type="submit"
         disabled={pending}
         data-cta="contact_submit"
-        className="inline-flex h-control-lg w-full items-center justify-center gap-2 rounded-md bg-accent-600 px-5 font-semibold text-on-accent transition-colors duration-150 ease-standard hover:bg-accent-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:self-start"
+        className="inline-flex h-control-lg w-full items-center justify-center gap-2 rounded-md bg-action-600 px-5 font-semibold text-on-accent transition-colors duration-150 ease-standard hover:bg-action-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:self-start"
       >
         {pending ? (
           <>

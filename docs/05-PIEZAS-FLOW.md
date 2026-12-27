@@ -1,12 +1,12 @@
 # 14 · Piezas gráficas con Flow y Nano Banana 3
 
-> **Para qué:** producir el logo, el banner y las piezas de LinkedIn con **Google Flow** o la **app de Gemini** (modelo Nano Banana 3, desde el 8 dic 2026), no dibujadas en código.
+> **Para qué:** producir el banner y las piezas de LinkedIn con **Google Flow** o la **app de Gemini** (modelo Nano Banana 3, desde el 8 dic 2026), no dibujadas en código.
 > **Fuente de verdad:** `03-DESIGN.md` (colores, tipografía, reglas). Si un prompt contradice el manual, gana el manual.
 > **Estado (9 dic 2026):** piezas generadas en el proyecto de Flow «dic 09 - 21:48» e integradas (§6).
 
 ---
 
-## 1. Concepto: «Convergencia»
+## 1. Motivo gráfico: «Convergencia»
 
 **Idea:** muchas entradas, una salida clara. Tres líneas (tres plataformas, tres pasos manuales, tres hojas de Excel) se juntan en una sola línea cobalto que sigue adelante. Es lo que haces: tomas un proceso enredado y lo dejas en uno solo.
 
@@ -14,7 +14,7 @@
 
 | Elemento | Valor | Regla |
 |---|---|---|
-| Tinta | `#0B0D12` | Fondo de piezas oscuras, texto y entradas del símbolo |
+| Tinta | `#0B0D12` | Fondo de piezas oscuras, texto |
 | Papel | `#FAFAFB` | Fondo de piezas claras |
 | Cobalto | `#2563EB` (sobre papel) · `#3B82F6` (sobre tinta) | **Solo** la línea de salida y un acento por pieza |
 | Esmeralda | `#047857` (sobre papel) · `#34D399` (sobre tinta) | **Solo** cifras medidas, con su contexto al lado |
@@ -31,7 +31,7 @@
 
 ## 2. Cómo usar Nano Banana 3 para esto
 
-1. **Dónde:** usa **Flow** (labs.google/flow) para el logo, porque es el único lugar que **exporta SVG**. Para el resto sirven Flow o la app de Gemini.
+1. **Dónde:** **Flow** (labs.google/flow) o la app de Gemini.
 2. **Pega primero el bloque de estilo (§3)** y después el prompt de la pieza.
 3. **Pide 4 variantes** y quédate con la mejor. No corrijas regenerando todo: usa la edición.
 4. **Edita en vez de regenerar:**
@@ -41,7 +41,7 @@
    - *Fondo transparente:* para el ícono y para usar piezas sobre otros fondos.
 5. **Tamaño final:** genera en 2K y amplía a 4K (banner y portadas) u 8K (si se imprime).
 6. **Revisa con la lista de §5 antes de publicar.** El texto pequeño todavía puede salir con errores.
-7. **Pásame los archivos** (PNG y, en el logo, el SVG). Yo los integro en el sitio, el favicon y el kit de Figma.
+7. **Pásame los archivos** (PNG). Yo los integro en el sitio.
 
 ---
 
@@ -65,23 +65,8 @@ stock people, real company logos, fake dashboards, watermarks.
 
 ## 4. Prompts por pieza
 
-### P1 · Ícono de marca (logo B «Convergencia») — en Flow, con salida SVG
-
-```text
-[bloque de estilo]
-A minimal app icon, 1:1. A rounded square plate in ink #0B0D12 with corner radius about 23 % of
-its width. Inside, centered: three horizontal strokes in paper #FAFAFB enter from the left; the
-middle one stays straight, the top and bottom ones bend in smooth S-curves and all three merge at
-one point slightly right of center, then continue as one single stroke in cobalt #3B82F6 to the
-right. All strokes same thickness (about 8 % of the plate), round caps, equal spacing between the
-three inputs. Perfect symmetry top to bottom. Nothing else: no letters, no shadow, no texture.
-Output as a clean SVG with flat fills.
-```
-**Variantes (misma conversación, edición):**
-- «Make a negative version: plate #FAFAFB, input strokes #0B0D12, output stroke #2563EB.»
-- «Make a one-color version: plate #0B0D12, all strokes #FFFFFF.»
-- «Remove the plate and make the background transparent» (símbolo suelto).
-- **Prueba de tamaño:** reduce el PNG a 16 y 32 px. Si las líneas se empastan, pide «thicker strokes, about 10 % of the plate».
+### P1 · Ícono de marca
+Ya no se genera en Flow: el logo «Ruta» se construye en SVG (`03-DESIGN.md` §3, `pnpm brand`). Si una pieza lleva el logo, se compone encima el SVG; no se le pide a Flow que lo dibuje.
 
 ### P2 · Banner de LinkedIn (1584 × 396)
 

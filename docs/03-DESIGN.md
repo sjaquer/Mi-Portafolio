@@ -3,7 +3,7 @@
 > Fuente de verdad visual y verbal de la marca Sebastián Jaque. Si una decisión no está aquí, se agrega antes de implementarla o publicarla.
 > Los valores de color, tipografía y espaciado viven en `app/tokens.css`; las piezas gráficas se hacen en Google Flow (`05-PIEZAS-FLOW.md`).
 >
-> **Versión 11.0 · 10 dic 2026**
+> **Versión 12.1 · 27 dic 2026**
 
 **Orden de precedencia:** `CLAUDE.md` → este documento → `06-CONTENIDO.md`.
 **Regla de oro:** todo lo que publico debo poder defenderlo en una entrevista.
@@ -19,7 +19,7 @@
 | **Propósito** | Que los equipos hagan menos trabajo manual: entender el proceso, simplificarlo y comprobar que ahorra tiempo. |
 | **Rol y frase** | Los de `content/profile.ts` (`role`, `tagline`), escritos igual en web, CV, redes y correo. |
 | **Diferencial** | Formación en negocios y ejecución técnica completa. |
-| **Idea visual** | **Convergencia:** muchas entradas, una salida clara. |
+| **Idea visual** | **Convergencia:** muchas entradas, una salida clara. Es el motivo gráfico de las piezas; el logo es la «Ruta» (§3). |
 
 ### 1.1 Personalidad
 | Rasgo | Se nota en | No es |
@@ -58,7 +58,7 @@ Concreta, en primera persona, con números que tienen contexto y honesta sobre l
 |---|---|---|
 | Porcentajes | 35 % | 35% |
 | Menos en métricas (U+2212) | −35 % | -35 % |
-| Decimales y miles | 2,5 s · 1200 · 12 000 | 2.5 s · 1,200 |
+| Decimales y miles | 2,5 s · 1 200 · 12 000 | 2.5 s · 1,200 |
 | Moneda | S/ 1200 | S/.1200 |
 | Fechas | 11 oct 2026 (texto) · 2026-10-11 (datos) | Oct. 11 |
 | Títulos | Tipo oración | Tipo Título |
@@ -84,30 +84,33 @@ Máximo un emoji por post y ninguno en la web, el CV o el correo. Preferir `→ 
 
 ## 3. Logotipo
 
-**Ícono «Convergencia» + nombre.** El ícono se generó en Google Flow y se calcó a vector; no se redibuja a mano.
+**Ícono «Ruta» + nombre.** Una **S** que recorre los pasos de un proceso y termina en el resultado, en cobalto. Se construye en SVG con arcos exactos (`scripts/brand/build-assets.mjs`); no se calca ni se redibuja a mano.
+
+El símbolo identifica, no explica: donde me ven por primera vez (firma, portada, redes) va con el nombre y la frase «Simplifico procesos con software».
 
 ### 3.1 Versiones
 | Versión | Dónde está | Uso |
 |---|---|---|
-| Ícono con placa | `public/brand/icono.svg` · `Monogram` | Header, vistas previas |
-| Ícono a sangre, trazo grueso | `scripts/brand/fuentes/icono-cuadrado.png` | Íconos de app, avatares, favicon |
+| Ícono con placa | `public/brand/icono.svg` · `Monogram` | Vistas previas, piezas |
+| Ícono pequeño | `public/favicon.svg` · `Monogram small` | Header, favicon |
+| Ícono a sangre | `public/icon-512.png` | Íconos de app, avatares |
 | Nombre | `Wordmark` (Plus Jakarta Sans 600, −0,02 em) | Header, documentos |
-| Negativo y símbolo suelto | `privado/marca/` (local) | Piezas fuera del sitio |
+| Horizontal con frase, negativo y símbolo suelto | `privado/marca/logo-v2/final-*` (local) | Piezas fuera del sitio |
 
 ### 3.2 Construcción
-Retícula de 64 u, placa con radio 13,5 u. Tres entradas (la central recta, las otras en S) que se unen a la derecha del centro y salen como una sola línea cobalto.
+Retícula de 64 u, placa con radio 13,5 u. La S ocupa de 12 a 52 u de ancho, con radio exterior 12 u. Trazo de 9 u y hueco de 6 u. El cobalto empieza en el centro exacto de la fila superior.
 
 ### 3.3 Tamaños y protección
-Mínimo 16 px. A 32 px o menos se usa el trazo grueso (`small`). Alrededor, ¼ del ancho libre. En recortes circulares, el ícono a sangre.
+Mínimo 16 px. A 32 px o menos se usa `small`: trazo y hueco de 8 u, que a 16 px son 2 px exactos. Alrededor, ¼ del ancho libre. En recortes circulares, el ícono a sangre.
 
 ### 3.4 Color
-| Placa | Entradas | Salida |
+| Placa | Recorrido | Resultado |
 |---|---|---|
 | Tinta `#0B0D12` | `#FAFAFB` | `#3B82F6` |
 | Papel `#FAFAFB` | `#0B0D12` | `#2563EB` |
 
 ### 3.5 Usos incorrectos
-Estirar, rotar, cambiar grosores, pintar las entradas de cobalto, sombras o degradados, ponerlo sobre fotos cargadas.
+Estirar, rotar, cambiar grosores, pintar el recorrido de cobalto, sombras o degradados, ponerlo sobre fotos cargadas.
 
 ## 4. Color
 
@@ -133,7 +136,7 @@ Web: casi todo neutro, cobalto ≈ 8 %, esmeralda ≈ 2 %. Piezas de redes: una 
 | `#374151` sobre papel | 9,9:1 |
 | `#6B7280` sobre papel | 4,6:1 |
 | Cobalto `#2563EB` sobre papel | 5,0:1 |
-| Blanco sobre cobalto `#2563EB` | 5,2:1 |
+| Blanco sobre cobalto `#2563EB` (botones, en ambos temas: `action-600`) | 5,2:1 |
 | `#3B82F6` sobre tinta | 5,3:1 |
 | `#94A3B8` sobre `#11141B` | 7,2:1 |
 
@@ -190,11 +193,12 @@ Borde de 1 px antes que sombra. La cabecera es una barra fija de vidrio (`.heade
 ### 6.8 Portadas e imágenes
 | Espacio | Qué lleva |
 |---|---|
-| Caso en la web | Plano SVG de su flujo real (`CaseCover`, datos en `content/casos/index.ts`) |
+| Listado de casos | Captura con datos simulados si existe; si no, el plano SVG |
+| Caso en la web | Captura del `showcase` o plano SVG de su flujo real (`CaseCover`, datos en `content/casos/index.ts`) |
 | Vista previa de un caso | Portada de Flow en `public/brand/og/caso-<slug>.png`, si existe |
 | Nota | `public/img/notas/<slug>.webp`; si no hay, `PillarMotif` |
 | Dentro de casos y notas | Capturas con datos simulados (`<Figure simulated />`) |
-| Sobre mí | `public/img/retrato.webp` |
+| Hero y Sobre mí | `public/img/retrato.webp` |
 
 ### 6.9 Firma
 Una pieza se reconoce por al menos dos de: las líneas que convergen, el ícono, la etiqueta en mayúsculas, la cota y el plano de nodos.
@@ -316,7 +320,7 @@ Avatar: el retrato. README: rol, frase, tres proyectos con resultado y enlaces. 
 
 ### 14.1 Portada editorial (v11)
 Estas piezas son la dirección de arte: se pulen, **no se quitan** sin pedirlo.
-Hero con fractura de escala y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · contacto con formulario · contraportada con la firma «sjaquer».
+Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · contacto con formulario · contraportada con la firma «sjaquer».
 
 ## 15. Color en código
 
@@ -327,7 +331,7 @@ Solo clases semánticas de `app/tokens.css` (`bg-surface`, `text-ink-900`, `bg-a
 Mismos nombres con otros valores (`:root[data-theme="dark"]`). Claro por defecto.
 
 ### 15.3 Orientación por color
-Casos web → cobalto; automatización → cian; datos → verde (`content/casos/index.ts`). Las secciones usan cobalto en la etiqueta; el esmeralda queda para resultados.
+Casos web → cobalto; automatización → cian; datos → verde (`content/casos/index.ts`). Una sección lleva etiqueta solo si agrega algo que el título no dice; el esmeralda queda para resultados.
 
 ## 16. Tipografía web
 Escala fluida en `tokens.css`: `text-hero`, `display`, `h1`–`h3`, `lead`, `body`, `small`, `label`, `metric`. No se usan tamaños fuera de ella.
@@ -338,7 +342,7 @@ Escala fluida en `tokens.css`: `text-hero`, `display`, `h1`–`h3`, `lead`, `bod
 Base 4: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`p-1`…`p-10`). Dentro de un grupo, menos espacio que entre grupos. Secciones: 64 px en móvil, 96 en escritorio.
 
 ### 17.2 Retícula
-Contenedor de 1120 px (portada, cabecera y pie: 1360 px), margen 16 / 24 / 32, texto largo a 68 caracteres. Diseño desde 360 px.
+Contenedor de 1360 px en todo el sitio, margen 24 / 32 / 48, texto largo a 68 caracteres. Diseño desde 360 px.
 
 ### 17.3 Radios y sombras
 Radio 8 / 12 / 16. Sombra solo en lo que flota o responde al cursor.
@@ -381,6 +385,8 @@ Alto 44, etiqueta siempre visible, error bajo el campo con `aria-describedby` y 
 ## 25. Historial
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 12.1 | 27 dic 2026 | Retrato en el hero, capturas en el listado de proyectos, un solo ancho de página, botón AA en oscuro, menos etiquetas y aviso de medición compacto. |
+| 12.0 | 27 dic 2026 | Logo «Ruta»: una S construida en SVG reemplaza al ícono «Convergencia», que queda como motivo gráfico. |
 | 11.0 | 10 dic 2026 | Portada editorial: capítulos de proyecto, año sticky, índice y contraportada. Sin monoespaciada ni píldoras; vidrio corregido en Chrome. |
 | 10.0 | 9 dic 2026 | Manual reescrito y corto, alineado con el código: paleta cobalto, logo «Convergencia», piezas en Flow, correos nuevos. Se retiran Figma, la banda índigo y los efectos sin uso. |
 | 9.0 | 9 dic 2026 | Logo «Convergencia» y piezas generadas en Flow. |

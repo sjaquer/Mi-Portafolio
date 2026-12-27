@@ -44,7 +44,7 @@ export function Footer() {
 
   return (
     <footer className="overflow-x-clip border-t border-border bg-bg pt-8 pb-6">
-      <Container editorial>
+      <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-3">
             <p className="font-display text-[clamp(2.5rem,11vw,5.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-ink-900">

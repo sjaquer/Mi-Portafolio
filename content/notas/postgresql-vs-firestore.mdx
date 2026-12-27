@@ -1,4 +1,4 @@
-En el último año construí plataformas sobre dos arquitecturas de datos opuestas. Los sistemas operativos de comida e inventario —**Big Jack RP** en la hamburguesería y **LogINV** en la iglesia— nacieron sobre **Firestore**. En cambio, el ecosistema universitario —el **Portal de Empleabilidad en producción**, el sistema público de **Formularios** y el motor interno de **Difusión en piloto rumbo a 2027**— vive sobre **PostgreSQL**.
+En el último año construí plataformas sobre dos arquitecturas de datos opuestas. Los sistemas operativos de comida e inventario —**Big Jack RP** en la hamburguesería y **LogINV** en la iglesia— nacieron sobre **Firestore**. En cambio, lo que construí para la universidad —el **Portal de Empleabilidad en producción**, el sistema público de **Formularios** y el motor interno de **Difusión en piloto rumbo a 2027**— vive sobre **PostgreSQL**.
 
 No fue capricho tecnológico ni preferencia personal: la naturaleza de los errores que cada sistema podía tolerar empujó hacia un motor distinto. Esta nota resume la pregunta práctica que uso hoy para decidir, dónde acerté y qué me costó elegir Firestore cuando un proyecto creció hacia reportes.
 
@@ -19,7 +19,7 @@ Si la respuesta es «casi nada, se actualiza en la siguiente recarga y priorizam
 
 - **Exclusiones legales y segmentación (`Difusión`):** garantizar que quien pidió no recibir correos quede excluido incluso de campañas programadas días antes exige cruzar segmentos, listas externas y tabla de bajas dentro de la misma consulta SQL relacional (`Drizzle ORM`), nunca confiando en filtros dispersos en el frontend.
 - **Cinco roles y permisos compartidos (`Empleabilidad Wiener`):** alumnos, egresados, empresas, administradores y superadministradores comparten ofertas, CVs congelados al postular y solicitudes de aprobación mutua. Tener claves foráneas, transacciones y consultas tipadas en el servidor evita inconsistencias entre pantallas.
-- **Cruces de acreditación (`Formularios`):** validar documentos contra el padrón mínimo y consolidar ~3,000 encuestas por carrera, facultad y cohorte pertenece naturalmente a uniones y agregaciones SQL.
+- **Cruces de acreditación (`Formularios`):** validar documentos contra el padrón mínimo y consolidar ~3 000 encuestas por carrera, facultad y cohorte pertenece naturalmente a uniones y agregaciones SQL.
 
 <FlowDiagram
   label="Cómo decido el motor según la consecuencia del error"

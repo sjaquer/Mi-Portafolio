@@ -9,7 +9,7 @@ const base =
   "active:scale-[0.98] motion-reduce:active:scale-100 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "rounded-md bg-accent-600 text-on-accent shadow-sm hover:bg-accent-700",
+  primary: "rounded-md bg-action-600 text-on-accent shadow-sm hover:bg-action-700",
   secondary:
     "rounded-md border border-border-strong bg-surface text-ink-900 hover:border-ink-900 hover:bg-surface-muted",
   ghost: "rounded-md text-accent-600 hover:bg-accent-50",

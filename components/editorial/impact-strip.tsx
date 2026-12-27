@@ -22,9 +22,9 @@ export function ImpactStrip({ items }: { items: readonly EditorialImpactItem[] }
       aria-labelledby="impacto-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
-      <Container editorial>
+      <Container>
         <h2 id="impacto-title" className="text-micro text-ink-500">
-          Impacto medido en producción
+          Resultados, con su fuente
         </h2>
 
         <ul className="mt-5 grid grid-cols-1 divide-y divide-border border-y border-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
