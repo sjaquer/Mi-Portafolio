@@ -38,8 +38,9 @@ export function HomeContact({ cvButton }: { cvButton: ReactNode }) {
   return (
     <section
       id="contacto"
+      tabIndex={-1}
       aria-labelledby="contacto-title"
-      className="scroll-mt-8 border-t border-border py-8 lg:py-9"
+      className="cv-auto scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7">

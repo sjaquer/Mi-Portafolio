@@ -44,7 +44,7 @@ export default function CvPage() {
                 <a
                   href={`mailto:${profile.links.email}`}
                   data-cta="cv_email"
-                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+                  className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
                   <IconMail size={16} stroke={1.6} aria-hidden />
                   <span>{profile.links.email}</span>
@@ -54,7 +54,7 @@ export default function CvPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="cv_linkedin"
-                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+                  className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
                   <IconBrandLinkedin size={16} stroke={1.6} aria-hidden />
                   <span>LinkedIn</span>
@@ -64,7 +64,7 @@ export default function CvPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="cv_github"
-                  className="inline-flex min-h-control-sm items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
+                  className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-accent-600"
                 >
                   <IconBrandGithub size={16} stroke={1.6} aria-hidden />
                   <span>GitHub</span>

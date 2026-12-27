@@ -4,7 +4,7 @@ import Link from "next/link";
 import { saveConsent, type ConsentChoice } from "@/lib/analytics";
 
 const choiceButton =
-  "inline-flex min-h-control-md flex-1 items-center justify-center rounded-full border border-border-strong bg-surface px-5 font-semibold text-ink-900 transition-colors duration-150 ease-standard hover:bg-surface-muted active:scale-[0.98] motion-reduce:active:scale-100 sm:flex-none";
+  "inline-flex min-h-control-md flex-1 items-center justify-center rounded-md border border-border-strong bg-surface px-5 font-semibold text-ink-900 transition-colors duration-150 ease-standard hover:bg-surface-muted active:scale-[0.98] motion-reduce:active:scale-100 sm:flex-none";
 
 /**
  * Banner de consentimiento (§19.2, 04 §4.2, v6.0): tarjeta flotante en vidrio técnico

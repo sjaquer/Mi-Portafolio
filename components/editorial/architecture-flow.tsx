@@ -19,12 +19,22 @@ export function ArchitectureFlow({ steps, label }: { steps: readonly FlowStep[];
             }`}
           >
             <p className="text-micro">
-              <span className={step.highlight ? "text-accent-600" : "text-ink-500"}>
+              <span
+                className={`font-semibold tabular-nums ${
+                  step.highlight ? "text-accent-600" : "text-ink-500"
+                }`}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span aria-hidden className="mx-2 text-ink-500">
+                ·
+              </span>
+              <span className={step.highlight ? "font-semibold text-accent-600" : "text-ink-500"}>
                 {step.role}
               </span>
             </p>
             <p className="font-display text-body font-bold text-ink-900">{step.title}</p>
-            <p className="hidden text-small text-ink-500 sm:block">{step.detail}</p>
+            <p className="text-small text-ink-500">{step.detail}</p>
           </li>
         ))}
       </ol>

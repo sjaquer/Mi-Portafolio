@@ -109,6 +109,7 @@ export default function Home() {
                 src="/img/retrato.webp"
                 alt=""
                 ratio="portrait"
+                eager
                 sizes="(min-width: 1024px) 192px, 80px"
                 className="w-[80px] shrink-0 lg:w-[192px]"
               />
@@ -132,7 +133,12 @@ export default function Home() {
       <ImpactStrip items={impactItems} />
 
       {/* 3. Índice compacto + 3 capítulos amplios de proyectos */}
-      <section id="proyectos" aria-label="Proyectos con resultado" className="scroll-mt-8">
+      <section
+        id="proyectos"
+        tabIndex={-1}
+        aria-label="Proyectos con resultado"
+        className="scroll-mt-8"
+      >
         <ProjectIndex items={projectIndexItems} />
 
         {featuredCases.map((c, idx) => {

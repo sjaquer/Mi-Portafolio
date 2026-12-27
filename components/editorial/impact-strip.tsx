@@ -19,6 +19,7 @@ export function ImpactStrip({ items }: { items: readonly EditorialImpactItem[] }
   return (
     <section
       id="impacto"
+      tabIndex={-1}
       aria-labelledby="impacto-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >

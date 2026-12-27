@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  images: { formats: ["image/avif", "image/webp"] },
   // Fecha del build para el pie ("Actualizado: …").
   env: { BUILD_DATE: new Date().toISOString().slice(0, 10) },
   async redirects() {

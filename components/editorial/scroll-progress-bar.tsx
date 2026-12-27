@@ -14,7 +14,9 @@ export function ScrollProgressBar() {
     const el = barRef.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.CSS?.supports?.("animation-timeline", "scroll()")) return;
+    if (window.CSS?.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)")) {
+      return;
+    }
 
     let rafId = 0;
     const update = () => {

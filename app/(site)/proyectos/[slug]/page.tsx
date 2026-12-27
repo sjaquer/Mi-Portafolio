@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { CaseTracker } from "@/components/analytics/case-tracker";
 import { CvButton } from "@/components/sections/cv-button";
@@ -128,11 +129,14 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
               alt={c.showcase.image.alt}
               ratio="video"
               priority
+              transitionName={`case-media-${c.slug}`}
               sizes="(min-width: 1360px) 1264px, 100vw"
               className="mt-7"
             />
           ) : (
-            <CaseCover c={c} labelled className="mt-7" />
+            <ViewTransition name={`case-media-${c.slug}`} share="morph" default="none">
+              <CaseCover c={c} labelled className="mt-7" />
+            </ViewTransition>
           )}
         </Container>
       </div>

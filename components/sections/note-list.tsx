@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useState, ViewTransition } from "react";
 import { PostCard } from "@/components/ui/post-card";
 import { pillarLabel, type Note, type Pillar } from "@/content/notas";
 
@@ -18,13 +18,13 @@ export function NoteList({ items }: { items: NoteItem[] }) {
   const shown = filter === "all" ? items : items.filter((i) => i.n.pillar === filter);
 
   const chip = (value: Pillar | "all", label: string, count: number) => (
-    <li key={value}>
+    <li key={value} className="shrink-0">
       <button
         type="button"
         aria-pressed={filter === value}
         data-cta={`notes_filter_${value}`}
-        onClick={() => setFilter(value)}
-        className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-4 text-small font-medium text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-ink-900 aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-bg"
+        onClick={() => startTransition(() => setFilter(value))}
+        className="inline-flex min-h-control-md items-center gap-2 rounded-md border border-border bg-surface px-4 text-small font-medium whitespace-nowrap text-ink-700 transition-colors duration-150 ease-standard hover:border-border-strong hover:text-ink-900 aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-bg"
       >
         {label}
         <span className="font-medium opacity-70">{count}</span>
@@ -35,7 +35,10 @@ export function NoteList({ items }: { items: NoteItem[] }) {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <ul aria-label="Filtrar notas por pilar" className="flex flex-wrap gap-2">
+        <ul
+          aria-label="Filtrar notas por pilar"
+          className="scroll-fade-x flex max-w-full [scrollbar-width:none] gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible"
+        >
           {chip("all", "Todas", items.length)}
           {pillars.map((p) =>
             chip(p, pillarLabel[p], items.filter((i) => i.n.pillar === p).length),
@@ -45,13 +48,18 @@ export function NoteList({ items }: { items: NoteItem[] }) {
           {shown.length} {shown.length === 1 ? "nota" : "notas"}
         </p>
       </div>
-      <ol className="flex flex-col">
-        {shown.map(({ n, minutes }, idx) => (
-          <li key={n.slug} className={`reveal py-6 ${idx > 0 ? "border-t border-border" : "pt-0"}`}>
-            <PostCard n={n} minutes={minutes} variant="row" />
-          </li>
-        ))}
-      </ol>
+      <ViewTransition>
+        <ol className="flex flex-col">
+          {shown.map(({ n, minutes }, idx) => (
+            <li
+              key={n.slug}
+              className={`reveal py-6 ${idx > 0 ? "border-t border-border" : "pt-0"}`}
+            >
+              <PostCard n={n} minutes={minutes} variant="row" transitionMedia />
+            </li>
+          ))}
+        </ol>
+      </ViewTransition>
     </>
   );
 }

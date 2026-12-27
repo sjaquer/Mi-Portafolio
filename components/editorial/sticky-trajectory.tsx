@@ -46,6 +46,7 @@ export function StickyTrajectory({ items }: { items: readonly Experience[] }) {
   return (
     <section
       id="trayectoria"
+      tabIndex={-1}
       aria-labelledby="trayectoria-title"
       className="scroll-mt-8 border-t border-border py-8 lg:py-9"
     >

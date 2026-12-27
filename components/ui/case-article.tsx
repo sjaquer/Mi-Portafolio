@@ -1,5 +1,6 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { CaseCover } from "@/components/ui/case-cover";
 import { DraftNotice } from "@/components/ui/draft-notice";
 import { MediaFrame } from "@/components/ui/media-frame";
@@ -46,6 +47,7 @@ export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) 
           alt=""
           ratio="video"
           priority={featured}
+          transitionName={`case-media-${c.slug}`}
           sizes={
             featured
               ? "(min-width: 768px) 50vw, 100vw"
@@ -54,11 +56,13 @@ export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) 
           className={`self-start ${layout.media}`}
         />
       ) : (
-        <CaseCover
-          c={c}
-          showMetric={false}
-          className={variant === "row" ? `hidden sm:block ${layout.media}` : layout.media}
-        />
+        <ViewTransition name={`case-media-${c.slug}`} share="morph" default="none">
+          <CaseCover
+            c={c}
+            showMetric={false}
+            className={variant === "row" ? `hidden sm:block ${layout.media}` : layout.media}
+          />
+        </ViewTransition>
       )}
       <div className={`flex flex-col gap-3 ${layout.body}`}>
         <DraftNotice item={c} />

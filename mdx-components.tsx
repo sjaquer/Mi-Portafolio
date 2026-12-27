@@ -18,6 +18,7 @@ const components: MDXComponents = {
   h2: ({ children, ...props }) => (
     <h2
       id={slugify(String(children))}
+      tabIndex={-1}
       className="mt-8 mb-4 scroll-mt-9 text-h2 first:mt-0"
       {...props}
     >
@@ -42,6 +43,7 @@ const components: MDXComponents = {
       <img
         {...props}
         loading="lazy"
+        decoding="async"
         className={`block h-auto w-full rounded-md border border-border bg-surface-muted ${className}`}
       />
       {title && <span className="mt-2 block px-1 text-small text-ink-500">{title}</span>}

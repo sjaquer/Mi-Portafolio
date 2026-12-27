@@ -38,7 +38,7 @@ export default function ProyectosPage() {
       )}
 
       {gallery.length > 0 && (
-        <Section aria-labelledby="galeria" className="border-t border-border">
+        <Section aria-labelledby="galeria" className="cv-auto border-t border-border">
           <SectionHeader
             id="galeria"
             title="Sitios y herramientas"
@@ -97,7 +97,7 @@ export default function ProyectosPage() {
         </Section>
       )}
 
-      <Section aria-labelledby="laboratorio" className="border-t border-border">
+      <Section aria-labelledby="laboratorio" className="cv-auto border-t border-border">
         <SectionHeader
           id="laboratorio"
           title="Laboratorio y repositorios adicionales"

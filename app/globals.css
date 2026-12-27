@@ -53,14 +53,38 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     ::before,
     ::after {
-      transition-duration: 0ms !important;
-      animation-duration: 0ms !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Contención de scroll en modales <dialog> sin tocar html/body. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Propiedades animables para desvanecidos laterales en tiras horizontales. */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
 /* Banner de consentimiento: en el HTML desde el inicio, oculto hasta que
@@ -153,7 +177,45 @@
   }
 }
 
-/* Header flotante al hacer scroll: realza levemente borde y elevación sin alterar dimensiones. */
+/* Header flotante consciente de estado: eleva borde y sombra solo cuando está pegado arriba. */
+.site-header-sticky {
+  container-type: scroll-state;
+  container-name: site-header;
+}
+.header-bar {
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    border-bottom-color 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-standard);
+}
+@supports (container-type: scroll-state) {
+  .header-bar {
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+  @container site-header scroll-state(stuck: top) {
+    .header-bar {
+      border-bottom-color: var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+}
+@supports (not (container-type: scroll-state)) and
+  ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .header-bar {
+    border-bottom-color: transparent;
+    box-shadow: none;
+    animation: header-stuck-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+  @keyframes header-stuck-reveal {
+    to {
+      border-bottom-color: var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+}
 
 /* Hoja móvil top-layer (<dialog>) con transición de entrada/salida discreta (v6.0). */
 .mobile-sheet {
@@ -276,19 +338,27 @@
    arriba hacia abajo. Se mantiene breve; respeta prefers-reduced-motion. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-in > * {
+    --stagger-step: 80ms;
     animation: hero-in 560ms var(--ease-standard) both;
   }
-  .hero-in > :nth-child(2) {
-    animation-delay: 80ms;
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .hero-in > * {
+      animation-delay: calc((sibling-index() - 1) * var(--stagger-step));
+    }
   }
-  .hero-in > :nth-child(3) {
-    animation-delay: 160ms;
-  }
-  .hero-in > :nth-child(4) {
-    animation-delay: 240ms;
-  }
-  .hero-in > :nth-child(5) {
-    animation-delay: 320ms;
+  @supports not (animation-delay: calc(sibling-index() * 1ms)) {
+    .hero-in > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    .hero-in > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    .hero-in > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+    .hero-in > :nth-child(5) {
+      animation-delay: 320ms;
+    }
   }
   /* Solo transform: el texto nunca pasa por opacidad < 1, para no retrasar el LCP
      ni atravesar estados de bajo contraste (mismo principio que `.reveal`). */
@@ -314,6 +384,11 @@
 /* Las anclas no quedan debajo del header flotante (WCAG 2.4.11). */
 html {
   scroll-padding-top: calc(var(--spacing-header) + var(--spacing-6));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Mejor reparto de líneas: sin palabras sueltas al final de un párrafo. */
@@ -414,7 +489,20 @@ li {
 }
 
 /* Índice: la sección visible se resalta sin JavaScript donde hay soporte
-   (scroll-target-group / :target-current). Sin soporte, el índice funciona igual. */
+   (scroll-target-group / :target-current). Respaldo .target-current para Firefox/Safari. */
+.toc-chip.target-current {
+  border-color: var(--color-action-600);
+  background: var(--color-action-600);
+  color: var(--color-on-accent);
+}
+.toc-chip.target-current span {
+  color: inherit;
+}
+.toc-link.target-current {
+  border-color: var(--color-accent-600);
+  color: var(--color-ink-900);
+  font-weight: 600;
+}
 @supports (scroll-target-group: auto) {
   .toc-group {
     scroll-target-group: auto;
@@ -475,7 +563,7 @@ li {
   transform: scaleX(0);
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     @keyframes grow-scroll-progress {
       from {
         transform: scaleX(0);
@@ -487,6 +575,14 @@ li {
     .scroll-progress-bar {
       animation: grow-scroll-progress auto linear;
       animation-timeline: scroll(root);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-mask-scroll {
+      animation: reveal-mask-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
     }
   }
 
@@ -595,11 +691,19 @@ li {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .flow-step {
+      --step: var(--i, 0);
+    }
+    @supports (animation-delay: calc(sibling-index() * 1ms)) {
+      .flow-step {
+        --step: calc(sibling-index() - 1);
+      }
+    }
     .flow-step::before {
       animation: flow-light linear both;
       animation-timeline: view();
-      animation-range: cover calc(12% + var(--i) * 6%) cover calc(24% + var(--i) * 6%);
+      animation-range: cover calc(12% + var(--step) * 6%) cover calc(24% + var(--step) * 6%);
     }
     @keyframes flow-light {
       from {
@@ -622,5 +726,66 @@ li {
         transform: none;
       }
     }
+  }
+}
+
+/* Desvanecidos laterales en tiras desplazables horizontalmente (solo CSS). */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .scroll-fade-x {
+    --fade-size: 2rem;
+    scroll-padding-inline: var(--fade-size);
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      reveal-fade-start linear both,
+      hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+  @keyframes reveal-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+  @keyframes hide-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+}
+
+/* Diferido de renderizado en secciones finales sin position: sticky. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* View Transitions (React 19.3): cabecera fija y morph limpio de imágenes. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-editorial);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

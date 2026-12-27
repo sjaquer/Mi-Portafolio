@@ -19,8 +19,9 @@ export function NotesEditorialList({ items }: { items: readonly EditorialNoteRow
   return (
     <section
       id="notas"
+      tabIndex={-1}
       aria-labelledby="notas-title"
-      className="scroll-mt-8 border-t border-border py-8 lg:py-9"
+      className="cv-auto scroll-mt-8 border-t border-border py-8 lg:py-9"
     >
       <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import type { Icon } from "@tabler/icons-react";
 import { Monogram } from "@/components/brand/wordmark";
 
@@ -8,7 +9,12 @@ interface Props {
   alt: string;
   ratio: "video" | "portrait" | "square";
   sizes: string;
+  /** En Next.js 16 activa `preload` (reemplaza al `priority` deprecado) sin `fetchPriority`. */
   priority?: boolean;
+  /** Carga inmediata sin `<link rel="preload">` (imágenes secundarias sobre el pliegue). */
+  eager?: boolean;
+  /** Nombre compartido para `<ViewTransition>` (morph entre listado y detalle). */
+  transitionName?: string;
   /** Ícono del placeholder; sin ícono se muestra el de marca. */
   icon?: Icon;
   /** Sin borde, radio ni fondo: para recortes especiales (hero con clip diagonal). */
@@ -29,12 +35,14 @@ export function MediaFrame({
   ratio,
   sizes,
   priority,
+  eager = false,
+  transitionName,
   icon: PlaceholderIcon,
   frameless = false,
   className = "",
 }: Props) {
   const frame = frameless ? "" : "rounded-lg border border-border bg-surface-muted";
-  return (
+  const node = (
     <div className={`relative overflow-hidden ${frame} ${ratios[ratio]} ${className}`}>
       {src ? (
         <Image
@@ -42,8 +50,9 @@ export function MediaFrame({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
-          fetchPriority={priority ? "high" : undefined}
+          preload={priority || undefined}
+          loading={!priority && eager ? "eager" : undefined}
+          decoding="async"
           className="media-zoom object-cover object-top"
         />
       ) : (
@@ -57,5 +66,12 @@ export function MediaFrame({
         </div>
       )}
     </div>
+  );
+
+  if (!transitionName) return node;
+  return (
+    <ViewTransition name={transitionName} share="morph" default="none">
+      {node}
+    </ViewTransition>
   );
 }

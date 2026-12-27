@@ -1,5 +1,6 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { PillarMotif } from "@/components/brand/pillar-motif";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { pillarLabel, type Note } from "@/content/notas";
@@ -14,15 +15,19 @@ export function PostCard({
   minutes,
   headingLevel = "h3",
   variant = "card",
+  transitionMedia = false,
 }: {
   n: Note;
   minutes: number;
   headingLevel?: "h2" | "h3";
   /** card: motivo arriba · row: motivo al lado (índice de /notas). */
   variant?: "card" | "row";
+  /** Activa `<ViewTransition>` en la portada (solo en listados sin duplicados en pantalla). */
+  transitionMedia?: boolean;
 }) {
   const Heading = headingLevel;
   const row = variant === "row";
+  const tName = transitionMedia ? `note-media-${n.slug}` : undefined;
   return (
     <article
       className={`group relative grid h-full gap-3 ${row ? "sm:grid-cols-12 sm:gap-6" : "grid-rows-[auto_auto_auto_1fr_auto]"}`}
@@ -35,6 +40,7 @@ export function PostCard({
           src={n.cover}
           alt=""
           ratio="video"
+          transitionName={tName}
           sizes={
             row
               ? "(min-width: 1024px) 360px, (min-width: 640px) 40vw, 100vw"
@@ -42,6 +48,10 @@ export function PostCard({
           }
           className={row ? "sm:col-span-5 lg:col-span-4" : "mb-2"}
         />
+      ) : tName ? (
+        <ViewTransition name={tName} share="morph" default="none">
+          <PillarMotif pillar={n.pillar} className={row ? "sm:col-span-5 lg:col-span-4" : "mb-2"} />
+        </ViewTransition>
       ) : (
         <PillarMotif pillar={n.pillar} className={row ? "sm:col-span-5 lg:col-span-4" : "mb-2"} />
       )}

@@ -39,6 +39,9 @@ export function RevealMask({ children, immediate, delayMs = 0, className = "" }:
     const inner = el?.firstElementChild as HTMLElement | null;
     if (immediate || !el || !inner) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: entry)")) {
+      return;
+    }
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     inner.dataset.reveal = "hidden";
     const io = shared();
@@ -49,7 +52,7 @@ export function RevealMask({ children, immediate, delayMs = 0, className = "" }:
   return (
     <div ref={ref} className={`reveal-mask ${className}`}>
       <div
-        className={`reveal-mask-inner ${immediate ? "reveal-mask-immediate" : ""}`}
+        className={`reveal-mask-inner ${immediate ? "reveal-mask-immediate" : "reveal-mask-scroll"}`}
         style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
       >
         {children}

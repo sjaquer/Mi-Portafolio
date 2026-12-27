@@ -1,5 +1,6 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { ArchitectureFlow } from "@/components/editorial/architecture-flow";
 import { RevealMask } from "@/components/editorial/reveal-mask";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export function ProjectChapter({
   return (
     <article
       id={anchorId}
+      tabIndex={-1}
       aria-labelledby={`${anchorId}-title`}
       className="scroll-mt-8 border-t border-border py-8 lg:py-10"
     >
@@ -98,16 +100,20 @@ export function ProjectChapter({
 
           <div className="contents lg:col-span-7 lg:flex lg:flex-col lg:gap-9 lg:pb-7">
             <figure className="order-2 flex flex-col gap-3 lg:order-none">
-              <div className="capture-in overflow-hidden rounded-sm border border-border bg-surface-muted">
-                <Image
-                  src={c.showcase.image.src}
-                  alt={c.showcase.image.alt}
-                  width={meta.figure.width}
-                  height={meta.figure.height}
-                  sizes="(min-width: 1024px) 740px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
+              <ViewTransition name={`case-media-${c.slug}`} share="morph" default="none">
+                <div className="capture-in overflow-hidden rounded-sm border border-border bg-surface-muted">
+                  <Image
+                    src={c.showcase.image.src}
+                    alt={c.showcase.image.alt}
+                    width={meta.figure.width}
+                    height={meta.figure.height}
+                    sizes="(min-width: 1024px) 740px, 100vw"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full"
+                  />
+                </div>
+              </ViewTransition>
               <figcaption className="text-micro text-ink-500">{meta.caption}</figcaption>
             </figure>
 

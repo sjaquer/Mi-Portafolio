@@ -39,20 +39,23 @@ export function HeroStack() {
         <p id="hero-stack-label" className="shrink-0 text-micro text-ink-500">
           Stack en uso
         </p>
-        <ul aria-labelledby="hero-stack-label" className="flex flex-wrap gap-x-5">
+        <ul
+          aria-labelledby="hero-stack-label"
+          className="scroll-fade-x flex snap-x [scrollbar-width:none] gap-x-5 overflow-x-auto sm:flex-wrap sm:overflow-visible"
+        >
           {profile.heroStack.map(({ name }) => {
             const Glyph = icons[name];
             const isActive = activeName === name;
 
             return (
-              <li key={name}>
+              <li key={name} className="shrink-0 snap-start">
                 <button
                   type="button"
                   aria-pressed={isActive}
                   onMouseEnter={() => setActiveName(name)}
                   onFocus={() => setActiveName(name)}
                   onClick={() => setActiveName(name)}
-                  className={`inline-flex min-h-control-md items-center gap-2 border-b-2 text-small font-medium transition-colors duration-150 ease-standard ${
+                  className={`inline-flex min-h-control-md items-center gap-2 border-b-2 text-small font-medium whitespace-nowrap transition-colors duration-150 ease-standard ${
                     isActive
                       ? "border-accent-600 text-accent-600"
                       : "border-transparent text-ink-700 hover:text-ink-900"

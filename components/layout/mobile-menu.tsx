@@ -8,7 +8,7 @@ import {
   IconMenu2,
   IconX,
 } from "@tabler/icons-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { NavLink } from "@/components/layout/nav-link";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,14 @@ const mobileLinks = [
  */
 export function MobileMenu({ hasCvPdf }: { hasCvPdf: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  const openMenu = () => {
+    const el = dialog.current;
+    if (!el || el.open) return;
+    el.showModal();
+    setOpen(true);
+  };
 
   const closeMenu = async () => {
     const el = dialog.current;
@@ -76,22 +84,43 @@ export function MobileMenu({ hasCvPdf }: { hasCvPdf: boolean }) {
         type="button"
         className={iconButton}
         aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="mobile-nav-dialog"
         aria-label="Abrir menú"
         data-cta="nav_menu_open"
-        onClick={() => dialog.current?.showModal()}
+        onClick={openMenu}
       >
         <IconMenu2 size={22} stroke={1.6} aria-hidden />
       </button>
 
       <dialog
+        id="mobile-nav-dialog"
         ref={dialog}
         aria-label="Menú"
+        {...({ closedby: "any" } as Record<string, string>)}
         className="mobile-sheet glass-surface mx-auto mt-3 mb-auto w-[calc(100%-1.5rem)] max-w-md rounded-lg p-0 text-ink-900"
+        onClose={() => setOpen(false)}
         onCancel={(e) => {
-          e.preventDefault();
-          void closeMenu();
+          if (e.cancelable) {
+            e.preventDefault();
+            void closeMenu();
+          }
         }}
-        onClick={(e) => e.target === e.currentTarget && void closeMenu()}
+        onClick={(e) => {
+          const el = e.currentTarget;
+          if (e.target !== el) return;
+          if ("closedBy" in HTMLDialogElement.prototype) {
+            void closeMenu();
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          const inside =
+            rect.top <= e.clientY &&
+            e.clientY <= rect.top + rect.height &&
+            rect.left <= e.clientX &&
+            e.clientX <= rect.left + rect.width;
+          if (!inside) void closeMenu();
+        }}
       >
         <div className="flex h-header items-center justify-between border-b border-border px-5">
           <ThemeToggle />

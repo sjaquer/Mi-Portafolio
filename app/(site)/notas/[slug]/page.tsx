@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { IconArrowLeft, IconBrandLinkedin, IconMessageCircle } from "@tabler/icons-react";
 import { PostTracker } from "@/components/analytics/post-tracker";
 import { Button } from "@/components/ui/button";
@@ -91,12 +92,15 @@ export default async function NotePage({ params }: PageProps<"/notas/[slug]">) {
                 src={n.cover}
                 alt={n.coverAlt ?? n.title}
                 ratio="video"
+                transitionName={`note-media-${n.slug}`}
                 sizes="(min-width: 1024px) 68ch, 100vw"
                 priority
                 className="mt-7"
               />
             ) : (
-              <PillarMotif pillar={n.pillar} className="mt-7" />
+              <ViewTransition name={`note-media-${n.slug}`} share="morph" default="none">
+                <PillarMotif pillar={n.pillar} className="mt-7" />
+              </ViewTransition>
             )}
           </header>
         </Container>
