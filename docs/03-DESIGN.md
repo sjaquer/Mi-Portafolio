@@ -320,7 +320,7 @@ Avatar: el retrato. README: rol, frase, tres proyectos con resultado y enlaces. 
 
 ### 14.1 Portada editorial (v11)
 Estas piezas son la dirección de arte: se pulen, **no se quitan** sin pedirlo.
-Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con las mismas piezas y distinta composición (captura a todo el ancho, celulares a tamaño real sobre una franja, columna fija), con la arquitectura siempre visible; en celular, las capturas de escritorio muestran una zona ampliada (`figure.crop`) · trayectoria con año monumental · notas en filas · cierre sobre tinta (`.on-ink`): contacto con formulario y contraportada con la firma «sjaquer».
+Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con las mismas piezas y distinta composición (captura a todo el ancho, celulares a tamaño real sobre una franja, columna fija), con la arquitectura siempre visible; en celular, las capturas de escritorio muestran una zona ampliada (`figure.crop`); en modo oscuro, las capturas de proyectos bajan a 88 % de brillo · trayectoria con año monumental · notas en filas · cierre sobre tinta (`.on-ink`): contacto con formulario y contraportada con la firma «sjaquer».
 
 ## 15. Color en código
 
