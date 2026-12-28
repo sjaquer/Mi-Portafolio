@@ -87,6 +87,6 @@ Hoy el área cuenta con un único punto público estable para encuestas NPS y ca
 
 ## Qué aprendí
 
-- La limpieza más barata ocurre en el segundo en que la persona escribe su DNI o código; limpiar bases semanas después cuesta diez veces más y siempre deja dudas.
-- Diseñar pensando en los topes reales de la plataforma (como las 12 funciones de Vercel Hobby) obliga a modelar contratos más limpios desde el inicio.
-- Un indicador para acreditación no convence por el color del gráfico, sino cuando puedes explicar representatividad contra el universo total y trazabilidad del dato.
+- **Validar al inicio ahorra la limpieza del final.** Comprobar el DNI antes de abrir el formulario evita respuestas repetidas o con códigos inventados, que después nadie puede corregir con certeza.
+- **El límite del plan gratuito ordenó el diseño.** Con un tope de 12 funciones no podía crear una por formulario, así que las agrupé en 6. Sumar un formulario nuevo ya no exige otra pieza de servidor.
+- **Un porcentaje necesita decir a cuántos representa.** Para acreditación, el tablero compara las respuestas con el total de egresados de cada facultad y muestra el margen de error.

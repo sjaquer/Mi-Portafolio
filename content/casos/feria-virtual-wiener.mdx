@@ -37,7 +37,7 @@ Al operar una feria real con miles de alumnos interesados y compararla con la ho
 
 - **Doble login y fricción al postular desde la feria:** cuando la feria vivía en un micrositio aparte, un alumno que encontraba una vacante interesante tenía que salir hacia otra herramienta para registrarse o armar su CV, perdiendo trazabilidad en el salto.
 - **Mantenimiento duplicado por cada nuevo evento institucional:** clonar un sitio independiente y sus hojas de cálculo para cada feria semestral, charla o semana de empleabilidad multiplicaba trabajo manual, configuraciones de dominio y validaciones de seguridad para TI.
-- **Integración como módulo reutilizable del Portal de Empleabilidad:** tras validar qué buscaban los alumnos y cómo operaban las empresas en la edición de octubre de 2026, decidimos que la feria pasara a vivir **dentro del Portal de Empleabilidad** (`ferialaboralonline.uwiener.edu.pe` enlaza ahora al módulo integrado). Así hereda el acceso institucional con Microsoft Entra ID, permite postular directo con el CV guardado (o enviar CV espontáneo), respeta un interruptor administrativo para activarse en futuras ediciones y concentra todas las métricas en el mismo tablero del área.
+- **Integración como módulo reutilizable del Portal de Empleabilidad:** tras probar la primera versión, y antes de la edición de octubre de 2026, decidimos que la feria pasara a vivir **dentro del Portal de Empleabilidad** (`ferialaboralonline.uwiener.edu.pe` enlaza ahora al módulo integrado). Así hereda el acceso institucional con Microsoft Entra ID, permite postular directo con el CV guardado (o enviar CV espontáneo), respeta un interruptor administrativo para activarse en futuras ediciones y concentra todas las métricas en el mismo tablero del área.
 
 ## Solución
 
@@ -64,10 +64,10 @@ Además de generar las fichas desde datos y normalizar registros, la estructura 
 
 ## Resultado
 
-La edición de octubre de 2026 recibió **más de 200 inscripciones** y **unas 60 postulaciones espontáneas**: CV enviados a una empresa sin esperar a que publique una oferta. La primera versión demostró en vivo que automatizar la normalización al guardar elimina por completo la limpieza manual de inscripciones y mejora la calidad de las bases de asistentes. A partir de ese aprendizaje, el diseño y los flujos pasaron a integrarse dentro del Portal de Empleabilidad universitario, quedando listos para encenderse y reutilizarse en próximos eventos con accesibilidad unificada y sin duplicar infraestructura.
+La edición de octubre de 2026 recibió **más de 200 inscripciones** y **unas 60 postulaciones espontáneas**: CV enviados a una empresa sin esperar a que publique una oferta. Esa edición ya se realizó dentro del Portal de Empleabilidad: con la misma cuenta, el estudiante se inscribía, postulaba y enviaba su CV. Para la siguiente feria, el equipo solo tiene que cambiar las fechas y encender el módulo.
 
 ## Qué aprendí
 
-- Una primera versión separada sirve muchísimo para validar rápido un evento con fecha límite, pero **el verdadero salto de producto llega al integrarla** dentro de la plataforma donde ya viven los usuarios y sus datos.
-- Poner el botón de calendario justo en el momento de la inscripción evita que la intención del asistente se enfríe días después.
-- Normalizar un dato al capturarlo ahorra horas enteras de depuración manual antes de emitir certificados o encuestas post-evento.
+- **El sitio aparte sirvió para probar, no para quedarse.** Me permitió mostrar pronto empresas, vacantes y agenda, pero obligaba al estudiante a entrar a otra herramienta para postular. Integrarlo a la bolsa resolvió eso y evitó mantener dos sistemas.
+- **Los rediseños salen más baratos con los datos separados.** Las páginas de la feria pasaron por al menos tres diseños antes del evento. Como las fichas de empresa se generan desde datos, cambié la presentación sin volver a cargar la información.
+- **Conviene corregir el dato cuando la persona lo escribe.** Ordenar códigos, nombres y celulares al guardar evitó revisar la lista a mano antes de mandar recordatorios.

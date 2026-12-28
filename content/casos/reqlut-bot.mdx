@@ -77,6 +77,6 @@ Desde que la bolsa salió a producción, el 13 de octubre de 2026, el bot public
 
 ## Qué aprendí
 
-- La parte valiosa de un bot con IA no es «el prompt», sino las **reglas de rechazo y trazabilidad** que impiden publicar enlaces rotos o cifras inventadas.
-- Separar la etapa de **extracción e inteligencia** de la de **publicación** permitió migrar de Reqlut hacia nuestra propia API sin reescribir el núcleo del sistema.
-- Mantener una bandeja simple para el equipo (extensión de Chrome hacia Google Sheets) integra el criterio humano de búsqueda sin obligarlos a usar herramientas técnicas.
+- **Lo más importante del bot es lo que se niega a publicar.** Si el aviso no trae sueldo, lo deja vacío y lo manda a revisión; si no tiene un enlace comprobado, no sale. Un dato inventado le haría perder tiempo a un estudiante.
+- **Separar la lectura de la publicación salvó el proyecto.** Cuando la universidad dejó Reqlut, cambié solo la última etapa para enviar a nuestra plataforma. El resto siguió igual.
+- **El equipo necesita una entrada sencilla.** Con una extensión de Chrome, cualquiera guarda una vacante que encontró navegando, sin saber cómo funciona el bot.

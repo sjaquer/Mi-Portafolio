@@ -160,11 +160,11 @@ const allCases: CaseStudy[] = [
     slug: "bolsa-de-trabajo-wiener",
     title: "Una plataforma de empleabilidad propia para reemplazar tres de terceros",
     subtitle:
-      "Bolsa laboral, creador de CV con lectura por IA, feria virtual, asesorías 1 a 1 y panel de métricas en una plataforma propia: identidad desacoplada, 5 roles, acceso con Microsoft Entra ID y endurecimiento completo para TI.",
+      "Bolsa laboral, creador de CV, feria virtual y asesorías 1 a 1 en una sola cuenta. La construí como único desarrollador, con una fecha que no se movía: la feria de octubre.",
     seo: {
       title: "Plataforma de empleabilidad universitaria",
       description:
-        "Bolsa laboral, CV con lectura por IA, feria virtual y asesorías en una plataforma propia: más de 600 estudiantes registrados en sus primeras 8 semanas.",
+        "Bolsa laboral, creador de CV, feria virtual y asesorías en una plataforma propia: más de 600 estudiantes registrados en sus primeras 8 semanas.",
     },
     problem:
       "La bolsa laboral, el creador de CV y los formularios de feria vivían en plataformas de terceros, cada una con su usuario, credenciales separadas y datos imposibles de cruzar.",
@@ -184,8 +184,8 @@ const allCases: CaseStudy[] = [
     showcase: {
       name: "Portal de empleabilidad todo en uno",
       summary:
-        "Bolsa laboral, CV con IA y feria virtual sobre identidad propia, cinco roles y endurecimiento de seguridad.",
-      teaser: "Identidad desacoplada, Safe Links, Ley 31814 y despliegue para TI.",
+        "Bolsa laboral, creador de CV y feria virtual en una sola cuenta, en producción antes de la feria de octubre.",
+      teaser: "Qué priorizar con una feria encima y qué pasó cuando cayó la validación de DNI.",
       image: {
         src: "/img/proyectos/bolsa-de-trabajo-wiener/01-bolsa-laboral.webp",
         alt: "Bolsa laboral en escritorio con 207 ofertas, pestañas Prácticas y Empleo, lista de ofertas a la izquierda y el detalle de una práctica a la derecha",

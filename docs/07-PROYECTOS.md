@@ -91,7 +91,7 @@
   - Métricas del área (7 secciones, umbral de 5 por desglose), acciones en grupo, ficha única de oferta, correos automáticos editables con tope diario, boletines con consentimiento separado y baja en un clic, Google for Jobs (`JobPosting`).
   - Puntaje de compatibilidad con IA (Jev) construido y **apagado** por Ley 31814 (riesgo alto).
   - Pruebas: +650 unitarias, +200 contra BD, +100 HTTP sobre el build y E2E con Playwright.
-  - **Capturas:** solo páginas públicas en `public/img/proyectos/bolsa-de-trabajo-wiener/` (logos y nombres de empresas difuminados). Panel de administración pendiente: la extensión de Chrome no tenía permiso para el dominio.
+  - **Capturas:** solo páginas públicas en `public/img/proyectos/bolsa-de-trabajo-wiener/` (logos y nombres de empresas difuminados). Panel de administración: nombres y correos reemplazados en pantalla antes de capturar (28 dic 2026).
 - **Stack:** Next.js 16 (App Router), Supabase / PostgreSQL, Docker, Playwright, Tailwind CSS.
 - **Resultado:** En producción desde octubre de 2026 en `https://empleabilidad.uwiener.edu.pe/` (con acceso directo a feria en `https://ferialaboralonline.uwiener.edu.pe/`), independiente de la landing informativa del área en el Portal del Estudiante (`https://portaldelestudiante.uwiener.edu.pe/servicio/empleabilidad/`).
 

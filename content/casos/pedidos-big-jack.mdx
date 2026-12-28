@@ -124,6 +124,6 @@ Hoy la carta sigue en producción en [bigjack.vercel.app](https://bigjack.vercel
 
 ## Qué aprendí
 
-- La mayor ganancia de velocidad no salió de optimizar código, sino de **quitar preguntas innecesarias** haciendo visibles las reglas del local en el momento exacto en que el cliente elige.
-- Un webhook hacia cocina no es un endpoint común: exige pensar en doble clic con mala señal, bots, cambios de precio en vuelo y huso horario nocturno.
-- Dejar las integraciones externas detrás de un interruptor te da aire operativo para evolucionar sistemas sin cortar el canal de ventas.
+- **Buena parte de la demora estaba en las preguntas.** Simple o doble, cómo paga, a qué dirección: al pedir esos datos en la carta, el encargado dejó de perseguirlos por chat en plena hora punta.
+- **Un pedido de verdad llega con mala señal, dos veces y después de medianoche.** Los duplicados, el horario de Lima y los cambios de precio me obligaron a poner las reglas en el servidor y no solo en la pantalla.
+- **Conviene poder apagar una integración sin cerrar la venta.** Cuando se replanteó la API del ERP, la carta siguió funcionando y pasó a enviar el pedido listo por WhatsApp.

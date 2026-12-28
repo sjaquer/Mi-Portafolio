@@ -34,7 +34,7 @@ Concreta y en primera persona. Cada cifra con qué cambió, cuánto, frente a qu
   4. *Solución técnica:* arquitectura modular explicada con diagrama limpio, nunca código crudo sin explicar.
   5. *Resultado e impacto:* métrica con periodo y base comparativa (o conclusión cualitativa honesta).
 - Incluye siempre un antes/después del flujo de usuario (reducción de pantallas, clics o minutos).
-- Termina con 1–3 aprendizajes honestos sobre qué funcionó y qué se optimizaría en la siguiente versión.
+- Termina con 3 o 4 aprendizajes que salgan de un episodio real del proyecto (plazo, error, cambio de rumbo, trabajo con el equipo). Si la frase serviría para cualquier proyecto, no va.
 
 ---
 
