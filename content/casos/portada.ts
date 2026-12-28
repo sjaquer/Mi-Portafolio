@@ -7,6 +7,8 @@ export interface FlowStep {
 }
 
 export interface ChapterContent {
+  /** Composición del capítulo en la portada (03-DESIGN.md §14.1). */
+  layout: "wide" | "phones" | "split";
   /** Etiqueta corta en la tira de impacto. */
   org: string;
   /** Contraste en una línea, para la tira de impacto. */
@@ -24,6 +26,7 @@ export interface ChapterContent {
 
 export const portada: Record<string, ChapterContent> = {
   "bolsa-de-trabajo-wiener": {
+    layout: "wide",
     org: "U. Norbert Wiener · Empleabilidad",
     comparison: "3 plataformas externas → 1 propia",
     change: "De 3 plataformas a 1",
@@ -58,6 +61,7 @@ export const portada: Record<string, ChapterContent> = {
     ],
   },
   "pedidos-big-jack": {
+    layout: "phones",
     org: "Big Jack Burgers · Pedidos",
     comparison: "Pedido copiado del chat → orden directa",
     change: "Del chat a cocina, sin digitar",
@@ -91,6 +95,7 @@ export const portada: Record<string, ChapterContent> = {
     ],
   },
   "difusion-correo-wiener": {
+    layout: "split",
     org: "U. Norbert Wiener · Difusión",
     comparison: "Tandas manuales en Outlook → envío por lotes",
     change: "De tandas a mano a lotes (piloto)",

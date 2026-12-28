@@ -320,7 +320,7 @@ Avatar: el retrato. README: rol, frase, tres proyectos con resultado y enlaces. 
 
 ### 14.1 Portada editorial (v11)
 Estas piezas son la dirección de arte: se pulen, **no se quitan** sin pedirlo.
-Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con columna fija, captura completa y arquitectura siempre visible · trayectoria con año monumental · notas en filas · cierre sobre tinta (`.on-ink`): contacto con formulario y contraportada con la firma «sjaquer».
+Hero con fractura de escala, retrato con enlace a Sobre mí y «Stack en uso» · tira de impacto con fuente · índice de proyectos · tres capítulos con las mismas piezas y distinta composición (captura a todo el ancho, celulares a tamaño real sobre una franja, columna fija), con la arquitectura siempre visible · trayectoria con año monumental · notas en filas · cierre sobre tinta (`.on-ink`): contacto con formulario y contraportada con la firma «sjaquer».
 
 ## 15. Color en código
 
@@ -385,7 +385,7 @@ Un solo componente (`ContactForm`) en la portada y en `/contacto`. Se dice «Cor
 ## 25. Historial
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 12.2 | 27 dic 2026 | Cierre sobre tinta, «Ruta» del logo en los planos de arquitectura y un solo formulario de contacto. |
+| 12.2 | 27 dic 2026 | Cierre sobre tinta, «Ruta» del logo en los planos de arquitectura, un solo formulario de contacto y una composición por capítulo de proyecto. |
 | 12.1 | 27 dic 2026 | Retrato en el hero, capturas en el listado de proyectos, un solo ancho de página, botón AA en oscuro, menos etiquetas y aviso de medición compacto. |
 | 12.0 | 27 dic 2026 | Logo «Ruta»: una S construida en SVG reemplaza al ícono «Convergencia», que queda como motivo gráfico. |
 | 11.0 | 10 dic 2026 | Portada editorial: capítulos de proyecto, año sticky, índice y contraportada. Sin monoespaciada ni píldoras; vidrio corregido en Chrome. |
