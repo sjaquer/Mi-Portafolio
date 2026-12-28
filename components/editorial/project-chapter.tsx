@@ -1,6 +1,6 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import Image from "next/image";
-import { ViewTransition } from "react";
+import { type CSSProperties, ViewTransition } from "react";
 import { ArchitectureFlow } from "@/components/editorial/architecture-flow";
 import { RevealMask } from "@/components/editorial/reveal-mask";
 import { Button } from "@/components/ui/button";
@@ -97,18 +97,31 @@ export function ProjectChapter({
     </div>
   );
 
+  // En celular se amplía una zona de la misma captura para que se lea.
+  const { width, height, crop } = meta.figure;
+  const cropStyle = crop && {
+    "--crop-width": `${(width / crop.width) * 100}%`,
+    "--crop-shift": `${(-crop.x / width) * 100}% ${(-crop.y / height) * 100}%`,
+  };
+  const cropSizes = crop ? `(max-width: 639px) ${Math.round((width / crop.width) * 100)}vw, ` : "";
+
   const capture = (sizes: string, frameClass: string, imageClass: string) => (
     <ViewTransition name={`case-media-${c.slug}`} share="morph" default="none">
-      <div className={`capture-in ${frameClass}`}>
+      <div className={`capture-in ${frameClass} ${crop ? "max-sm:aspect-[4/5]" : ""}`}>
         <Image
           src={c.showcase.image.src}
           alt={c.showcase.image.alt}
-          width={meta.figure.width}
-          height={meta.figure.height}
-          sizes={sizes}
+          width={width}
+          height={height}
+          sizes={`${cropSizes}${sizes}`}
           loading="lazy"
           decoding="async"
-          className={`h-auto ${imageClass}`}
+          style={cropStyle as CSSProperties | undefined}
+          className={`h-auto ${imageClass} ${
+            crop
+              ? "max-sm:w-(--crop-width) max-sm:max-w-none max-sm:[translate:var(--crop-shift)]"
+              : ""
+          }`}
         />
       </div>
     </ViewTransition>

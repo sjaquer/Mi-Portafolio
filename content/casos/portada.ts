@@ -19,7 +19,12 @@ export interface ChapterContent {
   after: string;
   caption: string;
   /** Tamaño real de la captura, para mostrarla sin recortes. */
-  figure: { width: number; height: number };
+  figure: {
+    width: number;
+    height: number;
+    /** Zona 4:5 que se ve en celular, en píxeles de la captura. Sin ella, se ve completa. */
+    crop?: { x: number; y: number; width: number };
+  };
   flowLabel: string;
   steps: readonly FlowStep[];
 }
@@ -34,7 +39,7 @@ export const portada: Record<string, ChapterContent> = {
     after: "1 plataforma institucional propia",
     caption:
       "Bolsa laboral con ofertas activas, pestañas de prácticas y empleo, y filtros por carrera.",
-    figure: { width: 1600, height: 1000 },
+    figure: { width: 1600, height: 1000, crop: { x: 128, y: 80, width: 500 } },
     flowLabel: "Arquitectura y flujo en producción",
     steps: [
       {
@@ -103,7 +108,7 @@ export const portada: Record<string, ChapterContent> = {
     after: "Lotes automáticos con bajas aplicadas (piloto)",
     caption:
       "Directorio de estudiantes: los filtros visibles definen la audiencia de cada campaña. Datos simulados.",
-    figure: { width: 1084, height: 718 },
+    figure: { width: 1084, height: 718, crop: { x: 268, y: 96, width: 410 } },
     flowLabel: "Arquitectura y flujo en piloto (salida 2027)",
     steps: [
       {
