@@ -50,7 +50,7 @@ Mantuve la lectura **100 % en el navegador del operador** para que ningún compr
 
 El paso final sigue siendo deliberadamente humano: el OCR rellena los campos propuestos en milisegundos, pero **el operador mira la imagen lado a lado y confirma antes de aplicar el abono** contra el cronograma, el interés atrasado o el mes de alquiler. El software quita la transcripción mecánica, no la responsabilidad.
 
-## Qué podía salir mal después
+## Cuando cambia el voucher
 
 Poner un lector OCR en producción diaria trae tres conflictos previsibles que conviene prever desde el diseño:
 
@@ -64,6 +64,6 @@ Los pagos dejaron de tipearse número por número: se prellenan en local, se ver
 
 ## Qué aprendí
 
-- Con datos financieros o personales, **dónde corre** el modelo importa tanto como su tasa de acierto: el navegador fue suficiente para evitar exponer capturas a terceros.
-- Limpiar y recortar la imagen antes del OCR aporta mucha más precisión que cambiar de librería.
-- Automatizar la captura sin quitar la confirmación final entrega velocidad sin sacrificar control contable.
+- **Tesseract no era el problema: era la captura completa.** Mientras leía logos, fondos y el «¡Yapeaste!», fallaba en los decimales. Recortar la franja del monto ayudó más que buscar otra librería.
+- **La API en la nube era más fácil, y la descarté igual.** Un voucher muestra nombres y movimientos de dinero de otra persona; leerlo en el navegador evita mandarlo a un tercero.
+- **El operador sigue teniendo la última palabra.** Yape puede cambiar su diseño mañana, y un dígito mal leído termina en una discusión con el cliente.

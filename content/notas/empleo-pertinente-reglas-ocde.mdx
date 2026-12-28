@@ -50,7 +50,7 @@ Construí el motor en **Python + pandas** separando diccionario de exclusiones e
   ingeniosa pero irreproducible.
 </Callout>
 
-## Qué podía salir mal después
+## Dónde se equivoca un clasificador así
 
 Aplicar un motor determinista a encuestas abiertas reales destapa conflictos interesantes apenas aparecen nuevas cohortes:
 
@@ -64,6 +64,6 @@ El equipo dejó de calificar manualmente encuesta por encuesta y hoy cuenta con 
 
 ## Qué aprendí
 
-- En proyectos de datos y negocio, **el 80 % del valor ocurre antes de abrir el editor**, logrando que el equipo acuerde y escriba explícitamente qué significa cada categoría.
-- Exponer *por qué* se tomó cada decisión fila por fila transforma desconfianza humana en colaboración para mejorar las reglas.
-- Externalizar diccionarios fuera del código desde el primer día ahorra mantenimiento futuro cuando cambian los catálogos.
+- **Primero hubo que ponerse de acuerdo.** Dos personas podían calificar distinto el mismo puesto. Escribir el orden de decisión con el área resolvió más que cualquier línea de Python.
+- **Mostrar el motivo cambió la conversación.** Con la regla al lado de cada fila, se discute el criterio y no quién la leyó mal.
+- **Dejé las palabras clave dentro del código, y fue un error.** Cada ajuste de una facultad pasaba por mí. Hoy empezaría con esas tablas en un archivo que el área pueda editar.

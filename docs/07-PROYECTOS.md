@@ -26,7 +26,7 @@
 
 | # | Slug / Proyecto | Título orientado al resultado / problema | Ámbito | Métrica o impacto comprobable | Stack principal |
 |---|---|---|---|---|---|
-| 1 | `bolsa-de-trabajo-wiener` | **Una plataforma de empleabilidad propia para reemplazar tres de terceros** | Universidad Norbert Wiener | 3 plataformas reemplazadas por 1 · 5 roles · Entra ID · CV con IA y regla del 70 % · asesorías 1 a 1 · métricas del área · +650 pruebas unitarias, +200 de BD, +100 HTTP, E2E Playwright | Next.js 16, PostgreSQL propio, Supabase Auth (reemplazable), Docker, Resend, Vercel AI Gateway, Playwright |
+| 1 | `bolsa-de-trabajo-wiener` | **Una plataforma de empleabilidad propia para reemplazar tres de terceros** | Universidad Norbert Wiener | 3 plataformas reemplazadas por 1 · 5 roles · Entra ID · creador de CV y regla del 70 % · asesorías 1 a 1 · métricas del área · +650 pruebas unitarias, +200 de BD, +100 HTTP, E2E Playwright | Next.js 16, PostgreSQL propio, Supabase Auth (reemplazable), Docker, Resend, Playwright |
 | 2 | `difusion-correo-wiener` | **Campañas de 8 000 correos de horas a tan solo 5–10 minutos, con baja automática** | Universidad Norbert Wiener | De 1–2 h a 5–10 min por campaña (estimado; el FAQ de profile.ts dice "más de 4 h": unificar) · 1 200+ correos depurados · campaña real de nov. 2026: 3 250 envíos, 8 lotes, 0 errores · Ley 29733 | React 18, Vite, Express, PostgreSQL 16 + Drizzle, Microsoft 365 SMTP (Nodemailer), Azure Synapse DWH |
 | 3 | `pedidos-big-jack` | **Pedidos 35 % más rápidos en una hamburguesería** | Big Jack Burgers | −35 % tiempo de ciclo por pedido (4 sem. antes vs. después) · Margen +15 % (sin publicar: falta base) | Carta: Next.js 16, React 19, Tailwind 4, Turnstile, Vitest · ERP: Next.js 15, Firebase, Genkit · Bot: Ollama + Gemini |
 | 4 | `inventario-loginv` | **El inventario de una iglesia, contado desde el celular y con rastro de cada cambio** | Proyecto Freelance / Iglesia Alianza CNC | Conteos por ubicación sin papel · préstamos y mantenimiento con pendientes · auditoría inmutable (sin cifra de ahorro medida) | Next.js 16, React 19, Firebase Auth + Firestore, PWA, ExcelJS, html5-qrcode, JsBarcode |
@@ -83,13 +83,13 @@
 - **Solución de producto:** Plataforma web y **CMS propio unificado** de punta a punta que controla tanto la bolsa de trabajo como la feria virtual y el creador de CV:
   - 5 roles de acceso granular (Estudiante, Egresado, Empresa, Administrador, Jefatura) e interruptores de módulos desde el CMS.
   - Autenticación institucional vía Microsoft Entra ID (Single Sign-On).
-  - Creador de CV con importación inteligente de PDF mediante IA (extracción estructurada de experiencia, educación y habilidades sin almacenar el archivo temporal).
+  - Creador de CV; para traer uno existente, la persona usa unas instrucciones en su propio chat de IA y revisa el resultado. La plataforma no envía datos a ningún modelo (IA externa retirada en dic 2026).
   - Módulo de feria laboral con postulación directa y métricas de empleabilidad en tiempo real, accesible también mediante su subdominio directo `https://ferialaboralonline.uwiener.edu.pe/` para una difusión más concreta en campañas (siendo el mismo sistema y CMS que `https://empleabilidad.uwiener.edu.pe/`).
   - Onboarding obligatorio (datos + DNI/CE guardado como HMAC + CV ≥ 70 %) y regla del 70 % validada en el servidor para postular.
   - Portal de empresas con revisión de reglas en vivo, carreras sugeridas por palabras clave, comparación de hasta 3 candidatos, notas privadas, entrevistas y cierre automático al cubrir vacantes.
   - Asesorías 1 a 1 con disponibilidad desde Outlook `.ics`, apartado de 5 min, Teams y recordatorio a 24 h.
   - Métricas del área (7 secciones, umbral de 5 por desglose), acciones en grupo, ficha única de oferta, correos automáticos editables con tope diario, boletines con consentimiento separado y baja en un clic, Google for Jobs (`JobPosting`).
-  - Puntaje de compatibilidad con IA (Jev) construido y **apagado** por Ley 31814 (riesgo alto).
+  - Puntaje de compatibilidad con IA (Jev) construido, nunca encendido y **retirado** en dic 2026 por Ley 31814 (riesgo alto).
   - Pruebas: +650 unitarias, +200 contra BD, +100 HTTP sobre el build y E2E con Playwright.
   - **Capturas:** solo páginas públicas en `public/img/proyectos/bolsa-de-trabajo-wiener/` (logos y nombres de empresas difuminados). Panel de administración: nombres y correos reemplazados en pantalla antes de capturar (28 dic 2026).
 - **Stack:** Next.js 16 (App Router), Supabase / PostgreSQL, Docker, Playwright, Tailwind CSS.

@@ -23,7 +23,7 @@ La primera versión nueva funcionó técnicamente (bajó el JS inicial en **59 %
   flotante de navegación, menús y controles puntuales.
 </Callout>
 
-## Qué podía salir mal después
+## Lo que se rompió al pulirlo
 
 Al pulir las iteraciones finales y someter el sitio a pruebas automatizadas en navegador real (`Playwright` en desktop `1440 px` y móvil `390 px`), saltaron varios conflictos que un vistazo rápido en local oculta:
 
@@ -52,6 +52,6 @@ Hoy el sitio entrega cada ruta prerenderizada en HTML completo, logra 100 en acc
 
 ## Qué aprendí
 
-- Auditar la verdad y estructura del contenido antes de elegir paletas ahorra rehacer pantallas enteras.
-- En diseño web, lo que **decides quitar** (píldoras, animaciones gratuitas, textos redundantes) hace mucho más profesional un sitio que cualquier adorno nuevo.
-- Probar tu propio trabajo en un celular real, con Playwright y sobre eventos reales de producción es donde aparecen los errores que realmente importan.
+- **La escena 3D llamaba la atención y no explicaba nada.** Pesaba, retrasaba la lectura y no decía qué construyo. Quitarla fue lo que más alivió la página.
+- **Mi CV y mi web se contradecían.** No lo noté hasta leerlos lado a lado; por eso ahora salen del mismo archivo.
+- **La segunda versión cumplía todo y aun así parecía plantilla.** Los puntajes de Lighthouse no miden si un sitio se parece a su dueño.

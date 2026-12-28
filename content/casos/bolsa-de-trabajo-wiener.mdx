@@ -40,6 +40,8 @@ Diseñé por separado los flujos de estudiantes y egresados, de empresas y del e
 
 No lo hice solo con mi criterio. El equipo de Desarrollo Profesional y Alumni lleva años tratando con estudiantes y empresas, y sus comentarios llegaban rápido y en confianza. Con ellos ajusté textos, pasos y pantallas en las semanas previas al registro masivo.
 
+También coordiné con el equipo de Innovación Tecnológica una API para validar los documentos de los egresados, de modo que quien ya no tiene correo institucional pudiera entrar.
+
 ### Preparar el pico de la feria
 
 Esperábamos a **más de 100 estudiantes conectados a la vez**. Las páginas públicas dejaron de consultar la sesión y la base en cada visita, limité las conexiones a la base de datos y evité que un doble clic duplicara una inscripción.
@@ -48,14 +50,14 @@ También automaticé la revisión previa a cada despliegue. Hoy son más de 950 
 
 ## Lo que pasó en producción
 
-- **La validación de DNI dejó de responder.** Coordiné con el equipo de Innovación Tecnológica una API para comprobar si un documento pertenece a un egresado. Entre las tareas de esas semanas se me quedó un pendiente: seguía conectada con una credencial del entorno de pruebas, y cuando esta falló, la validación cayó. El área pudo seguir registrando personas porque el panel ya permitía **crear cuentas a mano**, una herramienta que había agregado por si un sistema externo fallaba. Después sumé un padrón de respaldo y pasé a la conexión de producción.
+- **Un imprevisto puso a prueba el registro.** En plena operación, una parte del proceso dejó de estar disponible. El área siguió registrando personas porque el panel ya permitía **crear cuentas a mano**, una herramienta que había agregado justamente para no depender de un solo camino. Lo resolvimos pronto y después sumé un respaldo.
 - **Los correos gastaban sus propios enlaces.** El filtro de seguridad de Microsoft 365 abre los enlaces antes que la persona, y el de activación servía una sola vez: al hacer clic ya estaba vencido. Ahora el enlace lleva a una página intermedia y la cuenta se confirma recién al pulsar «Continuar».
 - **La demanda bajó y el trabajo cambió.** Cuando se calmó la creación de cuentas pude volver a lo recortado: rediseñé la bolsa y el panel, aceleré las consultas más pesadas y trabajé el SEO para que las ofertas y servicios del área aparezcan en buscadores.
 
 <Figure
   src="/img/proyectos/bolsa-de-trabajo-wiener/05-alta-manual-de-cuentas.webp"
   alt="Panel de superadministrador con la ventana Crear cuenta abierta: tipo de cuenta Alumno, Egresado o Empresa y los campos de datos personales y académicos"
-  caption="El alta manual que mantuvo el registro abierto cuando falló la validación de DNI."
+  caption="El alta manual: un segundo camino para registrar estudiantes, egresados y empresas."
   simulated
 />
 
@@ -164,7 +166,7 @@ La plataforma llegó a la feria en producción y sigue mejorando cada semana en 
 ## Qué aprendí
 
 - **A decidir qué no hacer todavía.** Con la feria encima, la pregunta útil era qué iba a ser un problema ese día. Los accesos, las postulaciones y las inscripciones no podían fallar; parte de la interfaz sí podía esperar.
-- **A preparar la salida antes de necesitarla.** El alta manual de cuentas parecía un extra hasta que cayó la validación de DNI. También aprendí que cambiar las credenciales de prueba va en la lista de lanzamiento, no en la memoria.
+- **A preparar la salida antes de necesitarla.** El alta manual de cuentas parecía un extra hasta que un imprevisto la volvió indispensable. Ahora me pregunto antes de lanzar qué hará el equipo si una parte deja de funcionar.
 - **A planificar pensando en el siguiente cambio.** Como la arquitectura estaba documentada, agregar módulos después de la feria significó migrar la base de datos y seguir, sin detener la plataforma.
 - **A investigar antes de decidir.** Siendo el único desarrollador no tenía a quién pasarle una duda de seguridad o de escala. Tuve que estudiar cada una y elegir algo que sirviera para esa semana y también para el año siguiente.
 

@@ -48,7 +48,7 @@ Tras prototipar la lógica inicial con `openpyxl` en Python, dejé la automatiza
   nueva.
 </Callout>
 
-## Qué podía salir mal después
+## Lo que falla al segundo o tercer mes
 
 Automatizar un Excel corporativo vivo suele fallar en el segundo o tercer mes por factores humanos y de plataforma que conviene anticipar desde el día uno:
 
@@ -62,6 +62,6 @@ El libro maestro despierta actualizado cada día sin copiar ni pegar rangos entr
 
 ## Qué aprendí
 
-- La mejor automatización para un equipo de negocio no es necesariamente cambiar de plataforma: muchas veces es blindar los puntos frágiles del flujo que ya utilizan.
-- Un sistema confiable avisa rápido cuando falta una columna o cambió un título en vez de seguir rellenando datos equivocados en silencio.
-- Documentar una línea base de tiempo antes de automatizar (cosa que omití aquí) es indispensable si después quieres cuantificar exactamente cuántas horas se recuperaron.
+- **El equipo no necesitaba otra web.** Necesitaba que insertar «Fecha de firma» no arruinara el tablero. Quedarme en Excel evitó que apareciera un archivo paralelo.
+- **Prefiero un campo vacío a un dato cruzado.** Cuando falta una columna, el script la deja en blanco y lo anota en `registro_importacion`; antes el error se descubría días después.
+- **Me faltó medir el antes.** No cronometré cuánto tomaba copiar y pegar, así que hoy no puedo decir cuántas horas se recuperaron.

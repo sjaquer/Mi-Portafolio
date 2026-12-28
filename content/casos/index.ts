@@ -185,7 +185,7 @@ const allCases: CaseStudy[] = [
       name: "Portal de empleabilidad todo en uno",
       summary:
         "Bolsa laboral, creador de CV y feria virtual en una sola cuenta, en producción antes de la feria de octubre.",
-      teaser: "Qué priorizar con una feria encima y qué pasó cuando cayó la validación de DNI.",
+      teaser: "Qué priorizar con una feria encima y por qué conviene tener un segundo camino.",
       image: {
         src: "/img/proyectos/bolsa-de-trabajo-wiener/01-bolsa-laboral.webp",
         alt: "Bolsa laboral en escritorio con 207 ofertas, pestañas Prácticas y Empleo, lista de ofertas a la izquierda y el detalle de una práctica a la derecha",

@@ -26,7 +26,7 @@ Ningún componente suelto llama directamente a `gtag` ni inventa cadenas de text
 
 Al cargar la primera página, antes de pintar la interfaz, el estado arranca en `denied`. Mientras el visitante no acepte explícitamente en el banner inferior, no se escriben cookies `_ga` en su navegador (comprobado en producción real con herramientas de desarrollador).
 
-## Qué podía salir mal después (y el bug real en GTM)
+## El error que solo vi en producción
 
 Diseñar la lista de eventos en un documento es sencillo; los verdaderos problemas aparecen cuando conectas Google Tag Manager con páginas reales y optimizas rendimiento:
 
@@ -40,6 +40,6 @@ El portafolio opera hoy con nueve eventos consistentes, sin errores de nombres d
 
 ## Qué aprendí
 
-- Nombrar bien un plan de eventos es diseño de producto: obliga a decidir qué preguntas de negocio quieres responder antes de poner etiquetas.
-- Tipar el tracking y centralizarlo por atributos HTML evita el error clásico de métricas huérfanas con nombres ligeramente distintos por sección.
-- Verificar en vivo los payloads reales en red después de desplegar encuentra fugas de estado (como la persistencia en `dataLayer` de GTM) que ningún código limpio te avisa en local.
+- **Nueve eventos bastaron porque cada uno responde una pregunta.** Si no sabía qué iba a decidir con un dato, no lo medía.
+- **La vista previa de GTM no me mostró el error.** Vi `theme=light` pegado a las descargas del CV recién al revisar los envíos reales del sitio publicado.
+- **Medir también pesa.** Cargar GTM desde el inicio le cuesta puntos de rendimiento al móvil. Lo acepté a sabiendas para no perder el comienzo de cada visita.

@@ -50,7 +50,7 @@ Si la respuesta es «casi nada, se actualiza en la siguiente recarga y priorizam
   todo.
 </Callout>
 
-## Qué podía salir mal después (y la factura real que pagué en producción)
+## La factura que pagué después
 
 La decisión más fácil del mes uno suele convertirse en la fricción técnica del mes seis. Dos golpes concretos me enseñaron los costos ocultos de NoSQL cuando cambian las preguntas del negocio:
 
@@ -66,6 +66,6 @@ La decisión más fácil del mes uno suele convertirse en la fricción técnica 
 
 ## Qué aprendí
 
-- Elegir base de datos no es debatir sintaxis: es decidir **en qué capa viven las reglas que no se pueden romper**.
-- La velocidad inicial de Firestore se paga en lecturas y duplicación si el proyecto evoluciona hacia reportes e historial cruzado.
-- En sistemas comerciales con listas vivas de clientes y métricas (como LogiFlow o PrestaFacilito), hoy opto directamente por PostgreSQL desde el minuto uno.
+- **LogiFlow me cambió el criterio.** Cada recarga volvía a leer toda la lista de leads, y terminé construyendo una caché para algo que una consulta paginada resolvía.
+- **Para la cocina volvería a elegir Firestore.** Ver la comanda al instante, sin montar mi propia sincronización, era justo lo que Big Jack necesitaba.
+- **En la universidad no había duda.** Las bajas legales, los cinco roles y los CV congelados tienen que cumplirse en la base, no en la pantalla.

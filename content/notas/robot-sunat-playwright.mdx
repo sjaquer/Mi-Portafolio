@@ -51,7 +51,7 @@ Para no depender de un único selector frágil, cada interacción busca el eleme
   10 % legal bajo confirmación humana vale muchísimo más que presumir un «100 % automático» frágil.
 </Callout>
 
-## Qué podía salir mal después
+## El riesgo de repetir una boleta
 
 Correr automatizaciones sobre un portal tributario real trae riesgos críticos que saltan después del primer mes exitoso:
 
@@ -65,6 +65,6 @@ La tarea mensual dejó de ser copiar montos pantalla por pantalla bajo riesgo co
 
 ## Qué aprendí
 
-- En automatización web sobre portales complejos, **la estabilidad de tus selectores y el manejo de fallos a la mitad** importan infinitamente más que rascar segundos de velocidad.
-- Decidir qué pasos **no** deben automatizarse —respetando controles anti-bot y blindando envíos tributarios irreversibles— es señal de criterio técnico maduro.
-- Tomar una línea base de tiempo antes de automatizar evita quedarse sin métrica exacta al contar el resultado.
+- **El peor error no es detenerse, es emitir dos veces.** Por eso cada comprobante queda anotado apenas se confirma y el robot no lo vuelve a procesar.
+- **Dejé dos pausas a propósito.** El captcha y la confirmación antes de emitir son míos; una boleta equivocada tiene consecuencias que un script no asume.
+- **Tampoco aquí medí el antes.** Puedo mostrar que el proceso es más ordenado, no cuántos minutos ahorra.

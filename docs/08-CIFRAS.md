@@ -15,7 +15,7 @@ Datos que dio Sebastián, redondeados hacia abajo y publicados con autorización
 | Portal | ~160 empresas registradas, 146 aprobadas | más de 140 aprobadas, de unas 160 | Verificable |
 | Portal | 129 ofertas de empresas + 74 del bot (supuesto: se suman) | más de 200 ofertas; más de 120 + más de 70 | Verificable |
 | Portal | 268 postulaciones | más de 250 | Verificable |
-| Portal | 461 CV, 121 importados con IA | más de 450; 1 de cada 4 con IA | Verificable |
+| Portal | 461 CV, 121 importados con IA | más de 450 (el dato de IA ya no se publica: función retirada en dic 2026) | Verificable |
 | Feria oct. 2026 | 200+ inscripciones, ~60 espontáneas | más de 200; unas 60 | Verificable |
 | Asesorías | 1 (recién lanzadas) | no se publica | — |
 | Difusión (piloto) | ~50 campañas, 23 087 correos | unas 50; más de 20 000 | Verificable |

@@ -6,7 +6,7 @@ Estas son tres automatizaciones pequeñas que vi funcionar de verdad en negocios
 
 **Cómo empieza el dolor:** el pedido entra por Instagram, WhatsApp o tienda web y alguien lo vuelve a escribir hacia el cuaderno o pantalla de despacho. En hora pico, cada transcripción tarda minutos valiosos y abre la puerta a errores de sabor, dirección o vuelto.
 
-**Qué automatizar primero:** conectar el canal de entrada hacia una cola única mediante un *webhook* o formulario estructurado que pida de una vez modalidad, método de pago y producto sin dejar cabos sueltos. En **Big Jack Burgers**, estructurar el flujo web + bot hacia el mismo receptor bajó en **35 %** el tiempo por orden.
+**Qué automatizar primero:** conectar el canal de entrada hacia una cola única mediante un *webhook* o formulario estructurado que pida de una vez modalidad, método de pago y producto sin dejar cabos sueltos. En **Big Jack Burgers**, estructurar el flujo web + bot hacia el mismo receptor redujo cerca de un **35 %** el tiempo por orden, según una estimación de cuatro semanas antes y cuatro después.
 
 **Qué podía salir mal después:** el primer conflicto que aparece al automatizar pedidos ocurre cuando **el menú cambia de precio**, pero la tienda o el bot siguen cobrando la tarifa vieja porque cada canal guarda su propio precio. La solución práctica es simple: que el menú mande únicamente códigos de producto (`SKU`) y cantidades, y que un único sistema central calcule el total. El segundo conflicto es el **doble clic con mala señal móvil**: sin un identificador único por pedido, cocina termina preparando dos veces la misma orden.
 
@@ -54,6 +54,8 @@ El error más común en una PYME no es automatizar poco, sino intentar conectar 
 
 ## Qué aprendí
 
-- Automatizar no es reemplazar el criterio del negocio; es quitar las transcripciones repetitivas que cansan al equipo y generan reclamos.
-- Antes de escribir código, conviene preguntar: **¿qué pasa si esto falla un sábado a las 8 p. m.?** La respuesta define si la solución ayuda o estorba.
-- Si tienes un proceso semanal que se copia a mano entre tres archivos, escríbeme y revisamos qué parte conviene simplificar primero.
+- **Trabajar en operaciones me enseñó dónde mirar.** El tiempo se iba en volver a escribir el mismo pedido, no en atender a la gente.
+- **La mala señal también es un caso de uso.** Un doble clic en el celular podía terminar en dos hamburguesas iguales; un identificador por pedido lo evita.
+- **Automatizar deja a la vista lo que nadie anotaba.** Al descontar insumos por venta aparecen las mermas y las cortesías. Si no hay una forma rápida de registrarlas, el dueño vuelve al papel.
+
+Si en tu negocio alguien copia lo mismo entre tres archivos cada semana, [escríbeme](/contacto) y vemos qué conviene simplificar primero.

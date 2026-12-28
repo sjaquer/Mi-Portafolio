@@ -43,7 +43,7 @@ Escribí un verificador progresivo en Python pensado para devolver el diagnósti
   protege a las cuentas emisoras sin destruir contactos valiosos por una caída momentánea de red.
 </Callout>
 
-## Qué podía salir mal después
+## Lo que un verificador no puede saber
 
 Al correr la validación contra servidores corporativos reales en Perú aparecieron cuatro conflictos técnicos y humanos que un script básico de tutorial suele ignorar:
 
@@ -58,6 +58,6 @@ En la primera pasada audité más de **1 200 direcciones**, confirmando **más
 
 ## Qué aprendí
 
-- Proteger la reputación de una cuenta de correo es mucho más barato **antes** de enviar que intentando recuperarla después de caer en listas de spam.
-- En calidad de datos, distinguir entre «no existe» y «no respondió a tiempo» vale tanto como el código de verificación.
-- Un script que resuelve un problema puntual hoy solo sobrevive si después sus reglas pasan a vivir dentro del sistema donde opera el equipo todos los días.
+- **La lista era menos de la mitad de lo que parecía.** De más de 1 200 direcciones, confirmé algo más de 530. Conviene saberlo antes de prometer alcance.
+- **«No respondió» no es «no existe».** Algunos servidores rechazan el primer intento a propósito; sin la categoría «incierto» habría borrado contactos reales.
+- **Limpiar una vez no alcanza.** La lista se ensucia con el siguiente Excel, así que llevé las reglas al motor de campañas.

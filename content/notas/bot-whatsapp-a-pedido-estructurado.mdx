@@ -54,7 +54,7 @@ El secreto de que funcione sin sustos no está en el prompt, sino en las tres ba
 2. **Cero matemáticas delegadas al LLM:** la suma, promociones y reglas de negocio (como desactivar efectivo en delivery) las calcula exclusivamente el servidor determinístico.
 3. **Confirmación explícita:** el cliente lee el resumen limpio con precio exacto antes de disparar al webhook de cocina.
 
-## Qué podía salir mal después
+## Lo que aparece con clientes reales
 
 Llevar un bot con IA a clientes reales de un restaurante saca a flote conflictos que en pruebas de escritorio jamás se ven:
 
@@ -68,6 +68,6 @@ Los mensajes informales de WhatsApp pasaron a convertirse en órdenes limpias y 
 
 ## Qué aprendí
 
-- La IA brilla entendiendo lenguaje humano desordenado, pero es pésima como fuente de verdad de precios, stock o reglas financieras: **deja que interprete, nunca que decida**.
-- Obligar al modelo a devolver datos estructurados validados contra tu propio esquema convierte respuestas impredecibles en entradas seguras.
-- Pedir una confirmación corta antes de mandar una orden a cocina convierte «casi siempre bien» en operación confiable durante hora pico.
+- **El menú numerado me enseñó más que el modelo.** Ver que la gente dejaba el chat a medias me hizo cambiar de idea: el bot tenía que entender «una doble sin cebolla», no obligar a responder cinco preguntas.
+- **El precio nunca sale del modelo.** La carta cambia y los insumos se agotan; por eso el bot propone el pedido y el servidor calcula el total.
+- **El resumen antes de confirmar es parte del pedido.** Ahí el cliente corrige el «perdón, que sean 2» antes de que llegue a cocina.

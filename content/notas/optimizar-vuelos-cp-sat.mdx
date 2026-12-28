@@ -53,7 +53,7 @@ Cambié el enfoque de raíz: en lugar de escribir instrucciones de **cómo** con
   ]}
 />
 
-## Qué podía salir mal después
+## Lo que el solver no resuelve solo
 
 Adoptar un solver resuelve la combinatoria, pero abre tres conflictos nuevos en operación que conviene anticipar desde el diseño:
 
@@ -67,6 +67,6 @@ ORDEV recibe el escenario operativo y devuelve el itinerario completo con su man
 
 ## Qué aprendí
 
-- Cuando distintas restricciones compiten por los mismos recursos finitos, **declarar las reglas del tablero** supera por mucho a intentar codificar los pasos de solución a mano.
-- Un solver aporta algo que ningún `if/else` te da: la certeza de que, si entrega una respuesta, todas las reglas duras del negocio se cumplen juntas.
-- Preguntar a tiempo «¿esto es un problema de flujo o un problema de optimización?» me habría ahorrado construir entera la primera versión descartada.
+- **La primera versión pasaba todos mis ejemplos, y ese era el problema.** Eran demasiado sencillos. Con carga prioritaria grande, cada caso nuevo pedía otro `if` y las reglas empezaron a contradecirse.
+- **La pregunta que me hizo cambiar fue si existía un plan mejor.** Con reglas paso a paso no podía responderla; con CP-SAT puedo saber si el plan es óptimo o solo el mejor hallado a tiempo.
+- **«No tiene solución» no le sirve a quien planifica.** Falta decirle qué carga o qué límite lo impide.

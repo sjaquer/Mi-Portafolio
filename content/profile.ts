@@ -106,7 +106,7 @@ export const profile = {
       to: null,
       location: "Lima",
       highlights: [
-        "Como único desarrollador del área, diseñé y construí Empleabilidad Wiener, que reemplazó tres plataformas de terceros por una propia: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración (Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright). En producción desde el 13 oct 2026 con revisión de TI y QA: en sus primeras 8 semanas sumó más de 600 estudiantes y egresados, más de 140 empresas aprobadas, más de 250 postulaciones y más de 450 CV creados.",
+        "Como único desarrollador del área, diseñé y construí Empleabilidad Wiener, que reemplazó tres plataformas de terceros por una propia: bolsa laboral, creador de CV, feria virtual, asesorías 1 a 1 y panel de administración (Next.js, PostgreSQL, Supabase Auth con Entra ID, Docker y Playwright). En producción desde el 13 oct 2026 con revisión de TI y QA: en sus primeras 8 semanas sumó más de 600 estudiantes y egresados, más de 140 empresas aprobadas, más de 250 postulaciones y más de 450 CV creados.",
         "Construyo el motor interno de difusión y datos del área (en desarrollo con salida prevista a inicios de 2027): carga controlada desde Azure Synapse DWH, segmentación, baja automática bajo Ley 29733 y envío por lotes que en piloto interno pasó de 1–2 horas manuales a 5–10 minutos; en ese piloto ya salieron unas 50 campañas y más de 20 000 correos.",
         "Desarrollé micrositios, landings y el portal público de formularios con padrón mínimo por DNI, asistencia con QR rotativo, cartas de presentación verificables y tableros para encuestas NPS y seguimiento de egresados.",
         "Automaticé la ingesta de convocatorias laborales 24/7 con un pipeline de IA en capas (Python, Playwright, extensión Chrome, Ollama/Gemini y API REST con respaldo a convocatorias externas), que desde oct. 2026 llevó más de 70 ofertas verificadas a la bolsa.",
@@ -310,7 +310,7 @@ export const profile = {
     "Power Automate y Office Scripts",
     "bolsa de trabajo universitaria",
     "plataforma de empleabilidad",
-    "creador de CV con IA",
+    "creador de CV",
     "gestión de inventarios LogINV",
     "PostgreSQL y Docker",
   ],
@@ -323,7 +323,7 @@ export const profile = {
     },
     {
       q: "¿Qué productos en producción ha construido?",
-      a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV con IA, asesorías 1 a 1 y feria virtual; además del sistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
+      a: "El portal unificado de empleabilidad de la Universidad Norbert Wiener (empleabilidad.uwiener.edu.pe): bolsa laboral, creador de CV, asesorías 1 a 1 y feria virtual; además del sistema de pedidos en tiempo real de Big Jack Burgers, el inventario LogINV, PrestaFacilito y el portal público de formularios con QR y verificación. El motor interno de difusión masiva se encuentra en piloto rumbo a producción a inicios de 2027.",
     },
     {
       q: "¿Qué resultados tiene?",
@@ -367,8 +367,8 @@ export const profile = {
         context: "Universidad Norbert Wiener · en producción desde oct. 2026",
         url: "https://empleabilidad.uwiener.edu.pe",
         bullets: [
-          "Diseñé y construí solo la plataforma que reemplazó tres servicios de terceros: bolsa laboral, creador de CV con IA, feria virtual, asesorías 1 a 1 y panel de administración con 5 roles, acceso con Microsoft Entra ID y pruebas E2E.",
-          "En sus primeras 8 semanas sumó **más de 600 estudiantes y egresados**, **más de 140 empresas aprobadas**, **más de 200 ofertas** y **más de 250 postulaciones**; **1 de cada 4 CV** se creó importando uno existente con IA.",
+          "Diseñé y construí solo la plataforma que reemplazó tres servicios de terceros: bolsa laboral, creador de CV, feria virtual, asesorías 1 a 1 y panel de administración con 5 roles, acceso con Microsoft Entra ID y pruebas E2E.",
+          "En sus primeras 8 semanas sumó **más de 600 estudiantes y egresados**, **más de 140 empresas aprobadas**, **más de 200 ofertas** y **más de 250 postulaciones**.",
         ],
         stack: "Next.js · TypeScript · PostgreSQL · Supabase Auth · Docker · Playwright",
       },
