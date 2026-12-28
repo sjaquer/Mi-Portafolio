@@ -50,7 +50,7 @@ export function CaseArticle({ c, variant = "row", headingLevel = "h3" }: Props) 
           transitionName={`case-media-${c.slug}`}
           sizes={
             featured
-              ? "(min-width: 768px) 50vw, 100vw"
+              ? "(min-width: 768px) 50vw, calc(100vw - 48px)"
               : "(min-width: 1024px) 410px, (min-width: 640px) 40vw, 100vw"
           }
           className={`self-start ${layout.media}`}

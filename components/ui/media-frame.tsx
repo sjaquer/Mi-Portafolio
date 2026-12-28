@@ -9,7 +9,7 @@ interface Props {
   alt: string;
   ratio: "video" | "portrait" | "square";
   sizes: string;
-  /** En Next.js 16 activa `preload` (reemplaza al `priority` deprecado) sin `fetchPriority`. */
+  /** En Next.js 16 activa `preload` (reemplaza al `priority` deprecado) y prioridad de descarga alta. */
   priority?: boolean;
   /** Carga inmediata sin `<link rel="preload">` (imágenes secundarias sobre el pliegue). */
   eager?: boolean;
@@ -51,6 +51,7 @@ export function MediaFrame({
           fill
           sizes={sizes}
           preload={priority || undefined}
+          fetchPriority={priority ? "high" : undefined}
           loading={!priority && eager ? "eager" : undefined}
           decoding="async"
           className="media-zoom object-cover object-top"

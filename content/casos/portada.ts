@@ -37,8 +37,7 @@ export const portada: Record<string, ChapterContent> = {
     change: "De 3 plataformas a 1",
     before: "3 herramientas desconectadas",
     after: "1 plataforma institucional propia",
-    caption:
-      "Bolsa laboral con ofertas activas, pestañas de prácticas y empleo, y filtros por carrera.",
+    caption: "Bolsa laboral con ofertas activas, pestañas de prácticas y empleo, y buscador.",
     figure: { width: 1600, height: 1000, crop: { x: 128, y: 80, width: 500 } },
     flowLabel: "Arquitectura y flujo en producción",
     steps: [

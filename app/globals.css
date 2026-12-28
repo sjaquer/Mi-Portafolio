@@ -789,6 +789,11 @@ li {
   }
 }
 
+/* Capturas de proyectos: en oscuro bajan un poco el brillo para no deslumbrar. */
+:root[data-theme="dark"] img[src*="proyectos"] {
+  filter: brightness(0.88);
+}
+
 /* Desvanecidos laterales en tiras desplazables horizontalmente (solo CSS). */
 @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
   .scroll-fade-x {
@@ -798,9 +803,10 @@ li {
       linear-gradient(black, black) no-clip subtract,
       linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
       linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    /* 1ms: al compilar, la duración automática pasa a 0s y el desvanecido nace terminado. */
     animation:
-      reveal-fade-start linear both,
-      hide-fade-end linear both;
+      reveal-fade-start 1ms linear both,
+      hide-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
     animation-range:
       0 var(--fade-size),

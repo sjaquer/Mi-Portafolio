@@ -22,7 +22,10 @@ function Block({ id, title, children }: { id: string; title: string; children: R
       aria-labelledby={id}
       className="grid gap-4 border-t border-border py-7 first:border-t-0 md:grid-cols-12 md:gap-5"
     >
-      <h2 id={id} className="text-label-mono text-accent-600 md:col-span-3">
+      <h2
+        id={id}
+        className="text-label-mono text-accent-600 md:sticky md:top-9 md:col-span-3 md:self-start"
+      >
         {title}
       </h2>
       <div className="md:col-span-9">{children}</div>
